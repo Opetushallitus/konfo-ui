@@ -1,11 +1,11 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { Ajankohtaista } from '#/src/components/kielitutkinnot/Ajankohtaista';
-import { KielitutkinnotHero } from '#/src/components/kielitutkinnot/KielitutkinnotHero';
-import { KielitutkinnotNostoOsio } from '#/src/components/kielitutkinnot/KielitutkinnotNostoOsio';
-import { UseinKysytytKysymykset } from '#/src/components/kielitutkinnot/UseinKysytytKysymykset';
-import { useKielitutkinnotData } from '#/src/components/kielitutkinnot/useKielitutkinnotData';
+import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
+import { KielitutkinnotHero } from '#/src/pages/kielitutkinnot/KielitutkinnotHero';
+import { KielitutkinnotNostoOsio } from '#/src/pages/kielitutkinnot/KielitutkinnotNostoOsio';
+import { UseinKysytytKysymykset } from '#/src/pages/kielitutkinnot/UseinKysytytKysymykset';
+import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 
 export const KielitutkinnotPage = () => {

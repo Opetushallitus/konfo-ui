@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { toNostoOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { toNostoOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 

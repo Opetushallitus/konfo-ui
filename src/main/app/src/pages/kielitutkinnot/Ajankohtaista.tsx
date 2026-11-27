@@ -3,15 +3,15 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
+import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
   EtusivuSection,
   PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
+} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
 import {
   EtusivuNosto,
   EtusivuOsio,
-} from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+} from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {

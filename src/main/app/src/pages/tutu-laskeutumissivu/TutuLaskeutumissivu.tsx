@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 
-import { HeroImageContent } from '#/src/components/tutu-laskeutumissivu/HeroImageContent';
+import { HeroImageContent } from '#/src/pages/tutu-laskeutumissivu/HeroImageContent';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
