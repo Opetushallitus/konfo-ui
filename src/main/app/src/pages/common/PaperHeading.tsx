@@ -1,7 +1,7 @@
 import { OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { SmartLink } from '#/src/components/common/SmartLink';
-import { PAPER_LINK_CLASS } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
+import { PAPER_LINK_CLASS } from './utils';
 
 const PaperHeadingContent = ({
   children,
