@@ -47,7 +47,7 @@ export const MuutPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
             }}
           />
           {/* Oikea reunus jättää tilaa nuolelle */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingRight: 4 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, paddingRight: 4 }}>
             <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '40px' }} />
             <PaperHeading
               fontWeight={400}
