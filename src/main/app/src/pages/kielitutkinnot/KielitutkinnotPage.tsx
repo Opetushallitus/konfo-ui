@@ -2,12 +2,12 @@ import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
-import { KielitutkinnotNostoOsio } from '#/src/pages/kielitutkinnot/KielitutkinnotNostoOsio';
 import { UseinKysytytKysymykset } from '#/src/pages/kielitutkinnot/UseinKysytytKysymykset';
 import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
 import { Hero } from '../common/Hero';
+import { NostoOsio } from '../common/NostoOsio';
 
 export const KielitutkinnotPage = () => {
   const {
@@ -30,8 +30,8 @@ export const KielitutkinnotPage = () => {
           </Hero>
           <Box sx={{ position: 'relative', marginTop: 4 }}>
             <WithSideMargins>
-              <KielitutkinnotNostoOsio osio={ykiTestiinOsallistuminen} />
-              <KielitutkinnotNostoOsio osio={ykiLisatietoa} />
+              <NostoOsio osio={ykiTestiinOsallistuminen} />
+              <NostoOsio osio={ykiLisatietoa} />
               <UseinKysytytKysymykset
                 otsikko={useinKysytytKysymykset.otsikko}
                 kysymykset={useinKysytytKysymykset.kysymykset}

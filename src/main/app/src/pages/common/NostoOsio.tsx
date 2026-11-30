@@ -12,7 +12,7 @@ import {
   EtusivuNosto,
 } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 
-export const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
+const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
   return (
     <Paper
       sx={{
@@ -73,10 +73,11 @@ export const Nostot = ({ osio }: { osio: EtusivuOsio }) => {
   );
 };
 
-// Kielitutkintojen laskeutumissivun nosto-osio (esim. YKI-testiin osallistuminen, Lisätietoa YKI:stä):
+// Laskeutumissivun nosto-osio (esim. Kielitutkinnot-sivun YKI-testiin osallistuminen ja Lisätietoa YKI:stä
+// sekä Tutu-laskeutumissivun päätöksen hakeminen ja usein kysytyt kysymykset):
 // laatikoissa kuva ylhäällä (jos nostolla on kuva), sen alla vihreä otsikko, pieni teksti ja nuoli.
 // Isoilla näytöillä neljä laatikkoa rinnakkain.
-export const KielitutkinnotNostoOsio = ({ osio }: { osio: EtusivuOsio }) => (
+export const NostoOsio = ({ osio }: { osio: EtusivuOsio }) => (
   <EtusivuSection osio={osio}>
     <Box
       sx={{
