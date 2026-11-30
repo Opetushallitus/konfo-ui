@@ -3,13 +3,11 @@ import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-
 
 import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
 import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
-import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
 import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
+import { SivuSection } from '../common/SivuSection';
+import { PaperHeading } from '../common/PaperHeading';
 
 const LinkButton = ({
   color,
@@ -71,7 +69,7 @@ const LinkButton = ({
 };
 
 export const Koulutustieto = ({ osio }: { osio: EtusivuOsio }) => (
-  <EtusivuSection osio={osio}>
+  <SivuSection osio={osio}>
     <Box
       sx={{
         display: 'grid',
@@ -135,5 +133,5 @@ export const Koulutustieto = ({ osio }: { osio: EtusivuOsio }) => (
         );
       })}
     </Box>
-  </EtusivuSection>
+  </SivuSection>
 );

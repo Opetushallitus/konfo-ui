@@ -1,33 +1,7 @@
-// Uuden etusivun osioiden yhteiset osat
-import { useId } from 'react';
-
-import { Box } from '@mui/material';
 import { OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { PAPER_LINK_CLASS } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
-import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
-import { PageSectionHeading } from '#/src/components/PageSectionHeading';
-
-// Etusivun osio otsikkoineen. Osiota ei näytetä, jos siinä ei ole nostoja.
-// Otsikko nimeää osion, jolloin se on ruudunlukijalle nimetty alue (region-maamerkki).
-export const EtusivuSection = ({
-  osio,
-  children,
-}: {
-  osio: EtusivuOsio;
-  children: React.ReactNode;
-}) => {
-  const headingId = useId();
-  return osio.nostot.length > 0 ? (
-    <Box component="section" aria-labelledby={headingId} sx={{ marginTop: 6 }}>
-      <PageSectionHeading component="h2" id={headingId}>
-        {osio.otsikko}
-      </PageSectionHeading>
-      {children}
-    </Box>
-  ) : null;
-};
 
 const PaperHeadingContent = ({
   children,
@@ -110,5 +84,3 @@ export const PaperHeading = ({
     </OphTypography>
   );
 };
-
-export const OPINTOPOLKU_ETUSIVU_MAX_WIDTH = 1440;
