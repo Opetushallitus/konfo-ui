@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import { OphButton, ophColors } from '@opetushallitus/oph-design-system';
 import { includes, last } from 'lodash-es';
-import { urls } from 'oph-urls-js';
 import { useTranslation } from 'react-i18next';
 import {
   NavigationType,
@@ -24,15 +23,18 @@ import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { MobileLanguageSelection } from '#/src/components/common/MobileLanguageSelection';
 import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
-import { SidebarTakaisin, SidebarValikko } from '#/src/components/common/SidebarValikko';
+import {
+  SidebarBackButton,
+  SidebarValikko,
+} from '#/src/components/common/SidebarValikko';
 import { SIDEMENU_WIDTH } from '#/src/constants';
 import { useContentful } from '#/src/hooks/useContentful';
+import { useNavigationShortcuts } from '#/src/hooks/useNavigationShortcuts';
 import { getHeaderHeight, styled } from '#/src/theme';
 import { getOne } from '#/src/tools/getOne';
 import { ContentfulLink, ContentfulValikko } from '#/src/types/ContentfulTypes';
 
 import { TextButtonLink } from './TextButtonLink';
-import { useSuosikitLink } from '../../hooks/useSuosikitLink';
 
 const StyledDrawer = styled(Drawer, {
   shouldForwardProp: (prop) => !includes(['isMenuOverlay'], prop),
@@ -106,7 +108,7 @@ export const SideMenu = (props: {
   const { menuVisible, isMenuOverlay, closeMenu, searchRef } = props;
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const suosikitLink = useSuosikitLink();
+  const shortcutLinks = useNavigationShortcuts();
   const { pathname } = useLocation();
 
   // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
@@ -225,15 +227,9 @@ export const SideMenu = (props: {
               gap: 0.5,
             }}>
             <EtusivuLink onClick={closeOverlayMenu} />
-            {suosikitLink && (
-              <TextButtonLink {...suosikitLink} onClick={closeOverlayMenu} />
-            )}
-            <TextButtonLink
-              href={urls.url('oma-opintopolku')}
-              target="_blank"
-              startIcon={<MaterialIcon icon="apps" />}>
-              {t('oma-opintopolku')}
-            </TextButtonLink>
+            {shortcutLinks.map(({ showInHeader: _, ...link }) => (
+              <TextButtonLink key={link.href} {...link} onClick={closeOverlayMenu} />
+            ))}
           </Box>
 
           <MobileLanguageSelection />
@@ -244,7 +240,7 @@ export const SideMenu = (props: {
           ) : (
             <>
               {selectedValikko && (
-                <SidebarTakaisin valikko={selectedValikko} deselect={popSelected} />
+                <SidebarBackButton valikko={selectedValikko} deselect={popSelected} />
               )}
               {osiot.map((osio, index) => (
                 <Fragment key={osio.id}>
