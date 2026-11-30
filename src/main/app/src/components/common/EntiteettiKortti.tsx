@@ -1,11 +1,4 @@
-import {
-  Paper,
-  Typography,
-  useMediaQuery,
-  useTheme,
-  Box,
-  SvgIconProps,
-} from '@mui/material';
+import { Paper, Typography, Box, SvgIconProps } from '@mui/material';
 import { trim, isEmpty } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
 
@@ -35,105 +28,124 @@ const classes = {
   heading: `${PREFIX}-heading`,
 };
 
+const CONTAINER_NAME = 'entiteettikortti';
+
 const StyledSmartLink = styled(SmartLink, {
-  shouldForwardProp: (prop: string) => !['isSmall', 'wrapIconTexts'].includes(prop),
-})<StyledSmartLinkProps>(({ theme, isSmall, wrapIconTexts }) => ({
-  display: 'flex',
-  width: '100%',
-  textDecoration: 'none',
+  shouldForwardProp: (prop: string) => prop !== 'wrapIconTexts',
+})<StyledSmartLinkProps>(({ theme, wrapIconTexts }) => {
+  // Kortin asettelu riippuu kortin omasta leveydestä, ei näkymän leveydestä
+  // (esim. hakutulossarake suodatinpalkin vieressä tai upotettu sisältösivulle)
+  const isSmall = theme.containerQueries(CONTAINER_NAME).down('sm');
+  return {
+    display: 'flex',
+    width: '100%',
+    textDecoration: 'none',
+    containerType: 'inline-size',
+    containerName: CONTAINER_NAME,
 
-  '&:focus-visible': {
-    outline: 'none',
-  },
+    '&:focus-visible': {
+      outline: 'none',
+    },
 
-  '&:focus-visible .EntiteettiKortti-paperRoot': {
-    boxShadow: `
+    '&:focus-visible .EntiteettiKortti-paperRoot': {
+      boxShadow: `
       0 0 8px rgba(0,0,0,0.2),
       0 0 0 3px white,
       0 0 0 6px ${colors.green700}
     `,
-  },
-
-  [`& .${classes.paperRoot}`]: {
-    width: '100%',
-    marginBottom: theme.spacing(1.5),
-    boxShadow: '0 0 8px 0 rgba(0,0,0,0.2)',
-    padding: isSmall ? '16px' : theme.spacing(3),
-    transition: 'box-shadow 120ms ease',
-    [theme.breakpoints.down('xs')]: {
-      padding: theme.spacing(2),
     },
-  },
-  [`& .${classes.header}`]: {
-    marginBottom: theme.spacing(isSmall ? 2 : 3),
-    fontWeight: 'bold',
-    whiteSpace: 'pre-wrap',
-  },
 
-  [`& .${classes.preHeader}`]: {
-    color: colors.grey700,
-    fontWeight: 600,
-  },
-
-  // Joillain kuvauksilla on otsikko - estetään turha margin
-  [`& .${classes.kuvaus}`]: {
-    display: 'inline',
-    '& *': {
-      marginTop: 0,
+    [`& .${classes.paperRoot}`]: {
+      width: '100%',
+      marginBottom: theme.spacing(1.5),
+      boxShadow: '0 0 8px 0 rgba(0,0,0,0.2)',
+      padding: theme.spacing(3),
+      transition: 'box-shadow 120ms ease',
+      [isSmall]: {
+        padding: theme.spacing(2),
+      },
     },
-    [theme.breakpoints.down('xl')]: {
-      maxWidth: 600,
+    [`& .${classes.header}`]: {
+      marginBottom: theme.spacing(3),
+      [isSmall]: {
+        marginBottom: theme.spacing(2),
+      },
+      fontWeight: 'bold',
+      whiteSpace: 'pre-wrap',
     },
-    [theme.breakpoints.up('xl')]: {
-      maxWidth: 800,
+
+    [`& .${classes.preHeader}`]: {
+      color: colors.grey700,
+      fontWeight: 600,
     },
-  },
 
-  [`& .${classes.erityisopetusHeader}`]: {
-    color: colors.brandGreen,
-    fontWeight: 600,
-    paddingBottom: '8px',
-  },
+    // Joillain kuvauksilla on otsikko - estetään turha margin
+    [`& .${classes.kuvaus}`]: {
+      display: 'inline',
+      '& *': {
+        marginTop: 0,
+      },
+      [theme.breakpoints.down('xl')]: {
+        maxWidth: 600,
+      },
+      [theme.breakpoints.up('xl')]: {
+        maxWidth: 800,
+      },
+    },
 
-  [`& .${classes.iconTexts}`]: {
-    display: 'flex',
-    marginTop: theme.spacing(isSmall ? 2 : 3),
-    flexDirection: isSmall ? 'column' : 'row',
-    flexWrap: wrapIconTexts ? 'wrap' : 'nowrap',
-  },
+    [`& .${classes.erityisopetusHeader}`]: {
+      color: colors.brandGreen,
+      fontWeight: 600,
+      paddingBottom: '8px',
+    },
 
-  [`& .${classes.icon}`]: {
-    verticalAlign: 'text-bottom',
-    marginRight: '10px',
-  },
+    [`& .${classes.iconTexts}`]: {
+      display: 'flex',
+      marginTop: theme.spacing(3),
+      flexDirection: 'row',
+      flexWrap: wrapIconTexts ? 'wrap' : 'nowrap',
+      [isSmall]: {
+        marginTop: theme.spacing(2),
+        flexDirection: 'column',
+      },
+    },
 
-  [`& .${classes.logo}`]: {
-    display: 'inline-block',
-    position: 'relative',
-    float: 'right',
-  },
+    [`& .${classes.icon}`]: {
+      verticalAlign: 'text-bottom',
+      marginRight: '10px',
+    },
 
-  [`& .${classes.topTeemakuva}`]: {
-    [theme.breakpoints.up('sm')]: {
+    [`& .${classes.logo}`]: {
       display: 'inline-block',
       position: 'relative',
       float: 'right',
     },
-  },
 
-  [`& .${classes.bottomTeemakuva}`]: {
-    [theme.breakpoints.down('sm')]: {
-      display: 'block',
+    [`& .${classes.topTeemakuva}`]: {
+      display: 'inline-block',
       position: 'relative',
-      clear: 'both',
-      float: 'left',
+      float: 'right',
+      maxWidth: '50%',
+      [isSmall]: {
+        display: 'none',
+      },
     },
-  },
 
-  [`& .${classes.heading}`]: {
-    display: 'inline-flex',
-  },
-}));
+    [`& .${classes.bottomTeemakuva}`]: {
+      display: 'none',
+      [isSmall]: {
+        display: 'block',
+        position: 'relative',
+        clear: 'both',
+        float: 'left',
+      },
+    },
+
+    [`& .${classes.heading}`]: {
+      display: 'inline-flex',
+    },
+  };
+});
 
 // TODO: Jostain syystä TS:n labeled tuples ei toiminut, e.g. IconComponent: (...props: any) => JSX.Element
 type IconText = [
@@ -142,7 +154,6 @@ type IconText = [
 ];
 
 type StyledSmartLinkProps = {
-  isSmall?: boolean;
   wrapIconTexts?: boolean;
 };
 
@@ -156,7 +167,6 @@ type Props = {
   iconTexts: Array<IconText | undefined>;
   logoElement?: React.ReactNode;
   teemakuvaElement?: React.ReactNode;
-  isSmall?: boolean;
   wrapIconTexts?: boolean;
   jarjestaaUrheilijanAmmKoulutusta?: boolean;
   opintojenLaajuus?: string;
@@ -198,15 +208,10 @@ export const EntiteettiKortti = ({
   to,
   logoElement,
   teemakuvaElement,
-  isSmall: isSmallProp,
   wrapIconTexts = false,
   jarjestaaUrheilijanAmmKoulutusta = false,
   opintojenLaajuus,
 }: Props) => {
-  const theme = useTheme();
-  const smDown = useMediaQuery(theme.breakpoints.down('sm'));
-  const isSmall = isSmallProp == null ? smDown : isSmallProp;
-
   const { t } = useTranslation();
 
   const kuvaus = useTruncatedKuvaus(kuvausProp);
@@ -219,7 +224,7 @@ export const EntiteettiKortti = ({
   }
 
   return (
-    <StyledSmartLink href={to} wrapIconTexts={wrapIconTexts} isSmall={isSmall}>
+    <StyledSmartLink href={to} wrapIconTexts={wrapIconTexts}>
       <Paper
         data-testid={header}
         classes={{ root: classes.paperRoot }}
@@ -233,12 +238,7 @@ export const EntiteettiKortti = ({
             </Box>
           )}
           {teemakuvaElement && (
-            <Box
-              paddingLeft={2}
-              paddingBottom={2}
-              className={classes.topTeemakuva}
-              style={{ maxWidth: '50%' }}
-              sx={{ display: { xs: 'none', sm: 'block' } }}>
+            <Box paddingLeft={2} paddingBottom={2} className={classes.topTeemakuva}>
               {teemakuvaElement}
             </Box>
           )}
@@ -276,10 +276,7 @@ export const EntiteettiKortti = ({
           )}
           <IconTextBox iconTexts={iconTexts} />
           {teemakuvaElement && (
-            <Box
-              paddingTop={2}
-              className={classes.bottomTeemakuva}
-              sx={{ display: { xs: 'block', sm: 'none' } }}>
+            <Box paddingTop={2} className={classes.bottomTeemakuva}>
               {teemakuvaElement}
             </Box>
           )}
@@ -293,15 +290,10 @@ export const EntiteettiKorttiTiivistetty = ({
   header,
   iconTexts,
   to,
-  isSmall: isSmallProp,
   wrapIconTexts = false,
 }: Props) => {
-  const theme = useTheme();
-  const smDown = useMediaQuery(theme.breakpoints.down('sm'));
-  const isSmall = isSmallProp == null ? smDown : isSmallProp;
-
   return (
-    <StyledSmartLink href={to} wrapIconTexts={wrapIconTexts} isSmall={isSmall}>
+    <StyledSmartLink href={to} wrapIconTexts={wrapIconTexts}>
       <Paper
         data-testid={header}
         classes={{ root: classes.paperRoot }}
