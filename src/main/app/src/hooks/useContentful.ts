@@ -30,6 +30,12 @@ const initialContentfulData: ContentfulData = {
   valikot: {},
   hairiotiedote: {},
   tutkintojenTunnustamisenPalveluopas: {},
+  opintopolkuEtusivu: {},
+  kielitutkinnotLaskeutumissivu: {},
+  tutkintojenTunnustaminenLaskeutumissivu: {},
+  nosto: {},
+  linkki: {},
+  faq: {},
 };
 
 const assetUrl = (url?: string) =>
