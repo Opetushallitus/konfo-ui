@@ -3,13 +3,10 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import {
-  EtusivuNosto,
-  EtusivuOsio,
-} from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
 import { LINK_PAPER_SX } from '../common/utils';
+import { NostoType, SivuOsio } from '../common/types';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {
@@ -19,7 +16,7 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
 
 // Ajankohtaista-osio: laatikoissa ylhäältä alas kuva, tyyppi, otsikko, asiasanat ja julkaisuaika.
 // Isoilla näytöillä kolme laatikkoa rinnakkain.
-export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
+export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
   const { t } = useTranslation();
 
   return (
@@ -34,7 +31,7 @@ export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
           },
           gap: 4,
         }}>
-        {osio.nostot.map((nosto: EtusivuNosto) => {
+        {osio.nostot.map((nosto: NostoType) => {
           const julkaistu = nosto.julkaisuaika && formatJulkaisuaika(nosto.julkaisuaika);
           return (
             <Paper

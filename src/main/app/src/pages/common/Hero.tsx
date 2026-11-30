@@ -68,7 +68,7 @@ export const Hero = ({
   kuvaDesktop,
 }: {
   translationKey: string;
-  children?: React.ReactElement;
+  children?: React.ReactNode;
   kuvaDesktop?: string;
 }) => {
   // Sivun suurin kuva: ladataan ensimmäisenä, vaikka se on CSS-taustakuva
@@ -93,7 +93,7 @@ export const HeroContent = ({
   children,
 }: {
   translationKey: string;
-  children?: React.ReactElement;
+  children?: React.ReactNode;
 }) => {
   const { t } = useTranslation();
   return (
