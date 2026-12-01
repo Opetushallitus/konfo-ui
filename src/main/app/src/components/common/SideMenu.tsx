@@ -32,6 +32,7 @@ import { useContentful } from '#/src/hooks/useContentful';
 import { useNavigationShortcuts } from '#/src/hooks/useNavigationShortcuts';
 import { getHeaderHeight, styled } from '#/src/theme';
 import { getOne } from '#/src/tools/getOne';
+import { konfoPath, removeLanguageFromPathname } from '#/src/tools/paths';
 import { ContentfulLink, ContentfulValikko } from '#/src/types/ContentfulTypes';
 
 import { TextButtonLink } from './TextButtonLink';
@@ -81,9 +82,6 @@ const SearchInput = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-const withoutLanguagePrefix = (pathname: string) =>
-  pathname.replace(/^\/(fi|sv|en)(?=\/|$)/, '');
-
 const SEARCH_INPUT_ID = 'side-menu-search-input';
 
 // Valikon osio: otsikko (alivalikon nimi) ja sen alla näytettävät linkit
@@ -123,7 +121,7 @@ export const SideMenu = (props: {
   // uudelleenohjaukset (REPLACE) eivät sulje valikkoa, koska kielen vaihdon jälkeen esim.
   // Contentful-sivun slug vaihdetaan uudelleenohjauksella valitun kielen mukaiseksi.
   const navigationType = useNavigationType();
-  const pathWithoutLanguage = withoutLanguagePrefix(pathname);
+  const pathWithoutLanguage = removeLanguageFromPathname(pathname);
   const previousPathRef = useRef(pathWithoutLanguage);
   useEffect(() => {
     if (previousPathRef.current !== pathWithoutLanguage) {
@@ -168,7 +166,9 @@ export const SideMenu = (props: {
     if (isMenuOverlay) {
       closeMenu();
     }
-    navigate(`/${i18n.language}/sisaltohaku/?hakusana=${encodeURIComponent(search)}`);
+    navigate(
+      konfoPath(i18n.language, `/sisaltohaku/?hakusana=${encodeURIComponent(search)}`)
+    );
   };
 
   return (

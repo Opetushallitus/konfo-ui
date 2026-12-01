@@ -7,6 +7,7 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
+import { konfoPath } from '#/src/tools/paths';
 import {
   ContentfulLink,
   ContentfulLinkki,
@@ -196,7 +197,7 @@ export const SidebarValikko = (props: {
                 <SivuItem
                   key={`sivu-item-${i.id}`}
                   name={i.name}
-                  href={`/${i18n.language}${forwardTo(i.id)}`}
+                  href={konfoPath(i18n.language, forwardTo(i.id))}
                   onClick={forwardToPage}
                 />
               );

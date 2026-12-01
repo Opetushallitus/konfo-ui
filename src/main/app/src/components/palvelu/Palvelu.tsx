@@ -7,6 +7,7 @@ import { colors } from '#/src/colors';
 import { Heading } from '#/src/components/Heading';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
+import { konfoPath } from '#/src/tools/paths';
 import { withDefaultProps } from '#/src/tools/withDefaultProps';
 import { ContentfulPalvelu } from '#/src/types/ContentfulTypes';
 
@@ -51,7 +52,7 @@ export const Palvelu = ({ id }: { id: string }) => {
 
   const forwardToPage = () => {
     if (palvelu.linkki && palvelu.linkki.id) {
-      navigate(`/${i18n.language}${forwardTo(palvelu.linkki.id)}`);
+      navigate(konfoPath(i18n.language, forwardTo(palvelu.linkki.id)));
     }
   };
 

@@ -9,6 +9,7 @@ import { colors } from '#/src/colors';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
 import { localize } from '#/src/tools/localization';
+import { konfoPath } from '#/src/tools/paths';
 import { withDefaultProps } from '#/src/tools/withDefaultProps';
 import {
   CfRecord,
@@ -65,7 +66,7 @@ export const Uutinen = ({ id }: { id: string }) => {
 
   const forwardToPage = (pageId?: string) => {
     if (pageId) {
-      navigate(`/${i18n.language}${forwardTo(pageId)}`);
+      navigate(konfoPath(i18n.language, forwardTo(pageId)));
     }
   };
 
