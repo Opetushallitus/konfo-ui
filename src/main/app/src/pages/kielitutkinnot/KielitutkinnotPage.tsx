@@ -8,6 +8,7 @@ import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
 import { Hero } from '../common/Hero';
 import { NostoOsio } from '../common/NostoOsio';
+import { Yhteystiedot } from '../common/Yhteystiedot';
 
 export const KielitutkinnotPage = () => {
   const {
@@ -17,6 +18,7 @@ export const KielitutkinnotPage = () => {
     ykiLisatietoa,
     useinKysytytKysymykset,
     ajankohtaista,
+    yhteystiedot,
   } = useKielitutkinnotData();
 
   return (
@@ -37,6 +39,7 @@ export const KielitutkinnotPage = () => {
                 kysymykset={useinKysytytKysymykset.kysymykset}
               />
               <Ajankohtaista osio={ajankohtaista} />
+              <Yhteystiedot yhteystiedot={yhteystiedot} />
               {/* TODO: Kielitutkintojen laskeutumissivun muu sisältö */}
             </WithSideMargins>
           </Box>
