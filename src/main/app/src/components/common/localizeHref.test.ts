@@ -1,24 +1,38 @@
 import { localizeHref } from './localizeHref';
 
 test.each([
-  ['/konfo/fi/asdf', 'fi', '/fi/asdf'],
-  ['/konfo/sv/asdf', 'fi', '/sv/asdf'],
-  ['konfo/fi/asdf', 'fi', '/fi/asdf'],
-  ['konfo/fi/asdf', 'sv', '/fi/asdf'],
-  ['asdf/', 'fi', '/fi/asdf/'],
-  ['asdf', 'fi', '/fi/asdf'],
-  ['/fi/asdf', 'fi', '/fi/asdf'],
-  ['fi/asdf', 'fi', '/fi/asdf'],
-  ['https://opintopolku.fi/konfo/fi/asdf', 'fi', '/fi/asdf'],
-  ['https://www.opintopolku.fi/konfo/fi/asdf?a=1#b', 'fi', '/fi/asdf?a=1#b'],
-  ['https://studieinfo.fi/konfo/sv/asdf', 'fi', '/sv/asdf'],
-  ['https://studyinfo.fi/konfo', 'en', '/en/'],
-  ['https://opintopolku.fi', 'sv', '/fi/'],
-  ['https://opintopolku.fi/', 'en', '/fi/'],
-  ['https://www.studieinfo.fi/', 'fi', '/sv/'],
-  ['https://studyinfo.fi/?a=1', 'fi', '/en/?a=1'],
-  ['https://opintopolku.fi/sv/', 'fi', '/sv/'],
-  ['https://opintopolku.fi/en', 'fi', '/en/'],
+  // Konfon sivut
+  ['/konfo/fi/asdf', 'fi', '/konfo/fi/asdf'],
+  ['/konfo/sv/asdf', 'fi', '/konfo/sv/asdf'],
+  ['konfo/fi/asdf', 'fi', '/konfo/fi/asdf'],
+  ['konfo/fi/asdf', 'sv', '/konfo/fi/asdf'],
+  ['asdf/', 'fi', '/konfo/fi/asdf/'],
+  ['asdf', 'fi', '/konfo/fi/asdf'],
+  ['/fi/asdf', 'sv', '/konfo/fi/asdf'],
+  ['fi/asdf', 'fi', '/konfo/fi/asdf'],
+  ['/konfo/haku', 'sv', '/konfo/sv/haku'],
+  ['/haku?a=b#c', 'fi', '/konfo/fi/haku?a=b#c'],
+  ['/konfo', 'fi', '/konfo/fi/'],
+  ['/konfo/fi', 'sv', '/konfo/fi'],
+  ['/fishing', 'fi', '/konfo/fi/fishing'],
+  ['/konfot', 'fi', '/konfo/fi/konfot'],
+  // Etusivu
+  ['/', 'sv', '/sv'],
+  ['/fi', 'sv', '/fi'],
+  ['/en/', 'fi', '/en'],
+  ['/?a=b', 'fi', '/fi?a=b'],
+  // Absoluuttiset Konfo-osoitteet
+  ['https://opintopolku.fi/konfo/fi/asdf', 'fi', '/konfo/fi/asdf'],
+  ['https://www.opintopolku.fi/konfo/fi/asdf?a=1#b', 'fi', '/konfo/fi/asdf?a=1#b'],
+  ['https://studieinfo.fi/konfo/sv/asdf', 'fi', '/konfo/sv/asdf'],
+  ['https://studyinfo.fi/konfo', 'fi', '/konfo/en/'],
+  ['https://opintopolku.fi', 'sv', '/fi'],
+  ['https://opintopolku.fi/', 'en', '/fi'],
+  ['https://www.studieinfo.fi/', 'fi', '/sv'],
+  ['https://studyinfo.fi/?a=1', 'fi', '/en?a=1'],
+  ['https://opintopolku.fi/sv/', 'fi', '/sv'],
+  ['https://opintopolku.fi/en', 'fi', '/en'],
+  // Muut osoitteet
   ['https://opintopolku.fi/asdf', 'fi', 'https://opintopolku.fi/asdf'],
   ['https://opintopolku.fi/fi/asdf', 'fi', 'https://opintopolku.fi/fi/asdf'],
   [
@@ -32,6 +46,7 @@ test.each([
     'https://oph.fi/fi/asdf?ref=opintopolku.fi/konfo',
   ],
   ['#asdf', 'fi', '#asdf'],
-])('localizeHref', (input: string, lng: string, output: string) => {
+  ['', 'fi', ''],
+])('localizeHref(%s, %s) => %s', (input: string, lng: string, output: string) => {
   expect(localizeHref(input, lng)).toEqual(output);
 });
