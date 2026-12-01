@@ -82,7 +82,12 @@ const NostoOtsikko = styled(OphTypography)({
 });
 
 const StyledOphLink = styled(OphLink)({
+  display: 'block',
+  '&:hover': {
+    textDecoration: 'none',
+  },
   '&:focus-visible': {
+    textDecoration: 'none',
     outlineOffset: 2,
     outline: `2px solid ${ophColors.black}`,
   },
