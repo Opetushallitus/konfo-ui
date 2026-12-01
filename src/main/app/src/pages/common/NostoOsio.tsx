@@ -7,7 +7,18 @@ import { PaperHeading } from './PaperHeading';
 import { LINK_PAPER_SX } from './utils';
 import { NostoType, SivuOsio } from './types';
 
-const Nosto = ({ nosto }: { nosto: NostoType }) => {
+type NostoProps = {
+  withArrowIcon?: boolean;
+  bodyFontSize?: string;
+};
+
+const Nosto = ({
+  nosto,
+  withArrowIcon = true,
+  bodyFontSize = '14px',
+}: {
+  nosto: NostoType;
+} & NostoProps) => {
   return (
     <Paper
       sx={{
@@ -36,6 +47,7 @@ const Nosto = ({ nosto }: { nosto: NostoType }) => {
           gap: 1.5,
           flexGrow: 1,
           padding: 2,
+          paddingBottom: 3,
         }}>
         <PaperHeading
           color={ophColors.green2}
@@ -44,25 +56,42 @@ const Nosto = ({ nosto }: { nosto: NostoType }) => {
           to={nosto.linkit?.[0]?.href}
           otsikko={nosto.otsikko}
         />
-        <OphTypography variant="body2" sx={{ color: 'inherit', flexGrow: 1 }}>
+        <OphTypography
+          variant="body2"
+          sx={{ color: 'inherit', flexGrow: 1, fontSize: bodyFontSize }}>
           {nosto.teksti}
         </OphTypography>
-        <MaterialIcon
-          icon="arrow_forward"
-          aria-hidden
-          className="arrow_icon"
-          sx={{ color: ophColors.grey400, alignSelf: 'flex-start' }}
-        />
+        {withArrowIcon && (
+          <MaterialIcon
+            icon="arrow_forward"
+            aria-hidden
+            className="arrow_icon"
+            sx={{ color: ophColors.grey400, alignSelf: 'flex-start' }}
+          />
+        )}
       </Box>
     </Paper>
   );
 };
 
-export const Nostot = ({ osio }: { osio: SivuOsio }) => {
+export const Nostot = ({
+  osio,
+  withArrowIcon,
+  bodyFontSize,
+}: {
+  osio: SivuOsio;
+} & NostoProps) => {
   return (
     <>
       {osio.nostot.map((nosto: NostoType) => {
-        return <Nosto nosto={nosto} key={nosto.id} />;
+        return (
+          <Nosto
+            nosto={nosto}
+            key={nosto.id}
+            withArrowIcon={withArrowIcon}
+            bodyFontSize={bodyFontSize}
+          />
+        );
       })}
     </>
   );
@@ -75,10 +104,12 @@ export const Nostot = ({ osio }: { osio: SivuOsio }) => {
 export const NostoOsio = ({
   osio,
   maxNumOfColumns = 4,
+  withArrowIcon,
+  bodyFontSize,
 }: {
   osio: SivuOsio;
   maxNumOfColumns?: number;
-}) => (
+} & NostoProps) => (
   <SivuSection osio={osio}>
     <Box
       sx={{
@@ -90,7 +121,7 @@ export const NostoOsio = ({
         },
         gap: 2,
       }}>
-      <Nostot osio={osio} />
+      <Nostot osio={osio} withArrowIcon={withArrowIcon} bodyFontSize={bodyFontSize} />
     </Box>
   </SivuSection>
 );
