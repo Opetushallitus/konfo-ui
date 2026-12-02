@@ -1,8 +1,13 @@
 import { useMemo } from 'react';
 
-import { toNostoOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
+import {
+  toCompleteNosto,
+  toNostoOsio,
+  toNostoWithKuvaAndTeksti,
+  toNostoWithTeksti,
+} from '../common/useContentfulData';
 
 // Hakee kielitutkintojen laskeutumissivun tiedot contentfulista ja purkaa viittaukset valmiiksi,
 // jotta komponenttien ei tarvitse käsitellä contentfulin tietorakennetta
@@ -17,18 +22,21 @@ export const useKielitutkinnotData = () => {
       ykiTestiinOsallistuminen: toNostoOsio(
         data,
         assetUrl,
+        toNostoWithKuvaAndTeksti,
         sivuData?.ykiTestiinOsallistuminenOtsikko,
         sivuData?.ykiTestiinOsallistuminenNostot
       ),
       ykiLisatietoa: toNostoOsio(
         data,
         assetUrl,
+        toNostoWithTeksti,
         sivuData?.ykiLisatietoaOtsikko,
         sivuData?.ykiLisatietoaNostot
       ),
       ajankohtaista: toNostoOsio(
         data,
         assetUrl,
+        toCompleteNosto,
         sivuData?.ajankohtaistaOtsikko,
         sivuData?.ajankohtaistaNostot
       ),
@@ -43,6 +51,7 @@ export const useKielitutkinnotData = () => {
       julkaisut: toNostoOsio(
         data,
         assetUrl,
+        toNostoWithKuvaAndTeksti,
         sivuData?.julkaisutOtsikko,
         sivuData?.julkaisutNostot
       ),
