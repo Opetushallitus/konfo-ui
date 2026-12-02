@@ -40,6 +40,7 @@ import {
   setKeyword,
   urlParamsChanged,
 } from '#/src/store/reducers/hakutulosSlice';
+import { KONFO_BASE_PATH } from '#/src/tools/paths';
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
 
 // Ajetaan aina kun etusivulle navigoidaan (myös selaimen takaisin/eteenpäin-napeilla),
@@ -71,7 +72,8 @@ const routes: Array<RouteObject> = [
         path: ':lng?',
         element: <TranslatedRoute />,
         children: [
-          // Uusi etusivu: oph-design-systemin teema, ei palveluita ja sisältö rajattu 1200px levyiseksi
+          // Uusi etusivu (/fi, /sv, /en): oph-design-systemin teema, ei palveluita ja sisältö rajattu
+          // 1200px levyiseksi
           {
             element: (
               <OphThemeRoute>
@@ -85,12 +87,19 @@ const routes: Array<RouteObject> = [
             ),
             children: [
               {
-                path: 'etusivu',
+                index: true,
                 element: <OpintopolkuEtusivu />,
                 loader: resetHakuStateLoader,
               },
             ],
           },
+        ],
+      },
+      // Konfon sivut ovat konfo-polun alla, esim. /konfo/fi/haku
+      {
+        path: 'konfo/:lng?',
+        element: <TranslatedRoute basePath={KONFO_BASE_PATH} />,
+        children: [
           {
             element: (
               <OphThemeRoute>
@@ -165,4 +174,4 @@ const routes: Array<RouteObject> = [
   },
 ];
 
-export const router = createBrowserRouter(routes, { basename: '/konfo' });
+export const router = createBrowserRouter(routes);

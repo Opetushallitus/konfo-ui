@@ -3,36 +3,30 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { KEEP_VALIKKO_OPEN_WIDTH } from '#/src/constants';
+import { getPageFromPathname } from '#/src/tools/paths';
 
-const getLocationPage = (location: Location) => location?.pathname?.split('/')?.[2];
+const getLocationPage = (location: Location) => getPageFromPathname(location.pathname);
 
 type AppState = {
-  hakutulosWidth: number;
-  sideMenuOpen: boolean;
+  isSideMenuOpen: boolean;
   currentPage: string | undefined;
   previousPage: string | undefined;
   closedHairiotiedotteetIds: Array<string>;
-  setHakutulosWidth: (width: number) => void;
-  setMenuState: (isOpen: boolean) => void;
+  setIsSideMenuOpen: (isOpen: boolean) => void;
   locationChanged: (location: Location) => void;
   setClosedHairiotiedotteetIds: (ids: Array<string>) => void;
 };
 
 const useAppState = create<AppState>()(
   immer((set) => ({
-    hakutulosWidth: 0,
-    sideMenuOpen: !(window.innerWidth < KEEP_VALIKKO_OPEN_WIDTH),
+    isSideMenuOpen: window.innerWidth >= KEEP_VALIKKO_OPEN_WIDTH,
     // currentPage tallennettu vain, jotta voidaan päätellä previousPage
     currentPage: undefined,
     previousPage: undefined,
     closedHairiotiedotteetIds: [],
-    setHakutulosWidth: (width: number) =>
+    setIsSideMenuOpen: (isOpen) =>
       set((state) => {
-        state.hakutulosWidth = width;
-      }),
-    setMenuState: (isOpen) =>
-      set((state) => {
-        state.sideMenuOpen = isOpen;
+        state.isSideMenuOpen = isOpen;
       }),
     locationChanged: (location: Location) =>
       set((state) => {
@@ -49,12 +43,12 @@ const useAppState = create<AppState>()(
   }))
 );
 
-export const useSideMenuOpen = (): [
-  AppState['sideMenuOpen'],
-  AppState['setMenuState'],
+export const useIsSideMenuOpen = (): [
+  AppState['isSideMenuOpen'],
+  AppState['setIsSideMenuOpen'],
 ] => {
-  const { sideMenuOpen, setMenuState } = useAppState();
-  return [sideMenuOpen, setMenuState];
+  const { isSideMenuOpen, setIsSideMenuOpen } = useAppState();
+  return [isSideMenuOpen, setIsSideMenuOpen];
 };
 
 export const usePreviousPage = () => useAppState((state) => state.previousPage);
@@ -63,11 +57,8 @@ export const usePreviousPage = () => useAppState((state) => state.previousPage);
 // aiheutti ongelmia reitityksessä
 export const useCurrentPage = () => getLocationPage(useLocation());
 
-// Nykyinen etusivu ('') tai uusi etusivu ('etusivu')
-export const useIsAtEtusivu = () => {
-  const page = useCurrentPage();
-  return page === '' || page === 'etusivu';
-};
+// Opintopolun etusivu (/fi) tai Konfon etusivu (/konfo/fi)
+export const useIsAtEtusivu = () => useCurrentPage() === '';
 
 export const useClosedHairioTiedotteet = (): [
   AppState['closedHairiotiedotteetIds'],
@@ -75,14 +66,6 @@ export const useClosedHairioTiedotteet = (): [
 ] => {
   const { closedHairiotiedotteetIds, setClosedHairiotiedotteetIds } = useAppState();
   return [closedHairiotiedotteetIds, setClosedHairiotiedotteetIds];
-};
-
-export const useHakutulosWidth = (): [
-  AppState['hakutulosWidth'],
-  AppState['setHakutulosWidth'],
-] => {
-  const { hakutulosWidth, setHakutulosWidth } = useAppState();
-  return [hakutulosWidth, setHakutulosWidth];
 };
 
 export const useLocationChanged = () => useAppState((state) => state.locationChanged);

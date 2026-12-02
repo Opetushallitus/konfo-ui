@@ -19,10 +19,9 @@ type Props = {
     nimi: Translateable;
     paikkakunnat: Array<Koodi>;
   };
-  isSmall: boolean;
 };
 
-export const OppilaitosKortti = ({ oppilaitos, isSmall }: Props) => {
+export const OppilaitosKortti = ({ oppilaitos }: Props) => {
   const { t } = useTranslation();
 
   const paikkakunnatStr = localizeArrayToCommaSeparated(oppilaitos?.paikkakunnat);
@@ -57,7 +56,6 @@ export const OppilaitosKortti = ({ oppilaitos, isSmall }: Props) => {
           : undefined,
         [paikkakunnatStr, createMaterialIcon('public', 'outlined')],
       ]}
-      isSmall={isSmall}
     />
   );
 };

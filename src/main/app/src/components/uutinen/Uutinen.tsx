@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { colors } from '#/src/colors';
-import { useSideMenu } from '#/src/hooks';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
 import { localize } from '#/src/tools/localization';
+import { konfoPath } from '#/src/tools/paths';
 import { withDefaultProps } from '#/src/tools/withDefaultProps';
 import {
   CfRecord,
@@ -57,7 +57,6 @@ export const Uutinen = ({ id }: { id: string }) => {
 
   const navigate = useNavigate();
   const { data, forwardTo, assetUrl } = useContentful();
-  const { state: isMenuOpen } = useSideMenu();
 
   const uutinen = data.uutinen[id];
   const link = (uutinen.sivu || {}).id;
@@ -67,14 +66,14 @@ export const Uutinen = ({ id }: { id: string }) => {
 
   const forwardToPage = (pageId?: string) => {
     if (pageId) {
-      navigate(`/${i18n.language}${forwardTo(pageId)}`);
+      navigate(konfoPath(i18n.language, forwardTo(pageId)));
     }
   };
 
   const timestamp = uutinen.formatoituUpdated || uutinen.formatoituCreated;
 
   return (
-    <Grid size={{ xs: 12, ...(isMenuOpen ? { sm: 12, md: 6 } : { sm: 6, md: 4 }) }}>
+    <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
       {' '}
       <UutinenCard
         elevation={3}

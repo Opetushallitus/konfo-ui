@@ -7,7 +7,8 @@ import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 
 import { supportedLanguages } from '#/src/tools/i18n';
 
-export const TranslatedRoute = () => {
+// basePath: polku, jonka jälkeen kieli on (esim. '/konfo' => /konfo/fi/haku)
+export const TranslatedRoute = ({ basePath = '' }: { basePath?: string }) => {
   const { i18n } = useTranslation();
   const location = useLocation();
   const params = useParams();
@@ -28,7 +29,7 @@ export const TranslatedRoute = () => {
     const langCookie = Cookies.get('lang');
     const newLocation = {
       ...location,
-      pathname: '/' + (langCookie ?? 'fi') + location.pathname,
+      pathname: `${basePath}/${langCookie ?? 'fi'}${location.pathname.slice(basePath.length)}`,
     };
 
     return <Navigate to={newLocation} replace />;
