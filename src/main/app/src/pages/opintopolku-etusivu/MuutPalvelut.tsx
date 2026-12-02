@@ -2,19 +2,17 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
-import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SivuSection } from '../common/SivuSection';
+import { PaperHeading } from '../common/PaperHeading';
+import { LINK_PAPER_SX } from '../common/utils';
+import { SivuOsio } from '../common/types';
 
 // Muut palvelut -osio: kuusi valkoista laatikkoa, isoilla näytöillä kolme rivissä. Kuvake otsikon
 // vasemmalla puolella ja sisältö tasattu vasemmalle.
 const MUUT_PALVELUT_MIN_WIDTH = '300px';
 
-export const MuutPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
-  <EtusivuSection osio={osio}>
+export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) => (
+  <SivuSection osio={osio}>
     <Box
       sx={{
         display: 'grid',
@@ -47,9 +45,10 @@ export const MuutPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
             }}
           />
           {/* Oikea reunus jättää tilaa nuolelle */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingRight: 4 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, paddingRight: 4 }}>
             <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '40px' }} />
             <PaperHeading
+              color={ophColors.green2}
               fontWeight={400}
               to={nosto.linkit?.[0]?.href}
               otsikko={nosto.otsikko}
@@ -59,5 +58,5 @@ export const MuutPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
         </Paper>
       ))}
     </Box>
-  </EtusivuSection>
+  </SivuSection>
 );

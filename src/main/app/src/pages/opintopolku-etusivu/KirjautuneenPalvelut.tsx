@@ -1,15 +1,13 @@
 import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
-import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SivuSection } from '../common/SivuSection';
+import { PaperHeading } from '../common/PaperHeading';
+import { LINK_PAPER_SX } from '../common/utils';
+import { SivuOsio } from '../common/types';
 
-export const KirjautuneenPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
-  <EtusivuSection osio={osio}>
+export const KirjautuneenPalvelut = ({ osio }: { osio: SivuOsio }) => (
+  <SivuSection osio={osio}>
     {osio.nostot.map((nosto) => (
       <Paper
         key={nosto.id}
@@ -30,5 +28,5 @@ export const KirjautuneenPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
         <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>
       </Paper>
     ))}
-  </EtusivuSection>
+  </SivuSection>
 );

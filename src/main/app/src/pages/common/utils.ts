@@ -29,3 +29,5 @@ export const LINK_PAPER_SX = {
     outlineOffset: '2px',
   },
 } as const;
+
+export const OPINTOPOLKU_ETUSIVU_MAX_WIDTH = 1440;

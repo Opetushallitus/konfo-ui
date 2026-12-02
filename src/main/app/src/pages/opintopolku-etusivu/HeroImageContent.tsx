@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { styled } from '#/src/theme';
-
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './opintopolkuEtusivuUtils';
+import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '../common/utils';
 
 // Ison näytön kuvassa on kaareva alareuna, sen alla raita ja valkoista tilaa. Sivun sisältö
 // nostetaan näin paljon kuvan alaosan päälle, jotta se alkaa suunnilleen kaaren alta. Prosentit

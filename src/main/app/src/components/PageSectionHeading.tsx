@@ -6,4 +6,8 @@ export const PageSectionHeading = styled(OphTypography)(({ theme }) => ({
   fontWeight: 400,
   lineHeight: '32px',
   marginBottom: theme.spacing(4),
+  [theme.breakpoints.down('md')]: {
+    fontSize: '26px',
+    marginBottom: theme.spacing(3),
+  },
 }));

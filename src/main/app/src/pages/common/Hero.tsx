@@ -1,16 +1,17 @@
 import { Box } from '@mui/material';
-import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
+import { OphTypography } from '@opetushallitus/oph-design-system';
 import { preload } from 'react-dom';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { styled } from '#/src/theme';
+import { HorizontalLine } from './HorizontalLine';
 
 const HERO_MAX_WIDTH = 1440;
 
 // Kuva on wrapperin taustakuvana ja teksti sen päällä tavallisessa sivuvirrassa,
 // joten wrapperin korkeus kasvaa tekstin mukana.
-const HeroWrapper = styled(Box, {
+export const HeroWrapper = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'kuva',
 })<{ kuva?: string }>(({ theme, kuva }) => ({
   maxWidth: `${HERO_MAX_WIDTH}px`,
@@ -26,6 +27,11 @@ const HeroWrapper = styled(Box, {
     paddingTop: `min(5vw, ${HERO_MAX_WIDTH * 0.06}px)`,
     [theme.breakpoints.down('md')]: {
       maxWidth: '100%',
+    },
+  },
+  '& h1': {
+    [theme.breakpoints.down('sm')]: {
+      maxWidth: '60%',
     },
   },
   '& .hero-text': {
@@ -45,21 +51,17 @@ const HeroWrapper = styled(Box, {
       paddingLeft: theme.spacing(3),
     },
   },
-  '& hr': {
-    border: 'none',
-    width: '65px',
-    height: '4px',
-    backgroundColor: ophColors.green2,
-    margin: theme.spacing(1, 0),
-    [theme.breakpoints.down('md')]: {
-      height: '2px',
-    },
-  },
 }));
 
-export const KielitutkinnotHero = ({ kuvaDesktop }: { kuvaDesktop?: string }) => {
-  const { t } = useTranslation();
-
+export const Hero = ({
+  translationKey,
+  children,
+  kuvaDesktop,
+}: {
+  translationKey: string;
+  children?: React.ReactNode;
+  kuvaDesktop?: string;
+}) => {
   // Sivun suurin kuva: ladataan ensimmäisenä, vaikka se on CSS-taustakuva
   if (kuvaDesktop) {
     preload(kuvaDesktop, { as: 'image', fetchPriority: 'high' });
@@ -70,26 +72,29 @@ export const KielitutkinnotHero = ({ kuvaDesktop }: { kuvaDesktop?: string }) =>
       <Box className="hero-content">
         {/* Sivumarginaalit samoin kuin footerissa ja sivun sisällössä */}
         <WithSideMargins>
-          <Box className="hero-text">
-            <OphTypography variant="h1">{t('kielitutkinnot.otsikko')}</OphTypography>
-            <hr />
-            <OphTypography component="p" sx={{ fontSize: '20px', marginBottom: 2 }}>
-              {t('kielitutkinnot.ingressi')}
-            </OphTypography>
-            <Box className="hero-kuvaus">
-              {/* Käännöksessä kappaleet <p> ja lista <ul><li>, jotka korvataan näillä komponenteilla */}
-              <Trans
-                i18nKey="kielitutkinnot.kuvaus"
-                components={{
-                  p: <OphTypography variant="body1" component="p" />,
-                  ul: <ul />,
-                  li: <OphTypography variant="body1" component="li" />,
-                }}
-              />
-            </Box>
-          </Box>
+          <HeroContent translationKey={translationKey}>{children}</HeroContent>
         </WithSideMargins>
       </Box>
     </HeroWrapper>
+  );
+};
+
+export const HeroContent = ({
+  translationKey,
+  children,
+}: {
+  translationKey: string;
+  children?: React.ReactNode;
+}) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <OphTypography variant="h1">{t(`${translationKey}.otsikko`)}</OphTypography>
+      <HorizontalLine />
+      <OphTypography component="p" sx={{ fontSize: '20px', marginBottom: 2 }}>
+        {t(`${translationKey}.ingressi`)}
+      </OphTypography>
+      {children}
+    </>
   );
 };

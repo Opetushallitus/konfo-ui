@@ -3,15 +3,10 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
-import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import {
-  EtusivuNosto,
-  EtusivuOsio,
-} from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SivuSection } from '../common/SivuSection';
+import { PaperHeading } from '../common/PaperHeading';
+import { LINK_PAPER_SX } from '../common/utils';
+import { NostoType, SivuOsio } from '../common/types';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {
@@ -21,11 +16,11 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
 
 // Ajankohtaista-osio: laatikoissa ylhäältä alas kuva, tyyppi, otsikko, asiasanat ja julkaisuaika.
 // Isoilla näytöillä kolme laatikkoa rinnakkain.
-export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
+export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
   const { t } = useTranslation();
 
   return (
-    <EtusivuSection osio={osio}>
+    <SivuSection osio={osio}>
       <Box
         sx={{
           display: 'grid',
@@ -36,7 +31,7 @@ export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
           },
           gap: 4,
         }}>
-        {osio.nostot.map((nosto: EtusivuNosto) => {
+        {osio.nostot.map((nosto: NostoType) => {
           const julkaistu = nosto.julkaisuaika && formatJulkaisuaika(nosto.julkaisuaika);
           return (
             <Paper
@@ -119,6 +114,6 @@ export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
           );
         })}
       </Box>
-    </EtusivuSection>
+    </SivuSection>
   );
 };

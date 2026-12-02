@@ -1,33 +1,7 @@
-// Uuden etusivun osioiden yhteiset osat
-import { useId } from 'react';
-
-import { Box } from '@mui/material';
 import { OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { SmartLink } from '#/src/components/common/SmartLink';
-import { PAPER_LINK_CLASS } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
-import { PageSectionHeading } from '#/src/components/PageSectionHeading';
-
-// Etusivun osio otsikkoineen. Osiota ei näytetä, jos siinä ei ole nostoja.
-// Otsikko nimeää osion, jolloin se on ruudunlukijalle nimetty alue (region-maamerkki).
-export const EtusivuSection = ({
-  osio,
-  children,
-}: {
-  osio: EtusivuOsio;
-  children: React.ReactNode;
-}) => {
-  const headingId = useId();
-  return osio.nostot.length > 0 ? (
-    <Box component="section" aria-labelledby={headingId} sx={{ marginTop: 6 }}>
-      <PageSectionHeading component="h2" id={headingId}>
-        {osio.otsikko}
-      </PageSectionHeading>
-      {children}
-    </Box>
-  ) : null;
-};
+import { PAPER_LINK_CLASS } from './utils';
 
 const PaperHeadingContent = ({
   children,
@@ -47,7 +21,11 @@ const PaperHeadingContent = ({
           className={PAPER_LINK_CLASS}
           href={to}
           target={target}
-          variant="body1">
+          sx={{
+            '&:focus-visible': {
+              outline: 'none',
+            },
+          }}>
           {children}
         </OphLink>
       ) : (
@@ -90,7 +68,7 @@ const otsikkoWithExternalDomain = (
 export const PaperHeading = ({
   color = 'inherit',
   fontWeight = 600,
-  fontSize = '24px',
+  fontSize = '18px',
   to,
   otsikko,
 }: {
@@ -102,12 +80,16 @@ export const PaperHeading = ({
 }) => {
   const isKonfoLink = to?.includes('/konfo');
   return (
-    <OphTypography component="h3" sx={{ fontSize, color, fontWeight }}>
+    <OphTypography
+      component="h3"
+      sx={{
+        fontSize,
+        color,
+        fontWeight,
+      }}>
       <PaperHeadingContent to={to} linkShouldOpenInNewTab={!isKonfoLink}>
         {otsikkoWithExternalDomain(!isKonfoLink, otsikko, to)}
       </PaperHeadingContent>
     </OphTypography>
   );
 };
-
-export const OPINTOPOLKU_ETUSIVU_MAX_WIDTH = 1440;
