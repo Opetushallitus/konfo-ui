@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
+import { NostoHeadingDomainLink } from '../common/NostoHeadingDomainLink';
 import { LINK_PAPER_SX } from '../common/utils';
 import { NostoType, SivuOsio } from '../common/types';
 
@@ -75,6 +76,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
                   fontWeight={400}
                   to={nosto.linkit?.[0]?.href}
                   otsikko={nosto.otsikko}
+                  linkComponent={NostoHeadingDomainLink}
                 />
                 {nosto.asiasanat && nosto.asiasanat.length > 0 && (
                   <Box
