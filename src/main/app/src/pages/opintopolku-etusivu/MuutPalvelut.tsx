@@ -3,7 +3,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SivuSection } from '../common/SivuSection';
-import { PaperHeading } from '../common/PaperHeading';
+import { NostoHeading } from '../common/NostoHeading';
 import { LINK_PAPER_SX, LINK_PAPER_ARROW_CLASS } from '../common/utils';
 import { SivuOsio } from '../common/types';
 
@@ -47,7 +47,7 @@ export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) => (
           {/* Oikea reunus jättää tilaa nuolelle */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingRight: 4 }}>
             <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '40px' }} />
-            <PaperHeading
+            <NostoHeading
               fontWeight={400}
               color={ophColors.green2}
               to={nosto.linkit?.[0]?.href}

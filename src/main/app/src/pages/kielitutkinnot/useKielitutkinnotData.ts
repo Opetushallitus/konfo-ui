@@ -7,7 +7,7 @@ import {
   toNostoOsio,
   toNostoWithKuvaAndTeksti,
   toNostoWithTeksti,
-} from '../common/useContentfulData';
+} from '../common/contentfulDataUtils';
 
 // Hakee kielitutkintojen laskeutumissivun tiedot contentfulista ja purkaa viittaukset valmiiksi,
 // jotta komponenttien ei tarvitse käsitellä contentfulin tietorakennetta

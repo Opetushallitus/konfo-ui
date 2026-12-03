@@ -4,7 +4,7 @@ import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
 import { NostoType } from '../common/types';
-import { toLinkit, toNostoBase, toNostoOsio } from '../common/useContentfulData';
+import { toLinkit, toNostoBase, toNostoOsio } from '../common/contentfulDataUtils';
 
 export type OsioWithSingleNosto = {
   otsikko?: string;

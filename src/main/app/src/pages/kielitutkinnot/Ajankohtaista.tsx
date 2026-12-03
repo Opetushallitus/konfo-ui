@@ -4,7 +4,7 @@ import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
 import { SivuSection } from '../common/SivuSection';
-import { PaperHeading } from '../common/PaperHeading';
+import { NostoHeading } from '../common/NostoHeading';
 import { NostoHeadingDomainLink } from '../common/NostoHeadingDomainLink';
 import { LINK_PAPER_SX } from '../common/utils';
 import { NostoType, SivuOsio } from '../common/types';
@@ -70,7 +70,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
                     {nosto.tyyppi}
                   </OphTypography>
                 )}
-                <PaperHeading
+                <NostoHeading
                   color={ophColors.green2}
                   fontSize="20px"
                   fontWeight={400}
