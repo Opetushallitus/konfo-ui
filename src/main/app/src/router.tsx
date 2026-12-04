@@ -14,6 +14,7 @@ import { KonfoEtusivu } from '#/src/components/KonfoEtusivu';
 import { HakuLabel } from '#/src/components/haku/HakuLabel';
 import { HakuPage } from '#/src/components/haku/HakuPage';
 import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
+import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
 import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
@@ -25,8 +26,7 @@ import { SuosikitPage } from '#/src/components/SuosikitPage';
 import { SuosikitVertailuPage } from '#/src/components/SuosikitVertailuPage';
 import { ToteutusPage } from '#/src/components/toteutus/ToteutusPage';
 import { TranslatedRoute } from '#/src/components/TranslatedRoute';
-import { OpintopolkuEtusivu } from '#/src/components/opintopolku-etusivu/OpintopolkuEtusivu';
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
+import { OpintopolkuEtusivu } from '#/src/pages/opintopolku-etusivu/OpintopolkuEtusivu';
 import {
   ValintaperustePage,
   ValintaperustePreviewPage,
@@ -40,7 +40,10 @@ import {
   setKeyword,
   urlParamsChanged,
 } from '#/src/store/reducers/hakutulosSlice';
+import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
+
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
+import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './pages/common/utils';
 
 // Ajetaan aina kun etusivulle navigoidaan (myös selaimen takaisin/eteenpäin-napeilla),
 // eli hakutulosvalinnat ovat tyhjät ennen kuin sivu renderöityy - ei vaadi erillistä efektiä.
@@ -71,15 +74,14 @@ const routes: Array<RouteObject> = [
         path: ':lng?',
         element: <TranslatedRoute />,
         children: [
-          // Uusi etusivu: oph-design-systemin teema, ei palveluita ja sisältö rajattu 1200px levyiseksi
           {
             element: (
               <OphThemeRoute>
                 <DefaultLayout
                   palvelutVisible={false}
-                  contentMaxWidth={1200}
+                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  backgroundColor={colors.pageBackgroundGray}
+                  backgroundColor={colors.backgroundGrey}
                 />
               </OphThemeRoute>
             ),
@@ -88,6 +90,14 @@ const routes: Array<RouteObject> = [
                 path: 'etusivu',
                 element: <OpintopolkuEtusivu />,
                 loader: resetHakuStateLoader,
+              },
+              {
+                path: 'kielitutkinnot',
+                element: <KielitutkinnotPage />,
+              },
+              {
+                path: 'tutkintojen-tunnustaminen',
+                element: <TutuLaskeutumissivu />,
               },
             ],
           },

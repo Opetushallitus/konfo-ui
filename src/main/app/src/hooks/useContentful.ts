@@ -31,8 +31,11 @@ const initialContentfulData: ContentfulData = {
   hairiotiedote: {},
   tutkintojenTunnustamisenPalveluopas: {},
   opintopolkuEtusivu: {},
+  kielitutkinnotLaskeutumissivu: {},
+  tutkintojenTunnustaminenLaskeutumissivu: {},
   nosto: {},
   linkki: {},
+  faq: {},
 };
 
 const assetUrl = (url?: string) =>
@@ -120,7 +123,11 @@ export const useContentful = ({ language }: UseContentfulOptions = {}) => {
       murupolku,
       assetUrl,
       slugsToIds,
-      data: contentfulData ?? initialContentfulData,
+      // Ladattu data sisältää vain ne sisältötyypit, joille manifestissa on sisältöä kyseisellä kielellä,
+      // joten täydennetään puuttuvat tyypit tyhjillä oletuksilla.
+      data: contentfulData
+        ? { ...initialContentfulData, ...contentfulData }
+        : initialContentfulData,
       isLoading: isLoadingContent || isEmpty(slugsToIds),
       isError: isManifestError || isContentError,
     }),
