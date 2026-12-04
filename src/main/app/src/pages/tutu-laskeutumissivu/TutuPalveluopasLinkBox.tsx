@@ -95,7 +95,7 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
   const { t } = useTranslation();
   const { nosto } = osio;
   const headingId = useId();
-  const href = nosto?.linkit?.[0].href;
+  const href = nosto?.linkit?.[0]?.href;
 
   return nosto && href ? (
     <LandingpageSection otsikko={osio.otsikko} headingId={headingId}>

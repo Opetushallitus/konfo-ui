@@ -3,16 +3,16 @@ import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
 import { NostoType, SivuOsio, NostoRef } from '../common/types';
 import { resolveNostot } from '../opintopolku-etusivu/useOpintopolkuEtusivuData';
 
-export const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) => {
-  return nosto?.linkit?.map((linkRef) => {
-    const linkki = data.linkki[linkRef.id ?? ''];
-    return {
-      id: linkki.id,
-      href: linkki.href,
-      variant: linkki.variant,
-    };
-  });
-};
+// Ohitetaan viittaukset, joita vastaavaa linkkiä ei löydy (esim. julkaisematon linkki)
+const resolveLinkit = (nosto: ContentfulNosto, data: ContentfulData) =>
+  nosto?.linkit?.flatMap((linkRef) => data.linkki[linkRef?.id ?? ''] ?? []);
+
+export const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) =>
+  resolveLinkit(nosto, data)?.map((linkki) => ({
+    id: linkki.id,
+    href: linkki.href,
+    variant: linkki.variant,
+  }));
 
 export const toNostoBase = (data: ContentfulData, nosto: ContentfulNosto) => ({
   id: nosto.id,
@@ -46,15 +46,12 @@ export const toCompleteNosto =
     tyyppi: nosto.tyyppi,
     asiasanat: parseArrayField(nosto.asiasanat),
     julkaisuaika: nosto.julkaisuaika,
-    linkit: nosto.linkit?.map((linkRef) => {
-      const linkki = data.linkki[linkRef.id ?? ''];
-      return {
-        id: linkki.id,
-        teksti: linkki.teksti,
-        href: linkki.href,
-        variant: linkki.variant,
-      };
-    }),
+    linkit: resolveLinkit(nosto, data)?.map((linkki) => ({
+      id: linkki.id,
+      teksti: linkki.teksti,
+      href: linkki.href,
+      variant: linkki.variant,
+    })),
   });
 
 // Muodostaa osion otsikosta ja nostoviittauksista. Käytetään myös muilla contentful-sivuilla,
