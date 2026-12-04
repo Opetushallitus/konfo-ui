@@ -72,8 +72,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
                 )}
                 <NostoHeading
                   color={ophColors.green2}
-                  fontSize="20px"
-                  fontWeight={400}
+                  size="small"
                   to={nosto.linkit?.[0]?.href}
                   otsikko={nosto.otsikko}
                   linkComponent={NostoHeadingDomainLink}
