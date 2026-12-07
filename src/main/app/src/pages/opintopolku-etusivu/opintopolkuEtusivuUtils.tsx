@@ -46,8 +46,7 @@ const PaperHeadingContent = ({
           component={SmartLink}
           className={PAPER_LINK_CLASS}
           href={to}
-          target={target}
-          variant="body1">
+          target={target}>
           {children}
         </OphLink>
       ) : (
@@ -102,7 +101,9 @@ export const PaperHeading = ({
 }) => {
   const isKonfoLink = to?.includes('/konfo');
   return (
-    <OphTypography component="h3" sx={{ fontSize, color, fontWeight }}>
+    <OphTypography
+      component="h3"
+      sx={{ fontSize, color, fontWeight, wordBreak: 'break-word' }}>
       <PaperHeadingContent to={to} linkShouldOpenInNewTab={!isKonfoLink}>
         {otsikkoWithExternalDomain(!isKonfoLink, otsikko, to)}
       </PaperHeadingContent>
