@@ -3,7 +3,7 @@ import { OphTypography } from '@opetushallitus/oph-design-system';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { PAPER_LINK_CLASS } from './utils';
 
-export type PaperHeadingLinkProps = {
+export type NostoHeadingLinkProps = {
   className?: string;
   href: string;
   children: React.ReactNode;
@@ -12,7 +12,7 @@ export type PaperHeadingLinkProps = {
 // Laatikon otsikko on laatikon ainoa linkki. Linkin ::after-elementti venytetään koko laatikon
 // kokoiseksi (LINK_PAPER_SX), jolloin koko laatikko on klikattava, mutta ruudunlukija lukee
 // linkin nimeksi vain otsikon. Linkkikomponentin voi vaihtaa linkComponent-propilla.
-export const PaperHeading = ({
+export const NostoHeading = ({
   color = 'inherit',
   fontWeight = 400,
   fontSize = '18px',
@@ -25,7 +25,7 @@ export const PaperHeading = ({
   fontSize?: string;
   to?: string;
   otsikko?: string;
-  linkComponent?: React.ComponentType<PaperHeadingLinkProps>;
+  linkComponent?: React.ComponentType<NostoHeadingLinkProps>;
 }) => (
   <OphTypography component="h3" sx={{ fontSize, color, fontWeight }}>
     {to ? (

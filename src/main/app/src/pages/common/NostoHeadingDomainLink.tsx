@@ -1,7 +1,7 @@
 import { OphLink } from '@opetushallitus/oph-design-system';
 
 import { SmartLink } from '#/src/components/common/SmartLink';
-import { PaperHeadingLinkProps } from './PaperHeading';
+import { NostoHeadingLinkProps } from './NostoHeading';
 
 // Palauttaa absoluuttisen URL:n domainin ilman www-etuliitettä. Suhteellisille URL:eille undefined.
 const getDomain = (url: string): string | undefined => {
@@ -20,7 +20,7 @@ export const NostoHeadingDomainLink = ({
   className,
   href,
   children,
-}: PaperHeadingLinkProps) => {
+}: NostoHeadingLinkProps) => {
   const opensInNewTab = !href.includes('/konfo');
   const domain = opensInNewTab ? getDomain(href) : undefined;
 

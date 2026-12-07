@@ -2,7 +2,7 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { SivuSection } from '../common/SivuSection';
-import { PaperHeading } from '../common/PaperHeading';
+import { NostoHeading } from '../common/NostoHeading';
 import { LINK_PAPER_SX } from '../common/utils';
 import { SivuOsio } from '../common/types';
 
@@ -20,7 +20,7 @@ export const KirjautuneenPalvelut = ({ osio }: { osio: SivuOsio }) => (
           textAlign: 'center',
         }}>
         <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '38px' }} />
-        <PaperHeading
+        <NostoHeading
           fontSize="20px"
           color={ophColors.green2}
           to={nosto.linkit?.[0]?.href}

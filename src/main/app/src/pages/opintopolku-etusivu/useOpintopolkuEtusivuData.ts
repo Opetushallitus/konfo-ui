@@ -4,7 +4,7 @@ import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 import { ContentfulData } from '#/src/types/ContentfulTypes';
 import { NostoRef } from '../common/types';
-import { toCompleteNosto, toNostoOsio } from '../common/useContentfulData';
+import { toCompleteNosto, toNostoOsio } from '../common/contentfulDataUtils';
 
 // Hakee uuden etusivun tiedot contentfulista ja purkaa viittaukset (nostot, linkit, kuvat) valmiiksi,
 // jotta komponenttien ei tarvitse käsitellä contentfulin tietorakennetta
