@@ -2,7 +2,11 @@ import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 import { Box } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
 import { HorizontalLine } from './HeroImageContent';
-import { YhteystiedotType } from './useTutuLaskeutumissivuData';
+
+export type YhteystiedotType = {
+  otsikko?: string;
+  sisalto?: string;
+};
 
 export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType }) => {
   const headingId = 'yhteystiedot-section';

@@ -2,16 +2,16 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
 import { LINK_PAPER_SX } from '../common/utils';
+import { SivuOsio } from '../common/types';
 
 // Muut palvelut -osio: kuusi valkoista laatikkoa, isoilla näytöillä kolme rivissä. Kuvake otsikon
 // vasemmalla puolella ja sisältö tasattu vasemmalle.
 const MUUT_PALVELUT_MIN_WIDTH = '300px';
 
-export const MuutPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
+export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) => (
   <SivuSection osio={osio}>
     <Box
       sx={{

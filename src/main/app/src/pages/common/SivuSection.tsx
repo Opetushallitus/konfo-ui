@@ -1,8 +1,8 @@
 import { useId } from 'react';
 
 import { Box } from '@mui/material';
-import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { PageSectionHeading } from '#/src/components/PageSectionHeading';
+import { SivuOsio } from './types';
 
 // Etusivun osio otsikkoineen. Osiota ei näytetä, jos siinä ei ole nostoja.
 // Otsikko nimeää osion, jolloin se on ruudunlukijalle nimetty alue (region-maamerkki).
@@ -10,7 +10,7 @@ export const SivuSection = ({
   osio,
   children,
 }: {
-  osio: EtusivuOsio;
+  osio: SivuOsio;
   children: React.ReactNode;
 }) => {
   const headingId = useId();

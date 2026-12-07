@@ -1,12 +1,12 @@
 import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
-import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
 import { LINK_PAPER_SX } from '../common/utils';
+import { SivuOsio } from '../common/types';
 
-export const KirjautuneenPalvelut = ({ osio }: { osio: EtusivuOsio }) => (
+export const KirjautuneenPalvelut = ({ osio }: { osio: SivuOsio }) => (
   <SivuSection osio={osio}>
     {osio.nostot.map((nosto) => (
       <Paper

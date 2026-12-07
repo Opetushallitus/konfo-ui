@@ -2,15 +2,12 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import {
-  EtusivuOsio,
-  EtusivuNosto,
-} from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from './SivuSection';
 import { PaperHeading } from './PaperHeading';
 import { LINK_PAPER_SX } from './utils';
+import { NostoType, SivuOsio } from './types';
 
-const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
+const Nosto = ({ nosto }: { nosto: NostoType }) => {
   return (
     <Paper
       sx={{
@@ -61,10 +58,10 @@ const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
   );
 };
 
-export const Nostot = ({ osio }: { osio: EtusivuOsio }) => {
+export const Nostot = ({ osio }: { osio: SivuOsio }) => {
   return (
     <>
-      {osio.nostot.map((nosto: EtusivuNosto) => {
+      {osio.nostot.map((nosto: NostoType) => {
         return <Nosto nosto={nosto} key={nosto.id} />;
       })}
     </>
@@ -75,7 +72,7 @@ export const Nostot = ({ osio }: { osio: EtusivuOsio }) => {
 // sekä Tutu-laskeutumissivun päätöksen hakeminen ja usein kysytyt kysymykset):
 // laatikoissa kuva ylhäällä (jos nostolla on kuva), sen alla vihreä otsikko, pieni teksti ja nuoli.
 // Isoilla näytöillä neljä laatikkoa rinnakkain.
-export const NostoOsio = ({ osio }: { osio: EtusivuOsio }) => (
+export const NostoOsio = ({ osio }: { osio: SivuOsio }) => (
   <SivuSection osio={osio}>
     <Box
       sx={{

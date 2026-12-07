@@ -1,10 +1,10 @@
 import { Box } from '@mui/material';
 
-import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { Nostot } from '../common/NostoOsio';
 import { SivuSection } from '../common/SivuSection';
+import { SivuOsio } from '../common/types';
 
-export const VideotOsio = ({ osio }: { osio: EtusivuOsio }) => (
+export const VideotOsio = ({ osio }: { osio: SivuOsio }) => (
   <SivuSection osio={osio}>
     <Box
       sx={{
