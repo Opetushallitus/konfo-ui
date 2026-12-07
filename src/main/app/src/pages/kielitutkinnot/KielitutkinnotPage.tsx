@@ -19,6 +19,7 @@ export const KielitutkinnotPage = () => {
     useinKysytytKysymykset,
     ajankohtaista,
     yhteystiedot,
+    julkaisut,
   } = useKielitutkinnotData();
 
   return (
@@ -39,8 +40,13 @@ export const KielitutkinnotPage = () => {
                 kysymykset={useinKysytytKysymykset.kysymykset}
               />
               <Ajankohtaista osio={ajankohtaista} />
+              <NostoOsio
+                osio={julkaisut}
+                maxNumOfColumns={3}
+                withArrowIcon={false}
+                bodyFontSize={'16px'}
+              />
               <Yhteystiedot yhteystiedot={yhteystiedot} />
-              {/* TODO: Kielitutkintojen laskeutumissivun muu sisältö */}
             </WithSideMargins>
           </Box>
         </>
