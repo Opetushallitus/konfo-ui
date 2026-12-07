@@ -2,8 +2,6 @@ import { Link, Grid, Typography, useTheme } from '@mui/material';
 import { size } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
 
-import { useHakutulosWidth } from '#/src/store/reducers/appSlice';
-
 import { KoulutusKortti } from './hakutulosKortit/KoulutusKortti';
 import { OppilaitosKortti } from './hakutulosKortit/OppilaitosKortti';
 
@@ -23,15 +21,12 @@ export const HakutulosResults = ({
   const theme = useTheme();
   const { t } = useTranslation();
 
-  const [hakutulosWidth] = useHakutulosWidth();
-  const isSmall = hakutulosWidth < theme.breakpoints.values['sm'];
-
   if (selectedTab === 'koulutus' && size(koulutusHits) > 0) {
     return (
-      <ul role="list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {koulutusHits.map((koulutus) => (
-          <li key={koulutus.oid} role="listitem">
-            <KoulutusKortti koulutus={koulutus} isSmall={isSmall} />
+          <li key={koulutus.oid}>
+            <KoulutusKortti koulutus={koulutus} />
           </li>
         ))}
       </ul>
@@ -39,10 +34,10 @@ export const HakutulosResults = ({
   }
   if (selectedTab === 'oppilaitos' && size(oppilaitosHits) > 0) {
     return (
-      <ul role="list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {oppilaitosHits.map((oppilaitos) => (
-          <li key={oppilaitos.oid} role="listitem">
-            <OppilaitosKortti oppilaitos={oppilaitos} isSmall={isSmall} />
+          <li key={oppilaitos.oid}>
+            <OppilaitosKortti oppilaitos={oppilaitos} />
           </li>
         ))}
       </ul>
