@@ -2,12 +2,12 @@ import { Box, Paper } from '@mui/material';
 import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
-import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
+import { LINK_PAPER_SX } from '../common/utils';
 
 const LinkButton = ({
   color,
