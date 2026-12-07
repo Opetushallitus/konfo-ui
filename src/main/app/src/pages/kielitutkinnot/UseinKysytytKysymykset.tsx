@@ -42,7 +42,8 @@ export const UseinKysytytKysymykset = ({
               <OphTypography
                 component="h3"
                 variant="body1"
-                sx={{ color: ophColors.green2 }}>
+                /**NOTE: ODS:n green2 ei tässä tarjoaisi saavutettavuuden kannalta tarpeeksi kontrastia harmaan taustan kanssa */
+                sx={{ color: colors.green700 }}>
                 {faq.kysymys}
               </OphTypography>
             </AccordionSummary>
