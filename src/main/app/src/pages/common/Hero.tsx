@@ -91,7 +91,7 @@ export const HeroContent = ({
     <>
       <OphTypography variant="h1">{t(`${translationKey}.otsikko`)}</OphTypography>
       <HorizontalLine />
-      <OphTypography component="p" sx={{ fontSize: '20px', marginBottom: 2 }}>
+      <OphTypography component="p" sx={{ typography: 'ingress', marginBottom: 2 }}>
         {t(`${translationKey}.ingressi`)}
       </OphTypography>
       {children}

@@ -44,7 +44,8 @@ export const KielitutkinnotPage = () => {
                 osio={julkaisut}
                 maxNumOfColumns={3}
                 withArrowIcon={false}
-                bodyFontSize={'16px'}
+                bodyFontSize="medium"
+                headingSize="small"
               />
               <Yhteystiedot yhteystiedot={yhteystiedot} />
             </WithSideMargins>
