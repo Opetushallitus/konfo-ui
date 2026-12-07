@@ -68,7 +68,7 @@ const otsikkoWithExternalDomain = (
 export const PaperHeading = ({
   color = 'inherit',
   fontWeight = 600,
-  fontSize = '24px',
+  fontSize = '18px',
   to,
   otsikko,
 }: {
@@ -86,7 +86,6 @@ export const PaperHeading = ({
         fontSize,
         color,
         fontWeight,
-        wordBreak: 'break-word',
       }}>
       <PaperHeadingContent to={to} linkShouldOpenInNewTab={!isKonfoLink}>
         {otsikkoWithExternalDomain(!isKonfoLink, otsikko, to)}
