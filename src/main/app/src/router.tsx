@@ -42,6 +42,7 @@ import {
 } from '#/src/store/reducers/hakutulosSlice';
 import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
 
+import { KONFO_BASE_PATH } from '#/src/tools/paths';
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
 import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './pages/common/utils';
 
@@ -61,6 +62,18 @@ const syncHakuParamsLoader = ({ request, params }: LoaderFunctionArgs) => {
   return null;
 };
 
+// Opintopolun etusivun ja laskeutumissivujen yhteinen ulkoasu
+const opintopolkuLayout = (
+  <OphThemeRoute>
+    <DefaultLayout
+      palvelutVisible={false}
+      contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+      pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+      backgroundColor={colors.backgroundGrey}
+    />
+  </OphThemeRoute>
+);
+
 const routes: Array<RouteObject> = [
   {
     element: (
@@ -75,22 +88,26 @@ const routes: Array<RouteObject> = [
         element: <TranslatedRoute />,
         children: [
           {
-            element: (
-              <OphThemeRoute>
-                <DefaultLayout
-                  palvelutVisible={false}
-                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  backgroundColor={colors.backgroundGrey}
-                />
-              </OphThemeRoute>
-            ),
+            element: opintopolkuLayout,
             children: [
               {
-                path: 'etusivu',
+                index: true,
                 element: <OpintopolkuEtusivu />,
                 loader: resetHakuStateLoader,
               },
+            ],
+          },
+        ],
+      },
+      // Konfon sivut ovat konfo-polun alla, esim. /konfo/fi/haku
+      {
+        path: 'konfo/:lng?',
+        element: <TranslatedRoute basePath={KONFO_BASE_PATH} />,
+        children: [
+          // Laskeutumissivut käyttävät etusivun ulkoasua, mutta ovat konfo-polun alla
+          {
+            element: opintopolkuLayout,
+            children: [
               {
                 path: 'kielitutkinnot',
                 element: <KielitutkinnotPage />,
@@ -175,4 +192,4 @@ const routes: Array<RouteObject> = [
   },
 ];
 
-export const router = createBrowserRouter(routes, { basename: '/konfo' });
+export const router = createBrowserRouter(routes);
