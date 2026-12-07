@@ -68,7 +68,7 @@ export const TutuOpas = () => {
         <Murupolku
           path={[
             {
-              name: t('tutu-laskeutumissivu.title'),
+              name: t('tutu-laskeutumissivu.otsikko'),
               link: `/konfo/${language}/tutkintojen-tunnustaminen`,
             },
             { name: t('tutu.tutu-opas.tutu-opas') },
