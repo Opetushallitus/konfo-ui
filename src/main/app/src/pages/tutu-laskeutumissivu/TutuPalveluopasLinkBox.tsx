@@ -2,7 +2,7 @@ import { Box, Paper } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { ophColors, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 
-import { PageSectionHeading } from '#/src/components/PageSectionHeading';
+import { LandingpageSection } from '../common/LandingpageSection';
 import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
 import { useId } from 'react';
 import Markdown from 'markdown-to-jsx/react';
@@ -97,34 +97,29 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
   const headingId = useId();
   const href = nosto?.linkit?.[0].href;
 
-  return (
-    <Box component="section" sx={{ marginTop: 6 }}>
-      <PageSectionHeading component="h2" id={headingId}>
-        {osio.otsikko}
-      </PageSectionHeading>
-      {nosto && href ? (
-        // Koko laatikko toimii linkkinä ja klikattavana elementtinä, ei pelkästään StyledButton
-        <StyledOphLink component={SmartLink} href={href} aria-labelledby={headingId}>
-          <Nosto>
-            {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
-            <NostoTextContainer>
-              {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
-              {nosto.otsikko && (
-                <NostoOtsikko component="h3" variant="h3">
-                  {nosto.otsikko}
-                </NostoOtsikko>
-              )}
-              {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
-              <StyledButtonLikeBox>
-                <OphTypography variant="body1" color="inherit">
-                  {t('tutu-laskeutumissivu.aloita-selvitys')}
-                </OphTypography>
-                <ArrowForward sx={{ marginLeft: theme.spacing(1), fontSize: 18 }} />
-              </StyledButtonLikeBox>
-            </NostoTextContainer>
-          </Nosto>
-        </StyledOphLink>
-      ) : null}
-    </Box>
-  );
+  return nosto && href ? (
+    <LandingpageSection otsikko={osio.otsikko} headingId={headingId}>
+      {/* Koko laatikko toimii linkkinä ja klikattavana elementtinä, ei pelkästään StyledButton */}
+      <StyledOphLink component={SmartLink} href={href} aria-labelledby={headingId}>
+        <Nosto>
+          {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
+          <NostoTextContainer>
+            {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
+            {nosto.otsikko && (
+              <NostoOtsikko component="h3" variant="h3">
+                {nosto.otsikko}
+              </NostoOtsikko>
+            )}
+            {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
+            <StyledButtonLikeBox>
+              <OphTypography variant="body1" color="inherit">
+                {t('tutu-laskeutumissivu.aloita-selvitys')}
+              </OphTypography>
+              <ArrowForward sx={{ marginLeft: theme.spacing(1), fontSize: 18 }} />
+            </StyledButtonLikeBox>
+          </NostoTextContainer>
+        </Nosto>
+      </StyledOphLink>
+    </LandingpageSection>
+  ) : null;
 };

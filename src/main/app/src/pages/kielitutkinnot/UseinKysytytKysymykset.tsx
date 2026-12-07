@@ -1,11 +1,9 @@
-import { useId } from 'react';
-
 import { Accordion, AccordionDetails, AccordionSummary, Box } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Sisalto } from '#/src/components/sivu/Sisalto';
-import { PageSectionHeading } from '#/src/components/PageSectionHeading';
+import { LandingpageSection } from '../common/LandingpageSection';
 
 export type UseinKysyttyKysymys = {
   id: string;
@@ -23,13 +21,8 @@ export const UseinKysytytKysymykset = ({
   otsikko?: string;
   kysymykset: Array<UseinKysyttyKysymys>;
 }) => {
-  const headingId = useId();
-
   return kysymykset.length > 0 ? (
-    <Box component="section" aria-labelledby={headingId} sx={{ marginTop: 6 }}>
-      <PageSectionHeading component="h2" id={headingId}>
-        {otsikko}
-      </PageSectionHeading>
+    <LandingpageSection otsikko={otsikko}>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, maxWidth: '900px' }}>
         {kysymykset.map((faq) => (
           <Accordion
@@ -63,6 +56,6 @@ export const UseinKysytytKysymykset = ({
           </Accordion>
         ))}
       </Box>
-    </Box>
+    </LandingpageSection>
   ) : null;
 };
