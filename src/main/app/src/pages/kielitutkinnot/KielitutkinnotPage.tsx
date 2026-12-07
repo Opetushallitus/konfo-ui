@@ -7,7 +7,7 @@ import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkin
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
 import { Hero } from '../common/Hero';
-import { NostoOsio } from '../common/NostoOsio';
+import { BasicNostoSection } from '../common/BasicNostoSection';
 import { Yhteystiedot } from '../common/Yhteystiedot';
 
 export const KielitutkinnotPage = () => {
@@ -33,14 +33,14 @@ export const KielitutkinnotPage = () => {
           </Hero>
           <Box sx={{ position: 'relative', marginTop: 4 }}>
             <WithSideMargins>
-              <NostoOsio osio={ykiTestiinOsallistuminen} />
-              <NostoOsio osio={ykiLisatietoa} />
+              <BasicNostoSection osio={ykiTestiinOsallistuminen} />
+              <BasicNostoSection osio={ykiLisatietoa} />
               <UseinKysytytKysymykset
                 otsikko={useinKysytytKysymykset.otsikko}
                 kysymykset={useinKysytytKysymykset.kysymykset}
               />
               <Ajankohtaista osio={ajankohtaista} />
-              <NostoOsio
+              <BasicNostoSection
                 osio={julkaisut}
                 maxNumOfColumns={3}
                 withArrowIcon={false}

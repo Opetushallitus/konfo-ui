@@ -8,18 +8,18 @@ import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
 import { LINK_PAPER_SX } from './utils';
 import { NostoType, SivuOsio } from './types';
 
-type NostoProps = {
+type BasicNostoProps = {
   withArrowIcon?: boolean;
   bodyFontSize?: string;
 };
 
-const Nosto = ({
+const BasicNosto = ({
   nosto,
   withArrowIcon = true,
   bodyFontSize = '14px',
 }: {
   nosto: NostoType;
-} & NostoProps) => {
+} & BasicNostoProps) => {
   return (
     <Paper
       sx={{
@@ -76,18 +76,18 @@ const Nosto = ({
   );
 };
 
-export const Nostot = ({
+export const BasicNostot = ({
   osio,
   withArrowIcon,
   bodyFontSize,
 }: {
   osio: SivuOsio;
-} & NostoProps) => {
+} & BasicNostoProps) => {
   return (
     <>
       {osio.nostot.map((nosto: NostoType) => {
         return (
-          <Nosto
+          <BasicNosto
             nosto={nosto}
             key={nosto.id}
             withArrowIcon={withArrowIcon}
@@ -102,8 +102,8 @@ export const Nostot = ({
 // Laskeutumissivun nosto-osio (esim. Kielitutkinnot-sivun YKI-testiin osallistuminen ja Lisätietoa YKI:stä
 // sekä Tutu-laskeutumissivun päätöksen hakeminen ja usein kysytyt kysymykset):
 // laatikoissa kuva ylhäällä (jos nostolla on kuva), sen alla vihreä otsikko, pieni teksti ja nuoli.
-// Isoilla näytöillä neljä laatikkoa rinnakkain.
-export const NostoOsio = ({
+// Isoilla näytöillä oletuksena neljä laatikkoa rinnakkain.
+export const BasicNostoSection = ({
   osio,
   maxNumOfColumns = 4,
   withArrowIcon,
@@ -111,7 +111,7 @@ export const NostoOsio = ({
 }: {
   osio: SivuOsio;
   maxNumOfColumns?: number;
-} & NostoProps) => (
+} & BasicNostoProps) => (
   <SivuSection osio={osio}>
     <Box
       sx={{
@@ -123,7 +123,11 @@ export const NostoOsio = ({
         },
         gap: 2,
       }}>
-      <Nostot osio={osio} withArrowIcon={withArrowIcon} bodyFontSize={bodyFontSize} />
+      <BasicNostot
+        osio={osio}
+        withArrowIcon={withArrowIcon}
+        bodyFontSize={bodyFontSize}
+      />
     </Box>
   </SivuSection>
 );
