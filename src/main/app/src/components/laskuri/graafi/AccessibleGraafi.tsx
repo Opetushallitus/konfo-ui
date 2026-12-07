@@ -9,9 +9,8 @@ import { formatDouble } from '#/src/tools/utils';
 import { Hakukohde, PisteHistoria } from '#/src/types/HakukohdeTypes';
 
 import {
-  GRAAFI_MIN_YEAR,
-  MAX_ITEMS,
   containsOnlyTodistusvalinta,
+  getGraafiPisteHistoria,
   getPistetyyppiText,
 } from './GraafiUtil';
 import { HakupisteLaskelma, ENSISIJAINEN_SCORE_BONUS } from '../Keskiarvo';
@@ -27,15 +26,8 @@ const hakukohdeToPisterajat = (
   hakukohde: Hakukohde,
   isLukio: boolean
 ) => {
-  const pisterajat = hakukohde.metadata?.pistehistoria
-    ?.filter(
-      (historia: PisteHistoria) => Number.parseInt(historia.vuosi) >= GRAAFI_MIN_YEAR
-    )
-    .sort(
-      (a: PisteHistoria, b: PisteHistoria) =>
-        Number.parseInt(a.vuosi) - Number.parseInt(b.vuosi)
-    )
-    .slice(0, MAX_ITEMS)
+  const pisterajat = getGraafiPisteHistoria(hakukohde)
+    .sort((a, b) => Number.parseInt(a.vuosi) - Number.parseInt(b.vuosi))
     .map((historia: PisteHistoria) =>
       isLukio && containsOnlyTodistusvalinta(hakukohde)
         ? t('pistelaskuri.graafi.saavutettavuus.vuosika', {
