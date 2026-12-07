@@ -5,13 +5,11 @@ import { useTranslation } from 'react-i18next';
 
 import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import {
   EtusivuNosto,
   EtusivuOsio,
 } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SivuSection } from '../common/SivuSection';
+import { PaperHeading } from '../common/PaperHeading';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {
@@ -25,7 +23,7 @@ export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
   const { t } = useTranslation();
 
   return (
-    <EtusivuSection osio={osio}>
+    <SivuSection osio={osio}>
       <Box
         sx={{
           display: 'grid',
@@ -119,6 +117,6 @@ export const Ajankohtaista = ({ osio }: { osio: EtusivuOsio }) => {
           );
         })}
       </Box>
-    </EtusivuSection>
+    </SivuSection>
   );
 };

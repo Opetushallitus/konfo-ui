@@ -27,7 +27,6 @@ import { SuosikitVertailuPage } from '#/src/components/SuosikitVertailuPage';
 import { ToteutusPage } from '#/src/components/toteutus/ToteutusPage';
 import { TranslatedRoute } from '#/src/components/TranslatedRoute';
 import { OpintopolkuEtusivu } from '#/src/pages/opintopolku-etusivu/OpintopolkuEtusivu';
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
 import {
   ValintaperustePage,
   ValintaperustePreviewPage,
@@ -44,6 +43,7 @@ import {
 import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
 
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
+import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './pages/common/utils';
 
 // Ajetaan aina kun etusivulle navigoidaan (myös selaimen takaisin/eteenpäin-napeilla),
 // eli hakutulosvalinnat ovat tyhjät ennen kuin sivu renderöityy - ei vaadi erillistä efektiä.

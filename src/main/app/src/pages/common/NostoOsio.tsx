@@ -4,13 +4,11 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
-  EtusivuSection,
-  PaperHeading,
-} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import {
   EtusivuOsio,
   EtusivuNosto,
 } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SivuSection } from './SivuSection';
+import { PaperHeading } from './PaperHeading';
 
 const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
   return (
@@ -78,7 +76,7 @@ export const Nostot = ({ osio }: { osio: EtusivuOsio }) => {
 // laatikoissa kuva ylhäällä (jos nostolla on kuva), sen alla vihreä otsikko, pieni teksti ja nuoli.
 // Isoilla näytöillä neljä laatikkoa rinnakkain.
 export const NostoOsio = ({ osio }: { osio: EtusivuOsio }) => (
-  <EtusivuSection osio={osio}>
+  <SivuSection osio={osio}>
     <Box
       sx={{
         display: 'grid',
@@ -91,5 +89,5 @@ export const NostoOsio = ({ osio }: { osio: EtusivuOsio }) => (
       }}>
       <Nostot osio={osio} />
     </Box>
-  </EtusivuSection>
+  </SivuSection>
 );
