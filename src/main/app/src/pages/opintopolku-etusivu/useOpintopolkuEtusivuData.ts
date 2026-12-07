@@ -2,43 +2,9 @@ import { useMemo } from 'react';
 
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
-import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
-import { parseArrayField } from '#/src/tools/utils';
-import { NostoType, SivuOsio, NostoRef } from '../common/types';
-
-const toEtusivuNosto =
-  (data: ContentfulData, assetUrl: (url?: string) => string | undefined) =>
-  (nosto: ContentfulNosto): NostoType => ({
-    id: nosto.id,
-    otsikko: nosto.otsikko,
-    teksti: nosto.teksti,
-    kuvaUrl: assetUrl(nosto.kuva?.url),
-    color: nosto.color,
-    tyyppi: nosto.tyyppi,
-    asiasanat: parseArrayField(nosto.asiasanat),
-    julkaisuaika: nosto.julkaisuaika,
-    linkit: nosto.linkit?.map((linkRef) => {
-      const linkki = data.linkki[linkRef.id ?? ''];
-      return {
-        id: linkki.id,
-        teksti: linkki.teksti,
-        href: linkki.href,
-        variant: linkki.variant,
-      };
-    }),
-  });
-
-// Muodostaa osion otsikosta ja nostoviittauksista. Käytetään myös muilla contentful-sivuilla,
-// joilla on samanlaisia nosto-osioita (esim. kielitutkintojen laskeutumissivu).
-export const toNostoOsio = (
-  data: ContentfulData,
-  assetUrl: (url?: string) => string | undefined,
-  otsikko?: string,
-  nostoRefs: Array<NostoRef> = []
-): SivuOsio => ({
-  otsikko,
-  nostot: resolveNostot(data, nostoRefs).map(toEtusivuNosto(data, assetUrl)),
-});
+import { ContentfulData } from '#/src/types/ContentfulTypes';
+import { NostoRef } from '../common/types';
+import { toCompleteNosto, toNostoOsio } from '../common/useContentfulData';
 
 // Hakee uuden etusivun tiedot contentfulista ja purkaa viittaukset (nostot, linkit, kuvat) valmiiksi,
 // jotta komponenttien ei tarvitse käsitellä contentfulin tietorakennetta
@@ -49,7 +15,7 @@ export const useOpintopolkuEtusivuData = () => {
     const etusivuData = getOne(data.opintopolkuEtusivu);
 
     const toOsio = (otsikko?: string, nostoRefs?: Array<NostoRef>) =>
-      toNostoOsio(data, assetUrl, otsikko, nostoRefs);
+      toNostoOsio(data, assetUrl, toCompleteNosto, otsikko, nostoRefs);
 
     return {
       heroKuvaDesktop: assetUrl(etusivuData?.kuvaDesktop?.url),
