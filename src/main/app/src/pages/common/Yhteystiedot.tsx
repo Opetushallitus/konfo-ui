@@ -2,6 +2,7 @@ import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 import { Box } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
 import { HorizontalLine } from './HorizontalLine';
+import { theme } from '#/src/theme';
 
 export type YhteystiedotType = {
   otsikko?: string;
@@ -14,14 +15,22 @@ export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType 
     <Box
       component="section"
       sx={{
-        marginTop: 6,
+        marginTop: 8,
         marginBottom: 20,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         textAlign: 'center',
       }}>
-      <PageSectionHeading component="h2" id={headingId} sx={{ marginBottom: 0 }}>
+      <PageSectionHeading
+        component="h2"
+        id={headingId}
+        sx={{
+          marginBottom: 0,
+          [theme.breakpoints.down('md')]: {
+            marginBottom: 0,
+          },
+        }}>
         {yhteystiedot?.otsikko}
       </PageSectionHeading>
       <HorizontalLine />
