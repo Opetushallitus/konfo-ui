@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   Drawer,
@@ -41,9 +41,9 @@ const StyledDrawer = styled(Drawer, {
 })<{ isMenuOverlay: boolean }>(({ theme, isMenuOverlay }) => ({
   ...(isMenuOverlay
     ? {
-        // Temporary-tilassa juuri on koko näytön Modal. Pidetään header sen yläpuolella,
-        // jotta headerin painikkeet toimivat valikon ollessa auki.
-        zIndex: theme.zIndex.appBar - 1,
+        // Temporary-tilassa juuri on koko näytön Modal, joka renderöidään headerin sisään.
+        // Aloitetaan se headerin alapuolelta, jotta headerin painikkeet toimivat valikon ollessa auki.
+        top: getHeaderHeight(theme),
         '& .MuiBackdrop-root': {
           top: getHeaderHeight(theme),
           backgroundColor: 'rgba(0, 0, 0, 0.2)',
@@ -111,6 +111,9 @@ export const SideMenu = (props: {
   const shortcutLinks = useNavigationShortcuts('sidemenu');
   const { pathname } = useLocation();
 
+  const modalContainerRef = useRef<HTMLDivElement>(null);
+  const getModalContainer = useCallback(() => modalContainerRef.current, []);
+
   // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
   const closeOverlayMenu = () => {
     if (isMenuOverlay) {
@@ -173,17 +176,26 @@ export const SideMenu = (props: {
 
   return (
     <OphThemeRoute>
+      {/* Temporary-valikon Modal renderöidään tähän eikä bodyyn. Näin valikko on DOM- ja
+          tab-järjestyksessä heti valikkonapin jälkeen, eikä Modal piilota headeria
+          ruudunlukijoilta (aria-hidden asetetaan vain containerin muille lapsille). Elementin
+          on oltava Drawerin edellä, jotta ref on asetettu ennen kuin Portal lukee sen. */}
+      <div ref={modalContainerRef} />
       <StyledDrawer
         id="side-menu"
         open={menuVisible}
         // Pienillä näytöillä valikko on sisällön päällä (temporary): Modal tuo taustan,
-        // vierityksen eston, fokuksen hallinnan ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
+        // vierityksen eston ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
         variant={isMenuOverlay ? 'temporary' : 'persistent'}
         onClose={closeMenu}
         ModalProps={{
           keepMounted: true,
+          container: getModalContainer,
           // Header fokusoi hakukentän valikon avautuessa
           disableAutoFocus: true,
+          // Fokusta ei lukita valikkoon, jotta näppäimistöllä pääsee headeriin
+          // (esim. valikon sulkunappiin ja kielivalintaan) valikon ollessa auki
+          disableEnforceFocus: true,
         }}
         anchor="left"
         isMenuOverlay={isMenuOverlay}>
