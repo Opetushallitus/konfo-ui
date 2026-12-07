@@ -119,7 +119,12 @@ const routes: Array<RouteObject> = [
             ],
           },
           {
-            element: <DefaultLayout />,
+            element: (
+              <DefaultLayout
+                contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+                pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+              />
+            ),
             children: [
               {
                 index: true,
