@@ -2,13 +2,13 @@ import { Box, Paper } from '@mui/material';
 import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
+import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
   EtusivuSection,
   PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
-import { SmartLink } from '../common/SmartLink';
+} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
+import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
 
 const LinkButton = ({
