@@ -151,6 +151,7 @@ export const SidebarBackButton = ({
     type="button"
     onClick={deselect}
     sx={{
+      typography: 'body1',
       marginTop: 4,
       paddingLeft: 0,
       backgroundColor: ophColors.grey50,
