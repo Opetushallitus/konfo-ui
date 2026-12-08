@@ -1,11 +1,11 @@
 import { Box, Paper } from '@mui/material';
-import { ArrowForward } from '@mui/icons-material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { LandingpageSection } from '../common/LandingpageSection';
 import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
 import Markdown from 'markdown-to-jsx/react';
 import { styled, theme } from '#/src/theme';
+import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Heading } from '#/src/components/Heading';
 import { LINK_PAPER_SX, PAPER_LINK_CLASS } from '../common/utils';
@@ -101,7 +101,11 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
             <OphTypography component="span" variant="body1" color="inherit">
               {nostoLinkki.teksti}
             </OphTypography>
-            <ArrowForward aria-hidden sx={{ fontSize: 20, paddingTop: '3px' }} />
+            <MaterialIcon
+              icon="arrow_forward"
+              aria-hidden
+              sx={{ fontSize: 20, paddingTop: '3px' }}
+            />
           </StyledLinkButton>
         </NostoTextContainer>
       </Nosto>
