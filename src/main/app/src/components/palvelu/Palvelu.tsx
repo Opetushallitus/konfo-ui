@@ -24,19 +24,19 @@ const StyledCardHeader = styled(CardHeader)({
   color: colors.white,
 });
 
-const PalveluCard = styled(Card)<{ palvelu: ContentfulPalvelu }>(
-  ({ theme, palvelu }) => ({
-    cursor: 'pointer',
-    borderRadius: theme.spacing(1),
-    padding: '20px 20px 0px 20px',
-    height: '100%',
-    background: PALVELU_COLOR_MAP[palvelu.color ?? 'sininen'],
-    '&:focus, &:focus-visible': {
-      outline: 'none',
-      boxShadow: `0 0 0 2px ${colors.white}, 0 0 0 4px ${PALVELU_COLOR_MAP[palvelu.color ?? 'sininen']}`,
-    },
-  })
-);
+const PalveluCard = styled(Card, {
+  shouldForwardProp: (prop) => prop !== 'palvelu',
+})<{ palvelu: ContentfulPalvelu }>(({ theme, palvelu }) => ({
+  cursor: 'pointer',
+  borderRadius: theme.spacing(1),
+  padding: '20px 20px 0px 20px',
+  height: '100%',
+  background: PALVELU_COLOR_MAP[palvelu.color ?? 'sininen'],
+  '&:focus, &:focus-visible': {
+    outline: 'none',
+    boxShadow: `0 0 0 2px ${colors.white}, 0 0 0 4px ${PALVELU_COLOR_MAP[palvelu.color ?? 'sininen']}`,
+  },
+}));
 
 const Paragraph = withDefaultProps(Box, { lineHeight: '21px', fontSize: '14px' });
 
