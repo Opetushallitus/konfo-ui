@@ -138,7 +138,7 @@ export const Header = ({
   sideMenuKey: number;
 }) => {
   const { t } = useTranslation();
-  const shortcutLinks = useNavigationShortcuts();
+  const shortcutLinks = useNavigationShortcuts('header');
 
   const testiLabel = getTestiLabel();
   const showTestiLabel = testiLabel != null;
@@ -199,11 +199,9 @@ export const Header = ({
           columnGap={2}
           marginRight="170px"
           sx={{ display: { xs: 'none', sm: 'flex' } }}>
-          {shortcutLinks
-            .filter((link) => link.showInHeader)
-            .map(({ showInHeader: _, ...link }) => (
-              <ToolbarLink key={link.href} {...link} />
-            ))}
+          {shortcutLinks.map((link) => (
+            <ToolbarLink key={link.href} {...link} />
+          ))}
         </Box>
         <LanguageAccordion sx={{ display: { xs: 'none', sm: 'block' } }} />
       </Toolbar>
