@@ -7,6 +7,7 @@ import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
 import Markdown from 'markdown-to-jsx/react';
 import { styled, theme } from '#/src/theme';
 import { SmartLink } from '#/src/components/common/SmartLink';
+import { Heading } from '#/src/components/Heading';
 import { LINK_PAPER_SX, PAPER_LINK_CLASS } from '../common/utils';
 
 const StyledMarkdown = styled(Markdown)({
@@ -74,7 +75,7 @@ const NostoTyyppi = styled(OphTypography)({
   marginBottom: 1,
 });
 
-const NostoOtsikko = styled(OphTypography)({
+const NostoOtsikko = styled(Heading)({
   color: 'inherit',
 });
 
@@ -89,11 +90,7 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
         {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
         <NostoTextContainer>
           {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
-          {nosto.otsikko && (
-            <NostoOtsikko component="h3" variant="h3">
-              {nosto.otsikko}
-            </NostoOtsikko>
-          )}
+          {nosto.otsikko && <NostoOtsikko variant="h3">{nosto.otsikko}</NostoOtsikko>}
           {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
           {/* Linkin ::after-elementti venytetään koko laatikon kokoiseksi (LINK_PAPER_SX),
             jolloin koko laatikko on klikattava. */}
