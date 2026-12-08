@@ -3,7 +3,7 @@ import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
 import { NostoType, SivuOsio, NostoRef } from '../common/types';
 
 // Ohitetaan viittaukset, joita vastaavaa nostoa ei löydy (esim. julkaisematon nosto)
-const resolveNostot = (data: ContentfulData, nostoRefs: Array<NostoRef>) =>
+export const resolveNostot = (data: ContentfulData, nostoRefs: Array<NostoRef>) =>
   nostoRefs.flatMap((ref) => data.nosto[ref?.id ?? ''] ?? []);
 
 // Ohitetaan viittaukset, joita vastaavaa linkkiä ei löydy (esim. julkaisematon linkki)

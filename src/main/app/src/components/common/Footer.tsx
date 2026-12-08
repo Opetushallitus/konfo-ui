@@ -1,19 +1,76 @@
-import { Box, Grid, Link, Typography } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
 import Markdown from 'markdown-to-jsx/react';
 import { useTranslation } from 'react-i18next';
-
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import OPOLogoFooterFI from '#/src/assets/images/OpetushallitusIcon.svg';
 import OPHIconEN from '#/src/assets/images/OPH Logo EN.png';
 import OPHIcon from '#/src/assets/images/OPH logo.png';
 import OPOLogoFooterEN from '#/src/assets/images/OPO_Logo_Footer_englanti.svg';
 import OPOLogoFooterSV from '#/src/assets/images/OPO_Logo_Footer_ruotsi.svg';
-import { colors } from '#/src/colors';
-import { ImageComponent } from '#/src/components/sivu/ImageComponent';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled, theme } from '#/src/theme';
 import { getOne } from '#/src/tools/getOne';
 import { getLanguage } from '#/src/tools/localization';
+import { ophColors, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
+import { ContentfulData, ContentfulLink } from '#/src/types/ContentfulTypes';
+import { NostoType } from '#/src/pages/common/types';
+import { resolveNostot, toCompleteNosto } from '#/src/pages/common/contentfulDataUtils';
+import React from 'react';
+
+const toLinkit = (
+  data: ContentfulData,
+  linkit?: Array<ContentfulLink>
+): Array<Linkki> => {
+  return (
+    linkit?.map((linkkiRef: ContentfulLink) => {
+      const linkkiData = data.linkki[linkkiRef.id ?? ''];
+      return {
+        id: linkkiRef.id,
+        href: linkkiData?.href,
+        teksti: linkkiData?.teksti,
+      };
+    }) ?? []
+  );
+};
+
+const toSingleNosto = (
+  data: ContentfulData,
+  id?: string,
+  contentfulData?: ContentfulData
+): NostoType => {
+  const nosto = contentfulData?.nosto[id ?? ''];
+  return {
+    id: nosto?.id ?? '',
+    otsikko: nosto?.otsikko ?? '',
+    teksti: nosto?.teksti,
+    tyyppi: nosto?.tyyppi,
+    linkit: nosto ? toLinkit(data, nosto.linkit) : [],
+  };
+};
+
+const toFooterContentData = (
+  data: ContentfulData,
+  assetUrl: (url?: string) => string | undefined
+): {
+  kuvaus: NostoType;
+  konfoLinkit: Array<Linkki>;
+  ulkoisetPalvelut: Array<NostoType>;
+  lopputekstit?: string;
+} => {
+  // Footereita on vain yksi
+  const { konfoLinkit, kuvaus, ulkoisetPalvelut, lopputekstit } =
+    getOne(data.footer) ?? {};
+
+  return {
+    kuvaus: toSingleNosto(data, kuvaus?.id, data),
+    konfoLinkit: toLinkit(data, konfoLinkit),
+    ulkoisetPalvelut: resolveNostot(data, ulkoisetPalvelut ?? []).map(
+      toCompleteNosto(data, assetUrl)
+    ),
+    lopputekstit,
+  };
+};
 
 // Välit paddingeina eikä marginaaleina, jotta taustavärit ulottuvat oikein: yläväli on
 // MainContentin alapaddingina ja alaväli footerin omana paddingina (marginaali valuisi
@@ -28,14 +85,12 @@ const Root = styled('footer')({
 });
 
 const Hr = styled('div')({
-  backgroundColor: colors.white,
+  backgroundColor: ophColors.white,
   width: '100%',
-  overflow: 'visible',
-  padding: '0',
   border: 'none',
   borderTopWidth: '1px',
   borderTopStyle: 'solid',
-  borderTopColor: colors.grey500,
+  borderTopColor: ophColors.grey200,
   textAlign: 'center',
 });
 
@@ -43,38 +98,63 @@ const StyledIcon = styled('img')({
   height: '68px',
   top: '-24px',
   position: 'relative',
-  backgroundColor: colors.white,
-  padding: '0 40px 0 40px',
+  backgroundColor: ophColors.white,
+  padding: '0 24px',
 });
 
 const StyledOphIcon = styled('img')({
   height: '30px',
   top: '-15px',
   position: 'relative',
-  backgroundColor: colors.white,
-  padding: '0 68px',
+  backgroundColor: ophColors.white,
+  padding: '0 24px',
 });
 
-const overrides = {
-  overrides: {
-    img: {
-      component: ImageComponent,
-    },
-    a: {
-      component: Link,
-      props: {
-        variant: 'body2',
+const StyledMarkdownContainer = styled('div')<{ fontSize?: string }>(({ fontSize }) => ({
+  fontSize,
+  marginTop: 0,
+}));
+
+const StyledMarkdown = ({
+  children,
+  fontSize = '16px',
+  underline = 'hover',
+}: {
+  children?: string | undefined;
+  fontSize?: string;
+  underline?: string;
+}) => {
+  const overrides = {
+    overrides: {
+      a: {
+        component: OphLink,
+        props: {
+          variant: 'body1',
+          underline,
+          iconVisible: false,
+          sx: {
+            fontSize,
+            [theme.breakpoints.down('sm')]: {
+              fontSize,
+            },
+          },
+        },
+      },
+      p: {
+        component: OphTypography,
+        props: {
+          marginTop: 0,
+          marginBottom: '16px',
+        },
       },
     },
-    p: {
-      component: Typography,
-      props: {
-        variant: 'body1',
-        component: 'div',
-        paragraph: true,
-      },
-    },
-  },
+  };
+
+  return (
+    <StyledMarkdownContainer fontSize={fontSize}>
+      <Markdown options={overrides}>{children}</Markdown>
+    </StyledMarkdownContainer>
+  );
 };
 
 const OpintopolkuFooterLogo = () => {
@@ -92,59 +172,125 @@ const OpintopolkuFooterLogo = () => {
 
 const OPHFooterLogo = () => (getLanguage() === 'en' ? OPHIconEN : OPHIcon);
 
+type Linkki = {
+  id: string;
+  href?: string;
+  teksti?: string;
+};
+
+const FooterLink = ({ linkki }: { linkki: Linkki }) => {
+  return (
+    <OphLink
+      href={linkki?.href}
+      variant="body1"
+      underline="hover"
+      sx={{ display: 'flex' }}>
+      <KeyboardArrowRightIcon aria-hidden />
+      {linkki?.teksti}
+    </OphLink>
+  );
+};
+
+const LineWithLogo = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <Grid container size={{ xs: 12 }} sx={{ padding: '0 32px' }}>
+      <Hr>{children}</Hr>
+    </Grid>
+  );
+};
+
 export const Footer = () => {
   const { t } = useTranslation();
-  const { data } = useContentful();
+  const { data, assetUrl } = useContentful();
 
-  // Footereita on vain yksi
-  const { content, contentRight, contentCenter, lopputekstit } =
-    getOne(data.footer) ?? {};
+  const { kuvaus, konfoLinkit, ulkoisetPalvelut, lopputekstit } = toFooterContentData(
+    data,
+    assetUrl
+  );
 
   return (
     <Root>
+      <LineWithLogo>
+        <StyledOphIcon alt="" src={OpintopolkuFooterLogo()} />
+      </LineWithLogo>
       <WithSideMargins>
-        <Grid container>
-          <Grid size={{ xs: 12 }}>
-            <Hr>
-              <StyledOphIcon alt="" src={OpintopolkuFooterLogo()} />
-            </Hr>
-          </Grid>
-        </Grid>
-        <nav aria-label={t('footer.valikko')}>
-          <Grid
-            container
-            direction="row"
-            justifyContent="space-between"
-            alignItems="flex-start"
-            gap={1}
-            paddingY={2}>
-            <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-              <Box marginY={1}>
-                <Markdown options={overrides}>{content ?? ''}</Markdown>
-              </Box>
+        <Stack
+          aria-label={t('footer.valikko')}
+          sx={{
+            [theme.breakpoints.down('md')]: {
+              padding: '0 48px',
+            },
+          }}>
+          <Grid container marginTop={3}>
+            <Grid container size={{ xs: 12, md: 7 }}>
+              <Stack>
+                <StyledMarkdown>{kuvaus.teksti ?? ''}</StyledMarkdown>
+                {kuvaus?.linkit?.map((linkki: Linkki) => (
+                  <FooterLink key={linkki.id} linkki={linkki} />
+                ))}
+              </Stack>
             </Grid>
-            <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-              <Box marginY={1}>
-                <Markdown options={overrides}>{contentCenter ?? ''}</Markdown>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-              <Box marginY={1}>
-                <Markdown options={overrides}>{contentRight ?? ''}</Markdown>
-              </Box>
+            <Grid
+              size={{ xs: 12, md: 3 }}
+              sx={{
+                paddingLeft: 6,
+                [theme.breakpoints.down('md')]: {
+                  paddingLeft: 0,
+                },
+              }}>
+              {konfoLinkit?.map((linkki: Linkki) => (
+                <FooterLink key={linkki.id} linkki={linkki} />
+              ))}
             </Grid>
           </Grid>
-        </nav>
-        <Grid container>
-          <Grid size={{ xs: 12 }}>
-            <Hr>
-              <StyledIcon alt="" src={OPHFooterLogo()} />
-            </Hr>
+          <Grid container spacing={3} marginTop={6} marginBottom={6}>
+            {ulkoisetPalvelut.map((nosto) => (
+              <Stack key={nosto.id} sx={{ width: '300px' }}>
+                <Box
+                  component="img"
+                  src={nosto.kuvaUrl}
+                  sx={{
+                    height: '100px',
+                    objectFit: 'contain',
+                    objectPosition: 'left',
+                  }}
+                />
+                <Stack marginTop={1} fontSize={'14px'}>
+                  {nosto.teksti && (
+                    <StyledMarkdown fontSize="14px" underline="always">
+                      {nosto.teksti ?? ''}
+                    </StyledMarkdown>
+                  )}
+                  {nosto.linkit?.map((linkki: Linkki) => (
+                    <OphLink
+                      sx={{ fontSize: '14px' }}
+                      key={linkki.id}
+                      iconVisible={false}
+                      href={linkki.href}
+                      underline="always">
+                      {linkki.teksti}
+                    </OphLink>
+                  ))}
+                </Stack>
+              </Stack>
+            ))}
           </Grid>
-        </Grid>
-        <Grid container justifyContent="center">
-          <Grid size={{ xs: 12, sm: 12, md: 8 }}>
-            <Markdown options={overrides}>{lopputekstit || ''}</Markdown>
+        </Stack>
+      </WithSideMargins>
+      <LineWithLogo>
+        <StyledIcon alt="" src={OPHFooterLogo()} />
+      </LineWithLogo>
+      <WithSideMargins>
+        <Grid
+          container
+          justifyContent="center"
+          sx={{
+            [theme.breakpoints.down('md')]: {
+              padding: '0 48px',
+            },
+          }}>
+          <Grid size={{ xs: 12, md: 8 }}>
+            <StyledMarkdown fontSize="14px">{lopputekstit || ''}</StyledMarkdown>
           </Grid>
         </Grid>
       </WithSideMargins>
