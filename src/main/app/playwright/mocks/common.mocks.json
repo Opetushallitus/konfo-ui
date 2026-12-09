@@ -3815,7 +3815,6 @@
             "id": "hero-mobiili",
             "url": "bjsyfobsxzam/hero-mobiili/herokuva_opintopolku_etusivu_mobiili.svg"
           },
-          "koulutustietoOtsikko": "Koulutustieto",
           "koulutustietoNostot": [
             { "id": "nosto-hakeutuminen", "name": "Hakeutuminen koulutukseen", "type": "nosto" },
             { "id": "nosto-kielitutkinnot", "name": "Kielitutkinnot", "type": "nosto" },

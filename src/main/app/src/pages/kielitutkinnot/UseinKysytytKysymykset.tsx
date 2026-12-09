@@ -1,7 +1,8 @@
 import { Accordion, AccordionDetails, AccordionSummary, Box } from '@mui/material';
-import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
+import { ophColors } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
+import { Heading } from '#/src/components/Heading';
 import { Sisalto } from '#/src/components/sivu/Sisalto';
 import { LandingpageSection } from '../common/LandingpageSection';
 import { colors } from '#/src/colors';
@@ -39,13 +40,12 @@ export const UseinKysytytKysymykset = ({
             <AccordionSummary
               expandIcon={<MaterialIcon icon="expand_more" />}
               sx={{ paddingX: 2.5, paddingY: 0.5 }}>
-              <OphTypography
-                component="h3"
+              <Heading
                 variant="body1"
                 /**NOTE: ODS:n green2 ei tässä tarjoaisi saavutettavuuden kannalta tarpeeksi kontrastia harmaan taustan kanssa */
                 sx={{ color: colors.green700 }}>
                 {faq.kysymys}
-              </OphTypography>
+              </Heading>
             </AccordionSummary>
             <AccordionDetails
               sx={{
