@@ -68,7 +68,8 @@ test.describe('Tutkintojen tunnustamisen palveluopas', () => {
     ).toBeVisible();
     const opintopolkuLink = page.getByText('Siirry Opintopolku-palveluun');
     await opintopolkuLink.click();
-    await expect(page).toHaveURL(new RegExp('/konfo/fi'));
+    // https://opintopolku.fi/ on opintopolun etusivu
+    await expect(page).toHaveURL(/\/fi$/);
   });
 
   test('Should be able get back to start page with Aloita alusta button', async ({

@@ -103,7 +103,7 @@ type TitleObject = {
   path?: string;
 };
 
-const HAKU_PATH_PATTERN = '/:lng/haku/:keyword?';
+const HAKU_PATH_PATTERN = '/konfo/:lng/haku/:keyword?';
 
 const isOnlyHakuKeywordChange = (previousPathname: string | null, pathname: string) => {
   if (previousPathname == null) {
