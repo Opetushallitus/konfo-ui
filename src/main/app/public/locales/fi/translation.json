@@ -953,5 +953,8 @@
   "tutu-laskeutumissivu": {
     "otsikko": "Tutkintojen tunnustaminen",
     "ingressi": "Tutkintojen tunnustamisella tarkoitetaan päätöstä siitä, millaisen kelpoisuuden toisessa maassa suoritettu tutkinto antaa työtä tai opiskelupaikkaa haettaessa. Päätöksiä tekevät viranomaiset, oppilaitokset ja korkeakoulut sekä työnantajat."
+  },
+  "koulutukseen-hakeutuminen": {
+    "otsikko": "Hakeutuminen koulutukseen"
   }
 }
