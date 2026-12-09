@@ -23,6 +23,7 @@ import { SmartLink } from '#/src/components/common/SmartLink';
 import { MuiFlatPagination } from '#/src/components/MuiFlatPagination';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
+import { konfoPath } from '#/src/tools/paths';
 import { useUrlParams } from '#/src/tools/useUrlParams';
 import { ContentfulAsset, ContentfulSivu } from '#/src/types/ContentfulTypes';
 
@@ -149,7 +150,7 @@ export const Sisaltohaku = () => {
   const doSearch = useCallback(
     (event: SyntheticEvent) => {
       event?.preventDefault();
-      navigate(`/${i18n.language}/sisaltohaku/?hakusana=${search}`);
+      navigate(konfoPath(i18n.language, `/sisaltohaku/?hakusana=${search}`));
       setOffset(0);
       setResults(fetchResults(search));
     },

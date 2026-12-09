@@ -1,10 +1,10 @@
-import dns from 'dns';
-import path from 'path';
-import url from 'url';
+import dns from 'node:dns';
+import path from 'node:path';
+import url from 'node:url';
 
 import react from '@vitejs/plugin-react';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, Plugin } from 'vite';
 import checker from 'vite-plugin-checker';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import svgr from 'vite-plugin-svgr';
@@ -14,13 +14,36 @@ dns.setDefaultResultOrder('verbatim');
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const BASE_PATH = '/konfo';
+
+// Opintopolun etusivu on konfo-polun ulkopuolella (/, /fi). Ilman tätä dev-palvelin ohjaisi sen base-polkuun.
+const PAGE_PATH_RE = /^\/((fi|sv|en)\/?)?$/;
+
+const serveIndexHtmlForPagePaths = (): Plugin => ({
+  name: 'serve-index-html-for-page-paths',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const pathname = req.url?.split('?')[0] ?? '';
+      if (
+        req.method === 'GET' &&
+        req.headers.accept?.includes('text/html') &&
+        PAGE_PATH_RE.test(pathname)
+      ) {
+        // Selaimen osoite ei muutu, Vite palvelee base-polun index.html:n
+        req.url = `${BASE_PATH}/`;
+      }
+      next();
+    });
+  },
+});
+
 export default defineConfig(({ mode }) => {
-  const env = Object.assign({}, process.env, loadEnv(mode, process.cwd(), ''));
+  const env = {...process.env, ...loadEnv(mode, process.cwd(), '')};
 
   const isDev = env.NODE_ENV === 'development';
 
   return {
-    base: '/konfo',
+    base: BASE_PATH,
     build: {
       outDir: 'build',
       target: browserslistToEsbuild(),
@@ -55,6 +78,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
+      serveIndexHtmlForPagePaths(),
       react(),
       svgr(),
       viteStaticCopy({

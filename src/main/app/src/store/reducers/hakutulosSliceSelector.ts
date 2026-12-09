@@ -4,6 +4,7 @@ import qs from 'query-string';
 
 import { RAJAIN_TYPES_ARR } from '#/src/constants';
 import { RootState } from '#/src/store';
+import { konfoPath } from '#/src/tools/paths';
 import {
   cleanRequestParams,
   getPaginationPage,
@@ -295,9 +296,12 @@ export const createHakuUrl = (
   hakuParams: Record<string, any>,
   lng: string
 ) =>
-  `/${lng}/haku${keyword ? '/' + keyword : ''}?${qs.stringify(hakuParams, {
-    arrayFormat: 'comma',
-  })}`;
+  konfoPath(
+    lng,
+    `/haku${keyword ? '/' + keyword : ''}?${qs.stringify(hakuParams, {
+      arrayFormat: 'comma',
+    })}`
+  );
 
 export const TOTEUTUS_RAJAIN_NAMES = [
   'koulutustyyppi',
