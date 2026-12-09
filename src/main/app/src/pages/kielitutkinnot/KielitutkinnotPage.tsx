@@ -1,12 +1,12 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
 import { UseinKysytytKysymykset } from '#/src/pages/kielitutkinnot/UseinKysytytKysymykset';
 import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
 import { Hero } from '../common/Hero';
+import { ArticleNostoSection } from '../common/ArticleNostoSection';
 import { BasicNostoSection } from '../common/BasicNostoSection';
 import { Yhteystiedot } from '../common/Yhteystiedot';
 
@@ -39,7 +39,7 @@ export const KielitutkinnotPage = () => {
                 otsikko={useinKysytytKysymykset.otsikko}
                 kysymykset={useinKysytytKysymykset.kysymykset}
               />
-              <Ajankohtaista osio={ajankohtaista} />
+              <ArticleNostoSection osio={ajankohtaista} />
               <BasicNostoSection
                 osio={julkaisut}
                 maxNumOfColumns={3}
