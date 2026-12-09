@@ -1,6 +1,6 @@
 import type { ChainModifiers, Entry, EntryFieldTypes, EntrySkeletonType, LocaleCode } from "contentful";
-import { TypeLinkkiSkeleton } from "./TypeLinkki";
-import { TypeNostoSkeleton } from "./TypeNosto";
+import type { TypeLinkkiSkeleton } from "./TypeLinkki";
+import type { TypeNostoSkeleton } from "./TypeNosto";
 
 export interface TypeFooterFields {
     name?: EntryFieldTypes.Symbol<"Footer">;

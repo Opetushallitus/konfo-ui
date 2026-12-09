@@ -87,6 +87,10 @@
         "tutkintojenTunnustaminenLaskeutumissivu": {
           "fi": "1763280000000/fi/tutkintojenTunnustaminenLaskeutumissivu.json",
           "sv": "1763280000000/fi/tutkintojenTunnustaminenLaskeutumissivu.json"
+        },
+        "koulutukseenHakeutuminenLaskeutumissivu": {
+          "fi": "1763280000000/fi/koulutukseenHakeutuminenLaskeutumissivu.json",
+          "sv": "1763280000000/fi/koulutukseenHakeutuminenLaskeutumissivu.json"
         }
       },
       "status": 200
@@ -2905,6 +2909,22 @@
     "response": {
       "body": [
         {
+          "id": "oikopolku-koulutukset",
+          "name": "Koulutukset",
+          "type": "content",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "content": "- [Ammatillinen koulutus](/konfo/fi/sivu/ammatillinen-koulutus)\n- [Jatkuva haku](/konfo/fi/sivu/jatkuva-haku-koulutukseen)"
+        },
+        {
+          "id": "oikopolku-hakeminen",
+          "name": "Hakeminen",
+          "type": "content",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "content": "- [Hakeminen koulutukseen](/konfo/fi/sivu/hakeminen-koulutukseen)"
+        },
+        {
           "id": "5G7gPGrKkbQckP5J99cmK9",
           "name": "Ammatillinen koulutus -tekstiosio",
           "type": "content",
@@ -4253,6 +4273,69 @@
           "videot": [],
           "yhteystiedotOtsikko": "Yhteystiedot",
           "yhteystiedotSisalto": "recognition@oph.fi"
+        }
+      ],
+      "status": 200
+    }
+  },
+  {
+    "url": "https://konfo-content.untuvaopintopolku.fi/1763280000000/fi/koulutukseenHakeutuminenLaskeutumissivu.json",
+    "response": {
+      "body": [
+        {
+          "id": "koulutukseen-hakeutuminen-1",
+          "name": "Hakeutuminen koulutukseen",
+          "type": "koulutukseenHakeutuminenLaskeutumissivu",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "nimi": "Hakeutuminen koulutukseen",
+          "kuvaDesktop": {
+            "id": "hero-desktop",
+            "url": "bjsyfobsxzam/hero-desktop/herokuva_koulutukseen_hakeutuminen_desktop.svg"
+          },
+          "kuvaMobiili": {
+            "id": "hero-mobiili",
+            "url": "bjsyfobsxzam/hero-mobiili/herokuva_koulutukseen_hakeutuminen_mobiili.svg"
+          },
+          "ylatasonNostot": [
+            { "id": "nosto-yhteishaku", "name": "Yhteishaku", "type": "nosto" },
+            { "id": "nosto-kielitutkinnot", "name": "Kielitutkinnot", "type": "nosto" },
+            {
+              "id": "nosto-tunnustaminen",
+              "name": "Tutkintojen tunnustaminen",
+              "type": "nosto"
+            }
+          ],
+          "oikopolutOtsikko": "Oikopolut",
+          "oikopolutSisallot": [
+            { "id": "oikopolku-koulutukset", "name": "Koulutukset", "type": "content" },
+            { "id": "oikopolku-hakeminen", "name": "Hakeminen", "type": "content" }
+          ],
+          "ajankohtaistaOtsikko": "Ajankohtaista",
+          "ajankohtaistaNostot": [
+            { "id": "nosto-yki-uutinen", "name": "Uusi tutkintokieli", "type": "nosto" },
+            {
+              "id": "nosto-tutu-palveluopas",
+              "name": "Tutkintojen tunnustamisen palveluopas",
+              "type": "nosto"
+            },
+            { "id": "nosto-tutu-hakeminen", "name": "Hae päätöstä", "type": "nosto" },
+            {
+              "id": "nosto-tutu-ukk",
+              "name": "Kysymyksiä tunnustamisesta",
+              "type": "nosto"
+            }
+          ],
+          "ohjeetJaTukiOtsikko": "Ohjeet ja tuki",
+          "ohjeetJaTukiNostot": [
+            {
+              "id": "nosto-oma-opintopolku",
+              "name": "Oma Opintopolku",
+              "type": "nosto"
+            },
+            { "id": "nosto-opetushallitus", "name": "Opetushallitus", "type": "nosto" },
+            { "id": "nosto-osaamispolku", "name": "Osaamispolku", "type": "nosto" }
+          ]
         }
       ],
       "status": 200

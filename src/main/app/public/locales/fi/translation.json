@@ -77,18 +77,11 @@
   "oma-opintopolku": "Oma Opintopolku",
   "koulutukset-ja-oppilaitokset": "Koulutukset ja oppilaitokset",
   "murupolku": "Murupolku",
-  "oikopolut": "Oikopolut",
-  "ajankohtaista-ja-uutisia": "Ajankohtaista ja uutisia",
   "näytä-kaikki": "Näytä kaikki",
   "ankkurilinkki": "Ankkurilinkki: ",
   "avaa-sulje-valikko": "Avaa tai sulje valikko",
   "avoin-kk-suffix": "(avoin)",
   "siirry-sisaltoon": "Siirry sisältöön",
-  "jumpotron": {
-    "otsikko": "Jatkuvaa oppimista elämäsi jokaiseen vaiheeseen.",
-    "esittely": "Opintopolkun kautta voit suunnitella omia opintoja ja hakea koulutuksiin. Sivuston tiedot ja palvelut ovat luotettavia ja turvallisia.",
-    "naytakaikki": "Näytä kaikki vaihtoehdot"
-  },
   "kielivalinta": {
     "valitse-kieli-taman-sivun-kieli-on": "Valitse kieli, tämän sivun kieli on suomi.",
     "suomi": "Suomeksi",
@@ -102,9 +95,6 @@
       "sv": "Svenska",
       "en": "English"
     }
-  },
-  "uutinen": {
-    "kategoria": "Uutinen"
   },
   "footer": {
     "vastuuvapauslauseke": "Koulutuksen järjestäjät ja korkeakoulut ylläpitävät tietoja koulutuksistaan Opintopolussa. Tietojen oikeellisuuden voit tarkistaa kyseisestä oppilaitoksesta tai korkeakoulusta.",
@@ -137,8 +127,7 @@
     "sivua-ei-löytynyt": "Sivua ei löytynyt",
     "etsimääsi-ei-löydy": "Etsimääsi sivua ei valitettavasti löytynyt. Tätä sivua ei ole suomeksi tai sivun osoite on muuttunut. Tarkistathan, että kirjoittamasi osoite on oikein.",
     "summary": "Hakusanalla \"{{hakusana}}\" ei löytynyt hakutuloksia. Tarkista hakusana tai kokeile toista hakusanaa.",
-    "takaisin": "Siirry Opintopolun etusivulle",
-    "paikanpitäjä": "Hakutuloksen kuva"
+    "takaisin": "Siirry Opintopolun etusivulle"
   },
   "haku": {
     "aikuisten-perusopetus": "Aikuisten perusopetuksen koulutukset",
@@ -938,16 +927,19 @@
     "hero-text": "Kaikki Suomen koulutukset ja oppilaitokset yhdessä palvelussa. Opintopolku tarjoaa myös kielitutkintojen suorittamista sekä ulkomailla suoritettujen tutkintojen tunnustamista Suomessa.",
     "nayta-kaikki": "Näytä kaikki koulutukset ja oppilaitokset",
     "rajaa-etsimaasi": "Rajaa etsimääsi",
-    "hae-otsikko": "Hae koulutuksia ja oppilaitoksia"
+    "hae-otsikko": "Etsi koulutuksia tai oppilaitoksia"
   },
   "kielitutkinnot": {
     "otsikko": "Kielitutkinnot",
     "ingressi": "Yleiset kielitutkinnot ovat aikuisille tarkoitettuja kielitutkintoja. Tutkinnoissa arvioidaan yleiskielen osaamista käytännön tilanteissa. Saat suoritetusta tutkinnosta todistuksen, jolla voit osoittaa virallisesti kielitaitosi eri kielissä.",
-    "kuvaus": "<p>Yleisen kielitutkinnon voit suorittaa seuraavissa kielissä: englanti, espanja, italia, pohjoissaame, ranska, ruotsi, saksa, suomi ja venäjä. Kaikissa tutkinnoissa on neljä osakoetta: puheen ymmärtäminen, puhuminen, tekstin ymmärtäminen ja kirjoittaminen. Saat jokaisesta osakokeesta oman taitotasoarvion.</p><p>YKI-todistuksia voit käyttää esimerkiksi, kun</p><ul><li>haet työ- tai opiskelupaikkaa</li><li>haet Suomen kansalaisuutta tai pysyvää oleskelulupaa (suomen ja ruotsin kielen tutkinnot)</li><li>sinun täytyy todistaa työnantajalle, millä tasolla osaat kieltä.</li></ul>",
-    "julkaistu": "Julkaistu {{pvm}}"
+    "kuvaus": "<p>Yleisen kielitutkinnon voit suorittaa seuraavissa kielissä: englanti, espanja, italia, pohjoissaame, ranska, ruotsi, saksa, suomi ja venäjä. Kaikissa tutkinnoissa on neljä osakoetta: puheen ymmärtäminen, puhuminen, tekstin ymmärtäminen ja kirjoittaminen. Saat jokaisesta osakokeesta oman taitotasoarvion.</p><p>YKI-todistuksia voit käyttää esimerkiksi, kun</p><ul><li>haet työ- tai opiskelupaikkaa</li><li>haet Suomen kansalaisuutta tai pysyvää oleskelulupaa (suomen ja ruotsin kielen tutkinnot)</li><li>sinun täytyy todistaa työnantajalle, millä tasolla osaat kieltä.</li></ul>"
   },
   "tutu-laskeutumissivu": {
     "otsikko": "Tutkintojen tunnustaminen",
     "ingressi": "Tutkintojen tunnustamisella tarkoitetaan päätöstä siitä, millaisen kelpoisuuden toisessa maassa suoritettu tutkinto antaa työtä tai opiskelupaikkaa haettaessa. Päätöksiä tekevät viranomaiset, oppilaitokset ja korkeakoulut sekä työnantajat."
-  }
+  },
+  "koulutukseen-hakeutuminen": {
+    "otsikko": "Hakeutuminen koulutukseen"
+  },
+  "julkaistu": "Julkaistu {{pvm}}"
 }
