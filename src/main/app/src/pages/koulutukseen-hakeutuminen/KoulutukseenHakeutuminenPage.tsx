@@ -6,6 +6,7 @@ import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
 import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
 import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
 
+import { OhjeetJaTuki } from './OhjeetJaTuki';
 import { Oikopolut } from './Oikopolut';
 import { useKoulutukseenHakeutuminenData } from './useKoulutukseenHakeutuminenData';
 import { Hero } from '../common/Hero';
@@ -19,6 +20,7 @@ export const KoulutukseenHakeutuminenPage = () => {
     ylatasonNostot,
     oikopolut,
     ajankohtaista,
+    ohjeetJaTuki,
   } = useKoulutukseenHakeutuminenData();
 
   return (
@@ -37,6 +39,7 @@ export const KoulutukseenHakeutuminenPage = () => {
             <Koulutustieto osio={ylatasonNostot} firstFullWidth={false} />
             <Oikopolut otsikko={oikopolut.otsikko} sisallot={oikopolut.sisallot} />
             <Ajankohtaista osio={ajankohtaista} expandable={true} />
+            <OhjeetJaTuki osio={ohjeetJaTuki} />
           </WithSideMargins>
         </>
       )}

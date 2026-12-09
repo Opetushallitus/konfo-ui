@@ -31,6 +31,13 @@ export const useKoulutukseenHakeutuminenData = () => {
         sivuData?.ajankohtaistaOtsikko,
         sivuData?.ajankohtaistaNostot
       ),
+      ohjeetJaTuki: toNostoOsio(
+        data,
+        assetUrl,
+        toCompleteNosto,
+        sivuData?.ohjeetJaTukiOtsikko,
+        sivuData?.ohjeetJaTukiNostot
+      ),
       oikopolut: {
         otsikko: sivuData?.oikopolutOtsikko,
         // Ohitetaan viittaukset, joita vastaavaa sisältöä ei löydy (esim. julkaisematon)
