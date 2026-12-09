@@ -5,6 +5,7 @@ import {
   Divider,
   Grid,
   Paper,
+  Stack,
   Typography,
 } from '@mui/material';
 import {
@@ -119,8 +120,8 @@ const HakuCardGrid = ({
   const headingId = uniqueId('heading_' + kebabCase(tyyppiOtsikko));
 
   return (
-    <Box marginY={3}>
-      <Box ml={2} display="flex" justifyContent="center">
+    <Box>
+      <Box display="flex" justifyContent="center">
         {icon}
         <Box ml={2}>
           <Typography
@@ -162,7 +163,7 @@ const HakuCardGrid = ({
               : '';
 
             return (
-              <Grid key={hakukohde.hakukohdeOid} size={{ xs: 12 }} role="listitem">
+              <Stack key={hakukohde.hakukohdeOid} role="listitem">
                 <Paper className={classes.paper}>
                   <Box m={4}>
                     <Grid container spacing={3} display="flex" flexDirection="column">
@@ -332,7 +333,7 @@ const HakuCardGrid = ({
                     </Grid>
                   </Box>
                 </Paper>
-              </Grid>
+              </Stack>
             );
           })}
         </StyledGrid>
@@ -380,7 +381,7 @@ export const ToteutusHakukohteet = ({ toteutus, oppilaitosOsat }: Props) => {
   return (
     <Grid size={{ xs: 12, sm: 12, md: 10, lg: 8 }}>
       <PageSection heading={t('toteutus.koulutuksen-hakukohteet')}>
-        <Grid container direction="column" spacing={2}>
+        <Stack spacing={8}>
           {map(sortedByHakutapaAndHakuaika, ([hakutapaKoodiUri, h]) => {
             const IconComponent = getHakutyyppiIcon(
               hakutapaKoodiUri as keyof typeof typeToIconMap
@@ -400,7 +401,7 @@ export const ToteutusHakukohteet = ({ toteutus, oppilaitosOsat }: Props) => {
               />
             );
           })}
-        </Grid>
+        </Stack>
       </PageSection>
     </Grid>
   );
