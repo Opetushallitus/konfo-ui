@@ -121,7 +121,9 @@ export const Yhteystiedot = ({
       width="100%">
       {heading && (
         <>
-          <Typography variant="h2">{heading}</Typography>
+          <Typography margin={0} variant="h2">
+            {heading}
+          </Typography>
           <Spacer />
         </>
       )}
