@@ -130,14 +130,20 @@ export const OskariKartta = ({ id, osoite, postitoimipaikka }: Props) => {
       container
       justifyContent="center"
       size={{ md: 6, sm: 12 }}
+      width="100%"
+      maxWidth="80%"
       // Ei poisteta domista vaan piilotetaan koska channel eventit räjähtää mikäli dom-elementti puuttuu
       style={{
-        ...(error && { flexBasis: 0, height: 0, visibility: 'hidden', padding: 0 }),
+        ...(error && { display: 'none' }),
       }}>
       <iframe
         title="kartta"
         id={id}
-        style={{ border: 'none', width: '100%', minHeight: 320 }}
+        style={{
+          border: 'none',
+          width: '100%',
+          minHeight: 320,
+        }}
         src={urls.url('kartta.publish-url', 'fi')}
       />
     </Grid>

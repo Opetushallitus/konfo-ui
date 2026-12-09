@@ -142,13 +142,27 @@ export const Yhteystiedot = ({
         ) => (
           <Grid
             key={`${nimi}_${i}`}
-            marginTop="10px"
             container
-            spacing={5}
+            spacing={3}
+            rowSpacing={2}
             alignItems="center"
-            justifyContent="center">
-            <Grid container justifyContent="center" size={{ sm: 12, md: 6 }}>
-              <Paper style={{ padding: '40px', width: '100%', maxWidth: 600 }}>
+            justifyContent="center"
+            width={'100%'}
+            marginBottom={3}
+            sx={{
+              maxWidth: '80%',
+              [theme.breakpoints.down('lg')]: {
+                maxWidth: '100%',
+              },
+            }}>
+            <Grid container justifyContent="center" size={{ sm: 12, md: 'grow' }}>
+              <Paper
+                style={{
+                  padding: '40px',
+                  width: '100%',
+                  maxWidth: 600,
+                  wordBreak: 'break-word',
+                }}>
                 <Typography gutterBottom variant="h4">
                   {nimi || id}
                 </Typography>
