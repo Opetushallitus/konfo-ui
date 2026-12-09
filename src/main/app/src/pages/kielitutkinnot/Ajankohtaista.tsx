@@ -1,5 +1,7 @@
-import { Box, Paper } from '@mui/material';
-import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
+import { useState } from 'react';
+
+import { Box, Paper, useMediaQuery } from '@mui/material';
+import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
@@ -17,8 +19,26 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
 
 // Ajankohtaista-osio: laatikoissa ylhäältä alas kuva, tyyppi, otsikko, asiasanat ja julkaisuaika.
 // Isoilla näytöillä kolme laatikkoa rinnakkain.
-export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
+// expandable: aluksi näytetään vain ensimmäinen rivi (isoilla näytöillä 3, muuten 2 laatikkoa)
+// ja "Näytä kaikki" -painike, joka tuo loput näkyviin.
+export const Ajankohtaista = ({
+  osio,
+  expandable,
+}: {
+  osio: SivuOsio;
+  expandable?: boolean;
+}) => {
   const { t } = useTranslation();
+  const [showAll, setShowAll] = useState(false);
+
+  // noSsr: oikea arvo heti ensimmäisellä renderöinnillä, jottei isolla näytöllä näytetä hetkeä
+  // kahta laatikkoa ennen kolmea
+  const isLgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), { noSsr: true });
+
+  const firstRowCount = isLgUp ? 3 : 2;
+  const nostot =
+    expandable && !showAll ? osio.nostot.slice(0, firstRowCount) : osio.nostot;
+  const hasHidden = nostot.length < osio.nostot.length;
 
   return osio.nostot.length > 0 ? (
     <LandingpageSection otsikko={osio.otsikko}>
@@ -32,7 +52,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
           },
           gap: 4,
         }}>
-        {osio.nostot.map((nosto: NostoType) => {
+        {nostot.map((nosto: NostoType) => {
           const julkaistu = nosto.julkaisuaika && formatJulkaisuaika(nosto.julkaisuaika);
           return (
             <Paper
@@ -115,6 +135,13 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
           );
         })}
       </Box>
+      {hasHidden && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
+          <OphButton variant="contained" onClick={() => setShowAll(true)}>
+            {t('näytä-kaikki')}
+          </OphButton>
+        </Box>
+      )}
     </LandingpageSection>
   ) : null;
 };
