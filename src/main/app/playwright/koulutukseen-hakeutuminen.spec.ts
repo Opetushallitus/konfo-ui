@@ -89,9 +89,9 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
     await page.goto(ETUSIVU_URL);
     const section = getSection(page, 'Ohjeet ja tuki');
     await expect(section.getByRole('heading', { level: 3 })).toHaveText([
-      'Oma Opintopolku',
-      'Opetushallitus',
-      'Osaamispolku',
+      'Oma Opintopolku (Avautuu uuteen välilehteen)',
+      'Opetushallitus (Avautuu uuteen välilehteen)',
+      'Osaamispolku (Avautuu uuteen välilehteen)',
     ]);
     await expect(section.getByRole('link', { name: 'Opetushallitus' })).toHaveAttribute(
       'href',

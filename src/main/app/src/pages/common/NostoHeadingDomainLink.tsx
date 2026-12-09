@@ -1,6 +1,6 @@
 import { OphLink } from '@opetushallitus/oph-design-system';
 
-import { isAbsoluteKonfoUrl } from '#/src/components/common/localizeHref';
+import { isExternalHref } from '#/src/components/common/localizeHref';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { NostoHeadingLinkProps } from './NostoHeading';
 
@@ -22,17 +22,14 @@ export const NostoHeadingDomainLink = ({
   href,
   children,
 }: NostoHeadingLinkProps) => {
-  // Ulkoinen on absoluuttinen linkki, jota SmartLink (localizeHref) ei muuta Konfon sisäiseksi.
-  // Suhteelliset linkit ja absoluuttiset Konfo-osoitteet avautuvat samaan ikkunaan.
-  const opensInNewTab = href.includes('://') && !isAbsoluteKonfoUrl(href);
-  const domain = opensInNewTab ? getDomain(href) : undefined;
+  // SmartLink avaa Konfon ulkopuoliset linkit uuteen välilehteen.
+  const domain = isExternalHref(href) ? getDomain(href) : undefined;
 
   return (
     <OphLink
       component={SmartLink}
       className={className}
       href={href}
-      target={opensInNewTab ? '_blank' : undefined}
       sx={{ '&:focus-visible': { outline: 'none' } }}>
       {children}
       {domain && ` (${domain})`}

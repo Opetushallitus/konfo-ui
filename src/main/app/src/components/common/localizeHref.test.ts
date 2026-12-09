@@ -1,4 +1,4 @@
-import { localizeHref } from './localizeHref';
+import { isExternalHref, localizeHref } from './localizeHref';
 
 test.each([
   // Konfon sivut
@@ -49,4 +49,22 @@ test.each([
   ['', 'fi', ''],
 ])('localizeHref(%s, %s) => %s', (input: string, lng: string, output: string) => {
   expect(localizeHref(input, lng)).toEqual(output);
+});
+
+test.each([
+  ['https://oph.fi/fi/asdf', true],
+  ['http://example.com', true],
+  ['//example.com/asdf', true],
+  ['https://virkailija.opintopolku.fi/konfo/fi/asdf', true],
+  ['https://opintopolku.fi/konfo/fi/sivu/asdf', false],
+  ['https://www.studieinfo.fi/', false],
+  ['https://studyinfo.fi/en', false],
+  ['/konfo/fi/haku', false],
+  ['haku', false],
+  ['#asdf', false],
+  ['mailto:foo@example.com', false],
+  ['', false],
+  [undefined, false],
+])('isExternalHref(%s) => %s', (input: string | undefined, output: boolean) => {
+  expect(isExternalHref(input)).toEqual(output);
 });

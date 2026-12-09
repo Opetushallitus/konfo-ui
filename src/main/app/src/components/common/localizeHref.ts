@@ -64,6 +64,13 @@ const toKonfoPath = (href: string) => {
 export const isAbsoluteKonfoUrl = (href: string | undefined | null) =>
   Boolean(href && toKonfoPath(href));
 
+const ABSOLUTE_URL_RE = /^(https?:)?\/\//i;
+
+// Osoittaako linkki Konfon ulkopuolelle, eli onko se absoluuttinen http(s)-osoite,
+// jota localizeHref ei muuta sovelluksen sisäiseksi poluksi
+export const isExternalHref = (href: string | undefined | null) =>
+  Boolean(href && ABSOLUTE_URL_RE.test(href) && !toKonfoPath(href));
+
 export const localizeHref = (href: string | undefined | null, lng: string) => {
   if (!href || href === '') {
     return '';
