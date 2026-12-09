@@ -1,16 +1,18 @@
 import { Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { UseinKysytytKysymykset } from '#/src/pages/kielitutkinnot/UseinKysytytKysymykset';
 import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
-import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
-import { Hero } from '../common/Hero';
+import { HeroIntro } from '../common/HeroIntro';
+import { HeroWrapper } from '../common/HeroWrapper';
 import { ArticleNostoSection } from '../common/ArticleNostoSection';
 import { BasicNostoSection } from '../common/BasicNostoSection';
 import { Yhteystiedot } from '../common/Yhteystiedot';
 
 export const KielitutkinnotPage = () => {
+  const { t } = useTranslation();
   const {
     isLoading,
     heroKuvaDesktop,
@@ -27,30 +29,30 @@ export const KielitutkinnotPage = () => {
       {isLoading ? (
         <LoadingCircle />
       ) : (
-        <>
-          <Hero kuvaDesktop={heroKuvaDesktop} translationKey="kielitutkinnot">
-            <KielitutkinnotKuvaus />
-          </Hero>
-          <Box sx={{ position: 'relative', marginTop: 4 }}>
-            <WithSideMargins>
-              <BasicNostoSection osio={ykiTestiinOsallistuminen} />
-              <BasicNostoSection osio={ykiLisatietoa} />
-              <UseinKysytytKysymykset
-                otsikko={useinKysytytKysymykset.otsikko}
-                kysymykset={useinKysytytKysymykset.kysymykset}
-              />
-              <ArticleNostoSection osio={ajankohtaista} />
-              <BasicNostoSection
-                osio={julkaisut}
-                maxNumOfColumns={3}
-                withArrowIcon={false}
-                bodyFontSize="medium"
-                headingSize="small"
-              />
-              <Yhteystiedot yhteystiedot={yhteystiedot} />
-            </WithSideMargins>
+        <HeroWrapper kuvaDesktop={heroKuvaDesktop}>
+          <HeroIntro
+            otsikko={t('kielitutkinnot.otsikko')}
+            ingressi={t('kielitutkinnot.ingressi')}
+          />
+          <KielitutkinnotKuvaus />
+          <Box sx={{ marginTop: 4 }}>
+            <BasicNostoSection osio={ykiTestiinOsallistuminen} />
+            <BasicNostoSection osio={ykiLisatietoa} />
+            <UseinKysytytKysymykset
+              otsikko={useinKysytytKysymykset.otsikko}
+              kysymykset={useinKysytytKysymykset.kysymykset}
+            />
+            <ArticleNostoSection osio={ajankohtaista} />
+            <BasicNostoSection
+              osio={julkaisut}
+              maxNumOfColumns={3}
+              withArrowIcon={false}
+              bodyFontSize="medium"
+              headingSize="small"
+            />
+            <Yhteystiedot yhteystiedot={yhteystiedot} />
           </Box>
-        </>
+        </HeroWrapper>
       )}
     </Box>
   );

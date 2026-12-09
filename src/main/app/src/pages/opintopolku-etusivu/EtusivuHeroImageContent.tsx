@@ -29,7 +29,7 @@ const MOBILE_TITLE_FONT_SIZE = '36px';
 // Skaalautuu näkymän leveyden mukana kuten kuvan korkeuskin.
 const MOBILE_TEXT_LIFT = '6vw';
 
-const HeroWrapper = styled(Box)(({ theme }) => {
+const EtusivuHeroWrapper = styled(Box)(({ theme }) => {
   // Mobiilin alaviivan korkeus ja pystymarginaalit
   const mobileHrHeight = 2;
   const mobileHrMargin = theme.spacing(1.5);
@@ -121,7 +121,7 @@ const HeroWrapper = styled(Box)(({ theme }) => {
   };
 });
 
-export const HeroImageContent = ({
+export const EtusivuHeroImageContent = ({
   kuvaDesktop,
   kuvaMobiili,
 }: {
@@ -132,7 +132,7 @@ export const HeroImageContent = ({
   const { t } = useTranslation();
 
   return (
-    <HeroWrapper>
+    <EtusivuHeroWrapper>
       {/* Kuva normaalissa virrassa koko heron levyisenä, joten hero on kuvan korkuinen ilman
             että kuvan mittoja tarvitsee tietää. Isolla näytöllä negatiivinen alamarginaali nostaa
             sivun sisällön kuvan alaosan (raidan) päälle. Selain valitsee kuvan <source>-elementin
@@ -159,6 +159,6 @@ export const HeroImageContent = ({
           </Box>
         </WithSideMargins>
       </Box>
-    </HeroWrapper>
+    </EtusivuHeroWrapper>
   );
 };

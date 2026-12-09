@@ -1,16 +1,13 @@
 import { Box, useTheme } from '@mui/material';
-import { OphTypography } from '@opetushallitus/oph-design-system';
-import { useTranslation } from 'react-i18next';
 
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { styled } from '#/src/theme';
-import { HorizontalLine } from './HorizontalLine';
 
 const HERO_MAX_WIDTH = 1440;
 
-// Kuva ja teksti ovat päällekkäin samassa grid-solussa, joten heron korkeus on kuvan ja tekstin
-// korkeuksista suurempi: vähintään kuvan korkuinen, ja pidemmän tekstin mukana kasvava.
-export const HeroWrapper = styled(Box)(({ theme }) => ({
+// Kuva ja sisältö ovat päällekkäin samassa grid-solussa, joten heron korkeus on kuvan ja sisällön
+// korkeuksista suurempi: vähintään kuvan korkuinen, ja pidemmän sisällön mukana kasvava.
+const HeroRoot = styled(Box)(({ theme }) => ({
   maxWidth: `${HERO_MAX_WIDTH}px`,
   marginLeft: 'auto',
   marginRight: 'auto',
@@ -28,27 +25,17 @@ export const HeroWrapper = styled(Box)(({ theme }) => ({
     },
   },
   '& .hero-content': {
-    // Teksti piirretään kuvan päälle
+    // Sisältö piirretään kuvan päälle
     position: 'relative',
-    maxWidth: '75%',
     // Yläreunan etäisyys skaalautuu näkymän leveyden mukana, kuten kuvakin (max HERO_MAX_WIDTH)
     paddingTop: `min(5vw, ${HERO_MAX_WIDTH * 0.06}px)`,
+  },
+  // Kuvaus rajataan kuten otsikko ja ingressi (HeroIntro), jotta teksti ei peitä koko kuvaa
+  '& .hero-kuvaus': {
+    maxWidth: '75%',
     [theme.breakpoints.down('md')]: {
       maxWidth: '100%',
     },
-  },
-  '& h1': {
-    [theme.breakpoints.down('sm')]: {
-      maxWidth: '60%',
-    },
-  },
-  '& .hero-text': {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    gap: theme.spacing(1),
-  },
-  '& .hero-kuvaus': {
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(1),
@@ -61,13 +48,13 @@ export const HeroWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const Hero = ({
-  translationKey,
+// Laskeutumissivujen hero: kuva, jonka päälle sisältö (esim. HeroIntro ja sivun sisältö)
+// sijoitetaan sivumarginaalien sisään.
+export const HeroWrapper = ({
   children,
   kuvaDesktop,
   kuvaMobiili,
 }: {
-  translationKey: string;
   children?: React.ReactNode;
   kuvaDesktop?: string;
   kuvaMobiili?: string;
@@ -77,7 +64,7 @@ export const Hero = ({
   const mobiili = kuvaMobiili ?? kuvaDesktop;
 
   return (
-    <HeroWrapper>
+    <HeroRoot>
       {/* Selain valitsee kuvan <source>-elementin mediaehdon perusteella, joten vain näytön
           kokoon sopiva kuva ladataan. Koristekuva: otsikko kertoo sisällön. */}
       {mobiili && (
@@ -93,35 +80,10 @@ export const Hero = ({
         </picture>
       )}
       <Box className="hero-content">
-        {/* Sivumarginaalit samoin kuin footerissa ja sivun sisällössä */}
-        <WithSideMargins>
-          <HeroContent translationKey={translationKey}>{children}</HeroContent>
-        </WithSideMargins>
+        {/* Sivumarginaalit ja leveys (contentMaxWidth) samoin kuin footerissa. Lapsielementit
+            eivät tarvitse omaa WithSideMarginsia. */}
+        <WithSideMargins>{children}</WithSideMargins>
       </Box>
-    </HeroWrapper>
-  );
-};
-
-export const HeroContent = ({
-  translationKey,
-  children,
-}: {
-  translationKey: string;
-  children?: React.ReactNode;
-}) => {
-  const { t, i18n } = useTranslation();
-  const ingressiKey = `${translationKey}.ingressi`;
-  return (
-    <>
-      <OphTypography variant="h1">{t(`${translationKey}.otsikko`)}</OphTypography>
-      <HorizontalLine />
-      {/* Ingressi on valinnainen: näytetään vain, jos sille on käännös */}
-      {i18n.exists(ingressiKey) && (
-        <OphTypography component="p" sx={{ typography: 'ingress', marginBottom: 2 }}>
-          {t(ingressiKey)}
-        </OphTypography>
-      )}
-      {children}
-    </>
+    </HeroRoot>
   );
 };
