@@ -39,18 +39,27 @@ const parseYhteystieto =
     };
   };
 
-const YhteystietoRow = ({ title, text }: { title: string; text: string }) => (
-  <Grid container spacing={1} alignItems="flex-start">
-    <Grid size={{ sm: 4 }}>
-      <Typography variant="body1" noWrap>
-        {title}
-      </Typography>
+const YhteystietoRow = ({ title, text }: { title: string; text: string }) => {
+  const theme = useTheme();
+  return (
+    <Grid container spacing={1} rowSpacing={0} alignItems="flex-start">
+      <Grid size={{ sm: 4 }}>
+        <Typography variant="body1" noWrap>
+          {title}
+        </Typography>
+      </Grid>
+      <Grid
+        size={{ sm: 8 }}
+        sx={{
+          [theme.breakpoints.down('sm')]: {
+            marginBottom: '8px',
+          },
+        }}>
+        <Typography variant="body1">{text}</Typography>
+      </Grid>
     </Grid>
-    <Grid size={{ sm: 8 }}>
-      <Typography variant="body1">{text}</Typography>
-    </Grid>
-  </Grid>
-);
+  );
+};
 
 export type Props = {
   id: string;
