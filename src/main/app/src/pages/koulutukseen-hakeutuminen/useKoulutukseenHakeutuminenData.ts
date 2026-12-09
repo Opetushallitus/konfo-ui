@@ -24,6 +24,14 @@ export const useKoulutukseenHakeutuminenData = () => {
         undefined,
         sivuData?.ylatasonNostot
       ),
+      oikopolut: {
+        otsikko: sivuData?.oikopolutOtsikko,
+        // Ohitetaan viittaukset, joita vastaavaa sisältöä ei löydy (esim. julkaisematon)
+        sisallot: (sivuData?.oikopolutSisallot ?? []).flatMap((ref) => {
+          const sisalto = data.content[ref?.id ?? ''];
+          return sisalto ? [sisalto] : [];
+        }),
+      },
     };
   }, [data, assetUrl]);
 
