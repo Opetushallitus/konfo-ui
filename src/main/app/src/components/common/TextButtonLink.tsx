@@ -15,6 +15,9 @@ export const TextButtonLink = (props: TextButtonLinkProps) => (
       [`& .${buttonClasses.startIcon} > *:nth-of-type(1)`]: {
         fontSize: '24px',
       },
+      '&:hover': {
+        backgroundColor: 'transparent',
+      },
     }}
     {...props}
   />
