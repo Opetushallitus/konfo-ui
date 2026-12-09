@@ -136,84 +136,93 @@ export const Yhteystiedot = ({
           <Spacer />
         </>
       )}
-      {localizedYhteystiedot.map(
-        (
-          {
-            nimi,
-            kayntiosoite,
-            oskariOsoite,
-            oskariPostitoimipaikka,
-            postiosoite,
-            puhelinnumero,
-            sahkoposti,
-            somekanavat,
-            verkkoSivu,
-          },
-          i
-        ) => (
-          <Grid
+      {localizedYhteystiedot.map((yhteystiedotObj, i) => {
+        const {
+          nimi,
+          kayntiosoite,
+          oskariOsoite,
+          oskariPostitoimipaikka,
+          postiosoite,
+          puhelinnumero,
+          sahkoposti,
+          somekanavat,
+          verkkoSivu,
+        } = yhteystiedotObj;
+        const isYhteystiedotEmpty = Object.values(yhteystiedotObj).every(isEmpty);
+
+        return (
+          <Box
             key={`${nimi}_${i}`}
-            container
-            spacing={3}
-            rowSpacing={2}
-            alignItems="center"
-            justifyContent="center"
-            width={'100%'}
-            marginBottom={3}
-            sx={{
-              maxWidth: '80%',
-              [theme.breakpoints.down('lg')]: {
-                maxWidth: '100%',
-              },
-            }}>
-            <Grid container justifyContent="center" size={{ sm: 12, md: 'grow' }}>
-              <Paper
-                style={{
-                  padding: '40px',
-                  width: '100%',
-                  maxWidth: 600,
-                  wordBreak: 'break-word',
+            sx={{ display: 'flex', justifyContent: 'center' }}
+            width="100%">
+            {isYhteystiedotEmpty ? null : (
+              <Grid
+                container
+                spacing={3}
+                rowSpacing={2}
+                alignItems="center"
+                justifyContent="center"
+                width="100%"
+                marginBottom={3}
+                sx={{
+                  maxWidth: '80%',
+                  [theme.breakpoints.down('lg')]: {
+                    maxWidth: '100%',
+                  },
                 }}>
-                <Typography gutterBottom variant="h4">
-                  {nimi || id}
-                </Typography>
-                {postiosoite && (
-                  <YhteystietoRow
-                    title={t('oppilaitos.postiosoite:')}
-                    text={postiosoite}
+                <Grid container justifyContent="center" size={{ sm: 12, md: 'grow' }}>
+                  <Paper
+                    style={{
+                      padding: '40px',
+                      width: '100%',
+                      maxWidth: 600,
+                      wordBreak: 'break-word',
+                    }}>
+                    <Typography gutterBottom variant="h4">
+                      {nimi || id}
+                    </Typography>
+                    {postiosoite && (
+                      <YhteystietoRow
+                        title={t('oppilaitos.postiosoite:')}
+                        text={postiosoite}
+                      />
+                    )}
+                    {kayntiosoite && (
+                      <YhteystietoRow
+                        title={t('oppilaitos.kayntiosoite:')}
+                        text={kayntiosoite}
+                      />
+                    )}
+                    {sahkoposti && (
+                      <YhteystietoRow
+                        title={t('oppilaitos.sahkoposti:')}
+                        text={sahkoposti}
+                      />
+                    )}
+                    {puhelinnumero && (
+                      <YhteystietoRow
+                        title={t('oppilaitos.puhelinnumero:')}
+                        text={puhelinnumero}
+                      />
+                    )}
+                    {somekanavat && <SomeRow some={somekanavat} />}
+                    {(somekanavat || verkkoSivu) && (
+                      <BlogAndWebsite some={somekanavat} wwwSivu={verkkoSivu} />
+                    )}
+                  </Paper>
+                </Grid>
+                {oskariOsoite && oskariPostitoimipaikka && (
+                  <OskariKartta
+                    id={toId(`${id}-${nimi}-${i}`)}
+                    osoite={oskariOsoite}
+                    postitoimipaikka={oskariPostitoimipaikka}
                   />
                 )}
-                {kayntiosoite && (
-                  <YhteystietoRow
-                    title={t('oppilaitos.kayntiosoite:')}
-                    text={kayntiosoite}
-                  />
-                )}
-                {sahkoposti && (
-                  <YhteystietoRow title={t('oppilaitos.sahkoposti:')} text={sahkoposti} />
-                )}
-                {puhelinnumero && (
-                  <YhteystietoRow
-                    title={t('oppilaitos.puhelinnumero:')}
-                    text={puhelinnumero}
-                  />
-                )}
-                {somekanavat && <SomeRow some={somekanavat} />}
-                {(somekanavat || verkkoSivu) && (
-                  <BlogAndWebsite some={somekanavat} wwwSivu={verkkoSivu} />
-                )}
-              </Paper>
-            </Grid>
-            {oskariOsoite && oskariPostitoimipaikka && (
-              <OskariKartta
-                id={toId(`${id}-${nimi}-${i}`)}
-                osoite={oskariOsoite}
-                postitoimipaikka={oskariPostitoimipaikka}
-              />
+              </Grid>
             )}
-          </Grid>
-        )
-      )}
+          </Box>
+        );
+      })}
     </Box>
   );
 };
