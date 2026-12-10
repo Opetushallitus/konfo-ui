@@ -39,27 +39,18 @@ const parseYhteystieto =
     };
   };
 
-const YhteystietoRow = ({ title, text }: { title: string; text: string }) => {
-  const theme = useTheme();
-  return (
-    <Grid container spacing={1} rowSpacing={0} alignItems="flex-start">
-      <Grid size={{ sm: 4 }}>
-        <Typography variant="body1" noWrap>
-          {title}
-        </Typography>
-      </Grid>
-      <Grid
-        size={{ sm: 8 }}
-        sx={{
-          [theme.breakpoints.down('sm')]: {
-            marginBottom: '8px',
-          },
-        }}>
-        <Typography variant="body1">{text}</Typography>
-      </Grid>
+const YhteystietoRow = ({ title, text }: { title: string; text: string }) => (
+  <Grid container spacing={1} rowSpacing={0} alignItems="flex-start">
+    <Grid size={{ xs: 12, sm: 4 }}>
+      <Typography variant="body1" noWrap>
+        {title}
+      </Typography>
     </Grid>
-  );
-};
+    <Grid size={{ xs: 12, sm: 8 }} sx={{ mb: { xs: 1, sm: 0 } }}>
+      <Typography variant="body1">{text}</Typography>
+    </Grid>
+  </Grid>
+);
 
 export type Props = {
   id: string;
@@ -164,13 +155,8 @@ export const Yhteystiedot = ({
                 justifyContent="center"
                 width="100%"
                 marginBottom={3}
-                sx={{
-                  maxWidth: '80%',
-                  [theme.breakpoints.down('lg')]: {
-                    maxWidth: '100%',
-                  },
-                }}>
-                <Grid container justifyContent="center" size={{ sm: 12, md: 'grow' }}>
+                maxWidth={{ xs: '100%', lg: '80%' }}>
+                <Grid container justifyContent="center" size={{ xs: 12, md: 'grow' }}>
                   <Paper
                     style={{
                       padding: '40px',

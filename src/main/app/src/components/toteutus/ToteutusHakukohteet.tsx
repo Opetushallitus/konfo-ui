@@ -66,7 +66,7 @@ const StyledGrid = styled(Grid)(({ theme }) => ({
   },
 
   [`& .${classes.paper}`]: {
-    width: '100vw',
+    width: '100%',
     maxWidth: '800px',
     height: '100%',
     borderTop: `5px solid ${colors.brandGreen}`,
@@ -163,7 +163,12 @@ const HakuCardGrid = ({
               : '';
 
             return (
-              <Stack key={hakukohde.hakukohdeOid} role="listitem">
+              <Stack
+                key={hakukohde.hakukohdeOid}
+                role="listitem"
+                width="100%"
+                alignItems="center"
+                px={2}>
                 <Paper className={classes.paper}>
                   <Box m={4}>
                     <Grid container spacing={3} display="flex" flexDirection="column">

@@ -129,9 +129,9 @@ export const OskariKartta = ({ id, osoite, postitoimipaikka }: Props) => {
     <Grid
       container
       justifyContent="center"
-      size={{ md: 6, sm: 12 }}
-      width="100%"
-      maxWidth="80%"
+      size={{ xs: 12, md: 6 }}
+      // Pienillä näytöillä kartta yhtä leveä kuin yhteystietolaatikko (maxWidth 600)
+      maxWidth={{ xs: 600, md: 'none' }}
       // Ei poisteta domista vaan piilotetaan koska channel eventit räjähtää mikäli dom-elementti puuttuu
       style={{
         ...(error && { display: 'none' }),
