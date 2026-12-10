@@ -33,9 +33,11 @@ export const OppilaitosOsaList = (props) => {
     .sort((a, b) => a.text.localeCompare(b.text));
   return (
     <Box mt={isMobile ? 6 : 12} display="flex" alignItems="center" flexDirection="column">
-      <Typography variant="h2">{title}</Typography>
+      <Typography margin={0} variant="h2">
+        {title}
+      </Typography>
       <Spacer />
-      <Box mt={isMobile ? 0 : 2}>
+      <Box>
         <ImageCardGrid cards={cardInfos} cardIsLink />
       </Box>
     </Box>
