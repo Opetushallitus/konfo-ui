@@ -6,5 +6,5 @@ export const Spacer = styled('div')({
   width: '30px',
   borderRadius: '2px',
   backgroundColor: colors.brandGreen,
-  margin: '20px',
+  margin: '32px',
 });
