@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
-import { UseinKysytytKysymykset } from '#/src/common/UseinKysytytKysymykset';
+import { UseinKysytytKysymyksetWithHeading } from '#/src/common/UseinKysytytKysymykset';
 import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
@@ -35,7 +35,7 @@ export const KielitutkinnotPage = () => {
             <WithSideMargins>
               <BasicNostoSection osio={ykiTestiinOsallistuminen} />
               <BasicNostoSection osio={ykiLisatietoa} />
-              <UseinKysytytKysymykset
+              <UseinKysytytKysymyksetWithHeading
                 otsikko={useinKysytytKysymykset.otsikko}
                 kysymykset={useinKysytytKysymykset.kysymykset}
               />

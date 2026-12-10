@@ -1,7 +1,6 @@
 import { useContentful } from '#/src/hooks/useContentful';
 
-import { Kysymykset } from '#/src/common/UseinKysytytKysymykset';
-import { isEmpty } from 'lodash-es';
+import { UseinKysytytKysymykset } from '#/src/common/UseinKysytytKysymykset';
 
 export const EmbeddedUseinKysytytKysymykset = ({
   ukk_osio_id,
@@ -9,9 +8,11 @@ export const EmbeddedUseinKysytytKysymykset = ({
   ukk_osio_id?: string;
 }) => {
   const { data } = useContentful();
-  const ukkOsioData = data?.useinKysytytKysymyksetOsio;
-  const ukkOsio = ukk_osio_id ? ukkOsioData[ukk_osio_id] : undefined;
-  const useinKysytytKysymyksetRefs = ukkOsio?.useinKysytytKysymykset;
+  const useinKysytytKysymyksetOsioData = data?.useinKysytytKysymyksetOsio;
+  const useinKysytytKysymyksetOsio = ukk_osio_id
+    ? useinKysytytKysymyksetOsioData[ukk_osio_id]
+    : undefined;
+  const useinKysytytKysymyksetRefs = useinKysytytKysymyksetOsio?.useinKysytytKysymykset;
 
   const useinKysytytKysymykset = useinKysytytKysymyksetRefs?.flatMap((ref) => {
     const faq = data.faq[ref?.id ?? ''];
@@ -20,8 +21,8 @@ export const EmbeddedUseinKysytytKysymykset = ({
 
   return (
     <>
-      {useinKysytytKysymykset && !isEmpty(useinKysytytKysymykset) ? (
-        <Kysymykset
+      {useinKysytytKysymykset && useinKysytytKysymykset.length > 0 ? (
+        <UseinKysytytKysymykset
           kysymykset={useinKysytytKysymykset}
           sx={{ marginBottom: 3, marginTop: 3 }}
         />
