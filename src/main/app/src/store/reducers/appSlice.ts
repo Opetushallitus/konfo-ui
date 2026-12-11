@@ -4,7 +4,9 @@ import { immer } from 'zustand/middleware/immer';
 
 import { KEEP_VALIKKO_OPEN_WIDTH } from '#/src/constants';
 
-const getLocationPage = (location: Location) => location?.pathname?.split('/')?.[2];
+// Sivu on polun toinen osa kielen jälkeen (/fi/haku -> 'haku'). Etusivu on '' sekä
+// polulla /fi/ että ilman loppukauttaviivaa /fi.
+const getLocationPage = (location: Location) => location?.pathname?.split('/')?.[2] ?? '';
 
 type AppState = {
   isSideMenuOpen: boolean;
