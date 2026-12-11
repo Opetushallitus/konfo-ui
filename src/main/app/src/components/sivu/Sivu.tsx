@@ -75,7 +75,7 @@ export const Sivu = ({ id }: { id: string }) => {
         <Grid size={{ xs: 12, sm: 12, ...(tableOfContents ? { md: 7 } : { md: 8 }) }}>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-              <Sisalto content={content} rootRef={rootRef} />
+              <Sisalto content={content} rootRef={rootRef} embedsEnabled={true} />
               <Askem />
             </Grid>
           </Grid>

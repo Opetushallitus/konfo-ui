@@ -1,6 +1,6 @@
 import { useContentful } from '#/src/hooks/useContentful';
 
-import { UseinKysytytKysymykset } from '#/src/common/UseinKysytytKysymykset';
+import { UseinKysytytKysymykset } from '#/src/components/UseinKysytytKysymykset';
 import { toFaq } from '#/src/pages/common/contentfulDataUtils';
 import { ContentfulData } from '#/src/types/ContentfulTypes';
 
@@ -22,14 +22,10 @@ export const EmbeddedUseinKysytytKysymykset = ({
   const { data } = useContentful();
   const useinKysytytKysymykset = getUseinKysytytKysymykset(data, ukk_osio_id);
 
-  return (
-    <>
-      {useinKysytytKysymykset && useinKysytytKysymykset.length > 0 ? (
-        <UseinKysytytKysymykset
-          kysymykset={useinKysytytKysymykset}
-          sx={{ marginBottom: 4, marginTop: 2 }}
-        />
-      ) : null}
-    </>
-  );
+  return useinKysytytKysymykset.length > 0 ? (
+    <UseinKysytytKysymykset
+      kysymykset={useinKysytytKysymykset}
+      sx={{ marginBottom: 4, marginTop: 2 }}
+    />
+  ) : null;
 };

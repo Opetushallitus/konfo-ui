@@ -44,7 +44,9 @@ test.describe('Sivut', () => {
     ).toBeVisible();
   });
 
-  test('Should expand embedded UKK accordion to show the answer', async ({ page }) => {
+  test('Should expand embedded UKK accordion to show the answer but should not show embedded UKK accordion in the answer', async ({
+    page,
+  }) => {
     await page.goto('/konfo/fi/sivu/usein-kysyttya-korkeakouluun-hakemisesta');
     await expect(
       page.getByRole('heading', {
@@ -57,11 +59,16 @@ test.describe('Sivut', () => {
     await expect(kysymys).toHaveAttribute('aria-expanded', 'false');
     await kysymys.click();
     await expect(kysymys).toHaveAttribute('aria-expanded', 'true');
+
+    const answer = page.getByText(
+      'Ei tarvitse. Täytä yhteishaun hakulomake etusivun hakukalenterista tai koulutuksen tiedoista koulutushaussa. Lähetettyäsi hakemuksen löydät sen kirjautumalla Oma Opintopolku -palveluun tai käyttämällä saamaasi muokkauslinkkiä.'
+    );
+    await expect(answer).toBeVisible();
     await expect(
-      page.getByText(
-        'Ei tarvitse. Täytä yhteishaun hakulomake etusivun hakukalenterista tai koulutuksen tiedoista koulutushaussa. Lähetettyäsi hakemuksen löydät sen kirjautumalla Oma Opintopolku -palveluun tai käyttämällä saamaasi muokkauslinkkiä.'
-      )
-    ).toBeVisible();
+      answer.getByRole('button', {
+        name: 'Miten vastaanotettu korkeakoulupaikka vaikuttaa jatkossa mahdollisuuksiin saada uusi opiskelupaikka korkeakoulussa?',
+      })
+    ).toBeHidden();
     await expect(
       page.getByRole('heading', {
         name: 'Voinko hakea ja saada paikan sekä ammatillisesta koulutuksesta että korkeakoulutuksesta?',
