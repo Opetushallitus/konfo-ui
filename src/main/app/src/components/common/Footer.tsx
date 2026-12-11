@@ -1,7 +1,6 @@
 import { Box, Grid, Stack } from '@mui/material';
 import Markdown from 'markdown-to-jsx/react';
 import { useTranslation } from 'react-i18next';
-import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import OPOLogoFooterFI from '#/src/assets/images/OpetushallitusIcon.svg';
 import OPHIconEN from '#/src/assets/images/OPH Logo EN.png';
 import OPHIcon from '#/src/assets/images/OPH logo.png';
@@ -17,6 +16,8 @@ import { ContentfulData, ContentfulLink } from '#/src/types/ContentfulTypes';
 import { NostoType } from '#/src/pages/common/types';
 import { resolveNostot, toCompleteNosto } from '#/src/pages/common/contentfulDataUtils';
 import React from 'react';
+import { MaterialIcon } from './MaterialIcon';
+import { SmartLink } from './SmartLink';
 
 type Linkki = {
   id: string;
@@ -181,11 +182,12 @@ const OPHFooterLogo = () => (getLanguage() === 'en' ? OPHIconEN : OPHIcon);
 const FooterLink = ({ linkki }: { linkki: Linkki }) => {
   return (
     <OphLink
+      component={SmartLink}
       href={linkki?.href}
       variant="body1"
       underline="hover"
       sx={{ display: 'flex' }}>
-      <KeyboardArrowRightIcon aria-hidden />
+      <MaterialIcon icon="keyboard_arrow_right" aria-hidden sx={{ height: '1lh' }} />
       {linkki?.teksti}
     </OphLink>
   );
