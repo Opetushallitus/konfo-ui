@@ -3,6 +3,7 @@ import { Hakukohde, PisteHistoria } from '#/src/types/HakukohdeTypes';
 import {
   GraafiBoundary,
   containsOnlyTodistusvalinta,
+  getGraafiPisteHistoria,
   getUniquePistetyypit,
   graafiYearModifier,
 } from './GraafiUtil';
@@ -222,6 +223,90 @@ describe('GraafiUtil', () => {
     vuosi: String(currentYear - 3),
     valintatapajonoTyyppi: null,
   };
+
+  describe('getGraafiPisteHistoria', () => {
+    const historia = (year: number): PisteHistoria => ({
+      ...pistehistoriaYhteispisteet,
+      vuosi: String(year),
+    });
+    const hakukohdeWithHistoria = (pistehistoria: Array<PisteHistoria>): Hakukohde => ({
+      ...blankHakukohde,
+      metadata: { ...blankHakukohde.metadata, pistehistoria },
+    });
+
+    it('returns an empty array when history is missing', () => {
+      expect(getGraafiPisteHistoria(blankHakukohde)).toEqual([]);
+    });
+
+    it('shows the current year and four preceding years in descending order', () => {
+      const years = [
+        currentYear - 5,
+        currentYear - 2,
+        currentYear,
+        currentYear - 4,
+        currentYear - 1,
+        currentYear - 3,
+      ];
+
+      expect(
+        getGraafiPisteHistoria(hakukohdeWithHistoria(years.map(historia))).map(
+          ({ vuosi }) => Number(vuosi)
+        )
+      ).toEqual([
+        currentYear,
+        currentYear - 1,
+        currentYear - 2,
+        currentYear - 3,
+        currentYear - 4,
+      ]);
+    });
+
+    it('shows the five years ending in the previous year when the current year is missing', () => {
+      const years = [
+        currentYear - 6,
+        currentYear - 3,
+        currentYear - 5,
+        currentYear - 1,
+        currentYear - 4,
+        currentYear - 2,
+      ];
+
+      expect(
+        getGraafiPisteHistoria(hakukohdeWithHistoria(years.map(historia))).map(
+          ({ vuosi }) => Number(vuosi)
+        )
+      ).toEqual([
+        currentYear - 1,
+        currentYear - 2,
+        currentYear - 3,
+        currentYear - 4,
+        currentYear - 5,
+      ]);
+    });
+
+    it('limits the result to five entries even when a year has several entries', () => {
+      const years = [
+        currentYear - 4,
+        currentYear,
+        currentYear,
+        currentYear - 1,
+        currentYear - 2,
+        currentYear - 3,
+      ];
+
+      expect(
+        getGraafiPisteHistoria(hakukohdeWithHistoria(years.map(historia))).map(
+          ({ vuosi }) => Number(vuosi)
+        )
+      ).toEqual([
+        currentYear,
+        currentYear,
+        currentYear - 1,
+        currentYear - 2,
+        currentYear - 3,
+      ]);
+    });
+  });
 
   describe('containsOnlyTodistusvalinta', () => {
     it('returns true if there is only valintatapajono_tv', () => {
