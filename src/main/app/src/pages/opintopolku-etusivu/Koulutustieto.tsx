@@ -68,7 +68,14 @@ const LinkButton = ({
   );
 };
 
-export const Koulutustieto = ({ osio }: { osio: SivuOsio }) =>
+export const Koulutustieto = ({
+  osio,
+  firstFullWidth = true,
+}: {
+  osio: SivuOsio;
+  // Onko ensimmäinen laatikko koko rivin levyinen. Muuten kaikki laatikot ovat kahdessa sarakkeessa.
+  firstFullWidth?: boolean;
+}) =>
   osio.nostot.length > 0 ? (
     <LandingpageSection otsikko={osio.otsikko}>
       <Box
@@ -82,16 +89,18 @@ export const Koulutustieto = ({ osio }: { osio: SivuOsio }) =>
             nosto?.linkit?.length === 1 ? nosto.linkit[0] : undefined;
           const nostoColor = nosto.color ?? 'green2';
 
-          const isFirst = index === 0;
-          // Ensimmäisen jälkeen laatikot ovat kahdessa sarakkeessa, joten parittomalla indeksillä
-          // oleva viimeinen laatikko jäisi rivilleen yksin
-          const isLastAlone = index === osio.nostot.length - 1 && index % 2 === 1;
+          const isFullWidthFirst = firstFullWidth && index === 0;
+          // Laatikot ovat kahdessa sarakkeessa (koko rivin levyisen ensimmäisen jälkeen), joten
+          // viimeinen laatikko jää rivilleen yksin, jos sen paikka sarakkeissa on parillinen
+          const indexInColumns = firstFullWidth ? index - 1 : index;
+          const isLastAlone =
+            index === osio.nostot.length - 1 && indexInColumns % 2 === 0;
           return (
             <Paper
               key={nosto.id}
               sx={{
-                // Ensimmäinen ja rivilleen yksin jäävä viimeinen laatikko koko rivin levyisenä
-                gridColumn: isFirst || isLastAlone ? '1 / -1' : undefined,
+                // Koko rivin levyinen ensimmäinen ja rivilleen yksin jäävä viimeinen laatikko
+                gridColumn: isFullWidthFirst || isLastAlone ? '1 / -1' : undefined,
                 backgroundColor: ophColors[nostoColor],
                 color: 'white',
                 padding: 4,
