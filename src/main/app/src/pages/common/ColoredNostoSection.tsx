@@ -4,10 +4,10 @@ import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-
 import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
-import { LandingpageSection } from '../common/LandingpageSection';
-import { NostoHeading } from '../common/NostoHeading';
-import { LINK_PAPER_SX } from '../common/utils';
-import { SivuOsio } from '../common/types';
+import { LandingpageSection } from './LandingpageSection';
+import { NostoHeading } from './NostoHeading';
+import { LINK_PAPER_SX } from './utils';
+import { SivuOsio } from './types';
 
 const LinkButton = ({
   color,
@@ -68,13 +68,16 @@ const LinkButton = ({
   );
 };
 
-export const Koulutustieto = ({
+// Laskeutumissivun nosto-osio värillisinä laatikoina (esim. Opintopolun etusivun koulutustieto
+// ja koulutukseen hakeutumisen laskeutumissivun ylätason nostot): laatikoissa keskitettynä
+// ikoni, valkoinen otsikko, teksti ja linkkipainikkeet. Laatikot ovat kahdessa sarakkeessa.
+export const ColoredNostoSection = ({
   osio,
-  firstFullWidth = true,
+  firstFullWidth,
 }: {
   osio: SivuOsio;
   // Onko ensimmäinen laatikko koko rivin levyinen. Muuten kaikki laatikot ovat kahdessa sarakkeessa.
-  firstFullWidth?: boolean;
+  firstFullWidth: boolean;
 }) =>
   osio.nostot.length > 0 ? (
     <LandingpageSection otsikko={osio.otsikko}>
