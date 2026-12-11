@@ -33,6 +33,7 @@ const initialContentfulData: ContentfulData = {
   opintopolkuEtusivu: {},
   kielitutkinnotLaskeutumissivu: {},
   tutkintojenTunnustaminenLaskeutumissivu: {},
+  koulutukseenHakeutuminenLaskeutumissivu: {},
   nosto: {},
   linkki: {},
   faq: {},

@@ -10,11 +10,11 @@ import { App } from '#/src/App';
 import { colors } from '#/src/colors';
 import { DefaultLayout } from '#/src/components/common/DefaultLayout';
 import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
-import { KonfoEtusivu } from '#/src/components/KonfoEtusivu';
 import { HakuLabel } from '#/src/components/haku/HakuLabel';
 import { HakuPage } from '#/src/components/haku/HakuPage';
 import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
 import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
+import { KoulutukseenHakeutuminenPage } from '#/src/pages/koulutukseen-hakeutuminen/KoulutukseenHakeutuminenPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
 import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
@@ -87,6 +87,11 @@ const routes: Array<RouteObject> = [
             ),
             children: [
               {
+                index: true,
+                element: <KoulutukseenHakeutuminenPage />,
+                loader: resetHakuStateLoader,
+              },
+              {
                 path: 'etusivu',
                 element: <OpintopolkuEtusivu />,
                 loader: resetHakuStateLoader,
@@ -117,11 +122,6 @@ const routes: Array<RouteObject> = [
           {
             element: <DefaultLayout />,
             children: [
-              {
-                index: true,
-                element: <KonfoEtusivu />,
-                loader: resetHakuStateLoader,
-              },
               { path: 'sisaltohaku', element: <Sisaltohaku /> },
               { path: 'ohjaava-haku', element: <OhjaavaHakuPage /> },
               {

@@ -6,4 +6,4 @@ export interface TypeTutkintojenTunnustamisenPalveluopasFields {
 }
 
 export type TypeTutkintojenTunnustamisenPalveluopasSkeleton = EntrySkeletonType<TypeTutkintojenTunnustamisenPalveluopasFields, "tutkintojenTunnustamisenPalveluopas">;
-export type TypeTutkintojenTunnustamisenPalveluopas<Modifiers extends ChainModifiers, Locales extends LocaleCode> = Entry<TypeTutkintojenTunnustamisenPalveluopasSkeleton, Modifiers, Locales>;
+export type TypeTutkintojenTunnustamisenPalveluopas<Modifiers extends ChainModifiers, Locales extends LocaleCode = LocaleCode> = Entry<TypeTutkintojenTunnustamisenPalveluopasSkeleton, Modifiers, Locales>;

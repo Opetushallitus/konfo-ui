@@ -30,6 +30,7 @@ import {
   TypeOpintopolkuEtusivu,
   TypeKielitutkinnotLaskeutumissivu,
   TypeTutkintojenTunnustaminenLaskeutumissivu,
+  TypeKoulutukseenHakeutuminenLaskeutumissivu,
   TypeNosto,
   TypeLinkki,
   TypeFaq,
@@ -123,6 +124,9 @@ export type ContentfulKielitutkinnotLaskeutumissivu = ContentfulItem<
 export type ContentfulTutkintojenTunnustaminenLaskeutumissivu = ContentfulItem<
   TypeTutkintojenTunnustaminenLaskeutumissivu<Mod, ''>
 >;
+export type ContentfulKoulutukseenHakeutuminenLaskeutumissivu = ContentfulItem<
+  TypeKoulutukseenHakeutuminenLaskeutumissivu<Mod, ''>
+>;
 export type ContentfulNosto = ContentfulItem<TypeNosto<Mod, ''>>;
 export type ContentfulLinkki = ContentfulItem<TypeLinkki<Mod, ''>>;
 export type ContentfulFaq = ContentfulItem<TypeFaq<Mod, ''>>;
@@ -155,6 +159,7 @@ export type ContentfulData = {
   linkki: CfRecord<ContentfulLinkki>;
   faq: CfRecord<ContentfulFaq>;
   tutkintojenTunnustaminenLaskeutumissivu: CfRecord<ContentfulTutkintojenTunnustaminenLaskeutumissivu>;
+  koulutukseenHakeutuminenLaskeutumissivu: CfRecord<ContentfulKoulutukseenHakeutuminenLaskeutumissivu>;
 };
 
 type ContentTypeId = keyof ContentfulData;
