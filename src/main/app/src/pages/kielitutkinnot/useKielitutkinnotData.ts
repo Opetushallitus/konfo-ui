@@ -4,6 +4,7 @@ import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 import {
   toCompleteNosto,
+  toFaq,
   toNostoOsio,
   toNostoWithKuvaAndTeksti,
   toNostoWithTeksti,
@@ -16,7 +17,6 @@ export const useKielitutkinnotData = () => {
 
   const sivu = useMemo(() => {
     const sivuData = getOne(data.kielitutkinnotLaskeutumissivu);
-
     return {
       heroKuvaDesktop: assetUrl(sivuData?.kuvaDesktop?.url),
       ykiTestiinOsallistuminen: toNostoOsio(
@@ -42,11 +42,7 @@ export const useKielitutkinnotData = () => {
       ),
       useinKysytytKysymykset: {
         otsikko: sivuData?.useinKysytytKysymyksetOtsikko,
-        // Ohitetaan viittaukset, joita vastaavaa kysymystä ei löydy (esim. julkaisematon)
-        kysymykset: (sivuData?.useinKysytytKysymyksetLista ?? []).flatMap((ref) => {
-          const faq = data.faq[ref?.id ?? ''];
-          return faq ? [{ id: faq.id, kysymys: faq.question, vastaus: faq.answer }] : [];
-        }),
+        kysymykset: toFaq(data, sivuData?.useinKysytytKysymyksetLista),
       },
       julkaisut: toNostoOsio(
         data,
