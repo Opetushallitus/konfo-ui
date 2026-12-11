@@ -118,6 +118,18 @@ const routes: Array<RouteObject> = [
                 path: 'tutkintojen-tunnustaminen',
                 element: <TutuLaskeutumissivu />,
               },
+            ],
+          },
+          {
+            element: (
+              <OphThemeRoute>
+                <DefaultLayout
+                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+                  pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+                />
+              </OphThemeRoute>
+            ),
+            children: [
               {
                 path: 'tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
                 element: <TutuOpas />,
