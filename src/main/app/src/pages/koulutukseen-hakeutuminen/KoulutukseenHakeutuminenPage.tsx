@@ -1,6 +1,8 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
+import { WithSideMargins } from '#/src/components/WithSideMargins';
+import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
 
 import { useKoulutukseenHakeutuminenData } from './useKoulutukseenHakeutuminenData';
 import { Hero } from '../common/Hero';
@@ -15,11 +17,16 @@ export const KoulutukseenHakeutuminenPage = () => {
       {isLoading ? (
         <LoadingCircle />
       ) : (
-        <Hero
-          kuvaDesktop={heroKuvaDesktop}
-          kuvaMobiili={heroKuvaMobiili}
-          translationKey="koulutukseen-hakeutuminen"
-        />
+        <>
+          <Hero
+            kuvaDesktop={heroKuvaDesktop}
+            kuvaMobiili={heroKuvaMobiili}
+            translationKey="koulutukseen-hakeutuminen"
+          />
+          <WithSideMargins>
+            <EtusivuHaku />
+          </WithSideMargins>
+        </>
       )}
     </Box>
   );
