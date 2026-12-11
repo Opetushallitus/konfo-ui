@@ -52,7 +52,7 @@ test.describe('Opintopolun etusivu', () => {
     // Koulutustieto-osiolla ei ole otsikkoa, joten sen nostojen otsikot ovat osio-otsikoiden
     // tasolla (h2) eivätkä hakuosion alaotsikoita
     await expect(main.getByRole('heading', { level: 2 })).toHaveText([
-      'Hae koulutuksia ja oppilaitoksia',
+      'Etsi koulutuksia tai oppilaitoksia',
       'Hakeutuminen koulutukseen',
       'Kielitutkinnot',
       'Tutkintojen tunnustaminen',
@@ -173,7 +173,7 @@ test.describe('Opintopolun etusivu', () => {
     await page.goto(ETUSIVU_URL);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opintopolku');
     await expect(
-      page.getByRole('heading', { level: 2, name: 'Hae koulutuksia ja oppilaitoksia' })
+      page.getByRole('heading', { level: 2, name: 'Etsi koulutuksia tai oppilaitoksia' })
     ).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(1);
   });

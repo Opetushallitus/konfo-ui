@@ -32,9 +32,13 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Hakeutuminen koulutukseen'
     );
-    // Ylätason nostoilla ei ole otsikkoa
+    // Ylätason nostojen osiolla ei ole otsikkoa, joten nostojen otsikot ovat osio-otsikoiden
+    // tasolla (h2) eivätkä hakuosion alaotsikoita
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      'Hae koulutuksia ja oppilaitoksia',
+      'Etsi koulutuksia tai oppilaitoksia',
+      'Yhteishaku',
+      'Kielitutkinnot',
+      'Tutkintojen tunnustaminen',
       'Oikopolut',
       'Ajankohtaista',
       'Ohjeet ja tuki',
@@ -44,7 +48,7 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
   test('Should render ylätason nostot', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
     for (const name of ['Yhteishaku', 'Kielitutkinnot', 'Tutkintojen tunnustaminen']) {
-      await expect(page.getByRole('heading', { level: 3, name })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     }
     await page.getByRole('link', { name: 'Kielitutkinnot', exact: true }).click();
     await expect(page).toHaveURL(/\/konfo\/fi\/kielitutkinnot$/);

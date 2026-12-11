@@ -10,16 +10,13 @@ import { App } from '#/src/App';
 import { colors } from '#/src/colors';
 import { DefaultLayout } from '#/src/components/common/DefaultLayout';
 import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
-import { HakuLabel } from '#/src/components/haku/HakuLabel';
+import { SubpageSearch } from '#/src/components/haku/SubpageSearch';
 import { HakuPage } from '#/src/components/haku/HakuPage';
-import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
 import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
 import { KoulutukseenHakeutuminenPage } from '#/src/pages/koulutukseen-hakeutuminen/KoulutukseenHakeutuminenPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
-import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
 import { OppilaitosPage } from '#/src/components/oppilaitos/OppilaitosPage';
-import { ReactiveBorder } from '#/src/components/ReactiveBorder';
 import { Sisaltohaku } from '#/src/components/Sisaltohaku';
 import { SivuRouter } from '#/src/components/sivu/SivuRouter';
 import { SuosikitPage } from '#/src/components/SuosikitPage';
@@ -127,11 +124,7 @@ const routes: Array<RouteObject> = [
                 element: (
                   <>
                     <div style={{ margin: 'auto', maxWidth: '1600px' }}>
-                      <ReactiveBorder>
-                        <HakuLabel />
-                        <Hakupalkki />
-                        <OhjaavaHakuLink />
-                      </ReactiveBorder>
+                      <SubpageSearch />
                     </div>
                     <Outlet />
                   </>
