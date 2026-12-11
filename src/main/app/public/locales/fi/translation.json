@@ -81,18 +81,11 @@
   "oma-opintopolku": "Oma Opintopolku",
   "koulutukset-ja-oppilaitokset": "Koulutukset ja oppilaitokset",
   "murupolku": "Murupolku",
-  "oikopolut": "Oikopolut",
-  "ajankohtaista-ja-uutisia": "Ajankohtaista ja uutisia",
   "näytä-kaikki": "Näytä kaikki",
   "ankkurilinkki": "Ankkurilinkki: ",
   "avaa-sulje-valikko": "Avaa tai sulje valikko",
   "avoin-kk-suffix": "(avoin)",
   "siirry-sisaltoon": "Siirry sisältöön",
-  "jumpotron": {
-    "otsikko": "Jatkuvaa oppimista elämäsi jokaiseen vaiheeseen.",
-    "esittely": "Opintopolkun kautta voit suunnitella omia opintoja ja hakea koulutuksiin. Sivuston tiedot ja palvelut ovat luotettavia ja turvallisia.",
-    "naytakaikki": "Näytä kaikki vaihtoehdot"
-  },
   "kielivalinta": {
     "valitse-kieli-taman-sivun-kieli-on": "Valitse kieli, tämän sivun kieli on suomi.",
     "suomi": "Suomeksi",
@@ -106,9 +99,6 @@
       "sv": "Svenska",
       "en": "English"
     }
-  },
-  "uutinen": {
-    "kategoria": "Uutinen"
   },
   "footer": {
     "vastuuvapauslauseke": "Koulutuksen järjestäjät ja korkeakoulut ylläpitävät tietoja koulutuksistaan Opintopolussa. Tietojen oikeellisuuden voit tarkistaa kyseisestä oppilaitoksesta tai korkeakoulusta.",

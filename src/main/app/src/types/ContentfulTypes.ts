@@ -138,17 +138,7 @@ export type ContentfulData = {
   content: CfRecord<ContentfulContent>;
   cookieModalText: CfRecord<ContentfulCookieModalTex>;
   footer: CfRecord<ContentfulFooter>;
-  info: CfRecord<ContentfulInfo>;
-  infoYhteishaku: CfRecord<ContentfulInfoYhteishaku>;
-  kortit: CfRecord<ContentfulKortit>;
-  kortti: CfRecord<ContentfulKortti>;
-  ohjeetJaTuki: CfRecord<ContentfulOhjeetJaTuki>;
-  palvelu: CfRecord<ContentfulPalvelu>;
-  palvelut: CfRecord<ContentfulPalvelut>;
-  pikalinkit: CfRecord<ContentfulPikalinkit>;
   sivu: CfRecord<ContentfulSivu>;
-  uutinen: CfRecord<ContentfulUutinen>;
-  uutiset: CfRecord<ContentfulUutiset>;
   valikko: CfRecord<ContentfulValikko>;
   paavalikko: CfRecord<ContentfulPaavalikko>;
   hairiotiedote: CfRecord<ContentfulHairiotiedote>;
