@@ -7,8 +7,8 @@ import { formatDouble } from '#/src/tools/utils';
 import { Hakukohde, PisteHistoria } from '#/src/types/HakukohdeTypes';
 
 export const GRAAFI_MAX_YEAR = new Date().getUTCFullYear();
-export const GRAAFI_MIN_YEAR = GRAAFI_MAX_YEAR - 5;
-export const MAX_ITEMS = 5;
+const MAX_ITEMS = 5;
+export const GRAAFI_MIN_YEAR = GRAAFI_MAX_YEAR - MAX_ITEMS;
 
 export enum GraafiBoundary {
   MIN,
@@ -37,25 +37,36 @@ export type PisteData = {
   pistetyyppi: string;
 };
 
+export const getGraafiPisteHistoria = (hakukohde: Hakukohde): Array<PisteHistoria> => {
+  const pistehistoria = hakukohde?.metadata?.pistehistoria ?? [];
+  const hasCurrentYear = pistehistoria.some(
+    ({ vuosi }) => Number.parseInt(vuosi) === GRAAFI_MAX_YEAR
+  );
+  const lastYear = hasCurrentYear ? GRAAFI_MAX_YEAR : GRAAFI_MAX_YEAR - 1;
+  const firstYear = lastYear - MAX_ITEMS + 1;
+
+  return pistehistoria
+    .filter(({ vuosi }) => {
+      const year = Number.parseInt(vuosi);
+      return year >= firstYear && year <= lastYear;
+    })
+    .sort((a, b) => Number.parseInt(b.vuosi) - Number.parseInt(a.vuosi))
+    .slice(0, MAX_ITEMS);
+};
+
 export const usePisteHistoria = (hakukohde: Hakukohde): Array<PisteData> => {
-  return useMemo(() => {
-    const data =
-      hakukohde?.metadata?.pistehistoria
-        ?.filter(
-          (historia: PisteHistoria) => Number.parseInt(historia.vuosi) >= GRAAFI_MIN_YEAR
-        )
-        .map((historia: PisteHistoria) => {
-          return {
-            pisteet: historia.pisteet,
-            pisteetLabel: formatDouble(historia.pisteet),
-            vuosi: Number.parseInt(historia.vuosi),
-            pistetyyppi: historia.valintatapajonoTyyppi?.koodiUri,
-          } as PisteData;
-        })
-        .sort((a, b) => b.vuosi - a.vuosi)
-        .slice(0, MAX_ITEMS) || [];
-    return data;
-  }, [hakukohde]);
+  return useMemo(
+    () =>
+      getGraafiPisteHistoria(hakukohde).map((historia: PisteHistoria) => {
+        return {
+          pisteet: historia.pisteet,
+          pisteetLabel: formatDouble(historia.pisteet),
+          vuosi: Number.parseInt(historia.vuosi),
+          pistetyyppi: historia.valintatapajonoTyyppi?.koodiUri,
+        } as PisteData;
+      }),
+    [hakukohde]
+  );
 };
 
 export const getStyleByPistetyyppi = (pistetyyppi: string | undefined): string => {
@@ -72,14 +83,9 @@ export const getStyleByPistetyyppi = (pistetyyppi: string | undefined): string =
 };
 
 export const getUniquePistetyypit = (hakukohde: Hakukohde) => {
-  // huomioidaan vaan graafilla näkyvät vuodet
-  const pistetyypit = hakukohde?.metadata?.pistehistoria
-    ?.filter(
-      (historia: PisteHistoria) => Number.parseInt(historia.vuosi) >= GRAAFI_MIN_YEAR
-    )
-    .sort((a, b) => Number.parseInt(b.vuosi) - Number.parseInt(a.vuosi))
-    .slice(0, MAX_ITEMS)
-    .map((pistehistoria) => pistehistoria?.valintatapajonoTyyppi?.koodiUri);
+  const pistetyypit = getGraafiPisteHistoria(hakukohde).map(
+    (historia) => historia.valintatapajonoTyyppi?.koodiUri
+  );
   const uniikitPistetyypit = new Set(pistetyypit);
   // jos on sekä 'muu' että tyhjä, ei listata niitä erikseen
   if (uniikitPistetyypit.has(undefined) && uniikitPistetyypit.has('valintatapajono_m')) {
