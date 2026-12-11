@@ -27,6 +27,7 @@ const initialContentfulData: ContentfulData = {
   nosto: {},
   linkki: {},
   faq: {},
+  useinKysytytKysymyksetOsio: {},
 };
 
 const assetUrl = (url?: string) =>

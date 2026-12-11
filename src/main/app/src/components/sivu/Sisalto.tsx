@@ -11,6 +11,7 @@ import { styled } from '#/src/theme';
 import { Accordion, Summary } from './Accordion';
 import { LinkOrYoutube } from './LinkOrYoutube';
 import { EmbeddedHakutulosBox } from '../haku/EmbeddedHakutulosBox';
+import { EmbeddedUseinKysytytKysymykset } from './EmbeddedUseinKysytytKysymykset';
 
 const isBlank = (str?: string) => {
   return !str || /^\s*$/.test(str);
@@ -110,6 +111,9 @@ export const Sisalto = ({
           },
           koulutushaku: {
             component: EmbeddedHakutulosBox,
+          },
+          'ukk-list': {
+            component: EmbeddedUseinKysytytKysymykset,
           },
         },
       }}>

@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { UseinKysytytKysymykset } from '#/src/pages/kielitutkinnot/UseinKysytytKysymykset';
+import { UseinKysytytKysymyksetWithHeading } from '#/src/common/UseinKysytytKysymykset';
 import { useKielitutkinnotData } from '#/src/pages/kielitutkinnot/useKielitutkinnotData';
 import { KielitutkinnotKuvaus } from './KielitutkinnotKuvaus';
 import { HeroIntro } from '../common/HeroIntro';
@@ -38,7 +38,7 @@ export const KielitutkinnotPage = () => {
           <Box sx={{ marginTop: 4 }}>
             <BasicNostoSection osio={ykiTestiinOsallistuminen} />
             <BasicNostoSection osio={ykiLisatietoa} />
-            <UseinKysytytKysymykset
+            <UseinKysytytKysymyksetWithHeading
               otsikko={useinKysytytKysymykset.otsikko}
               kysymykset={useinKysytytKysymykset.kysymykset}
             />
