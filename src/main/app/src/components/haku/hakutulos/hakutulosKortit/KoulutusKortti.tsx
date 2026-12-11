@@ -43,13 +43,12 @@ export type Koulutus = {
 
 type Props = {
   koulutus: Koulutus;
-  isSmall?: boolean;
 };
 
 const formatTutkintonimikkeetText = (tutkintonimikkeet: Array<Translateable>) =>
   tutkintonimikkeet.map(localize).join(', ').replace(/,\s*$/, '');
 
-export const KoulutusKortti = ({ koulutus, isSmall }: Props) => {
+export const KoulutusKortti = ({ koulutus }: Props) => {
   const { t } = useTranslation();
 
   const {
@@ -99,12 +98,11 @@ export const KoulutusKortti = ({ koulutus, isSmall }: Props) => {
           ? [toteutustenTarjoajatText, createMaterialIcon('home_work', 'outlined')]
           : undefined,
       ]}
-      isSmall={isSmall}
     />
   );
 };
 
-export const KoulutusKorttiTiivistetty = ({ koulutus, isSmall }: Props) => {
+export const KoulutusKorttiTiivistetty = ({ koulutus }: Props) => {
   const { t } = useTranslation();
 
   const {
@@ -141,7 +139,6 @@ export const KoulutusKorttiTiivistetty = ({ koulutus, isSmall }: Props) => {
           ? [toteutustenTarjoajatText, createMaterialIcon('home_work', 'outlined')]
           : undefined,
       ]}
-      isSmall={isSmall}
     />
   );
 };

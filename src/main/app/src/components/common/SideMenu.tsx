@@ -1,235 +1,281 @@
-import React, { Fragment, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-import { Drawer, Paper, InputBase, Button, Box } from '@mui/material';
-import { includes, last } from 'lodash-es';
-import { urls } from 'oph-urls-js';
+import {
+  Drawer,
+  drawerClasses,
+  InputBase,
+  inputBaseClasses,
+  Box,
+  Stack,
+} from '@mui/material';
+import { OphButton, ophColors } from '@opetushallitus/oph-design-system';
+import { last } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import {
+  NavigationType,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from 'react-router-dom';
 
-import { colors } from '#/src/colors';
+import { EtusivuLink } from '#/src/components/common/EtusivuLink';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { MobileLanguageSelection } from '#/src/components/common/MobileLanguageSelection';
-import { Murupolku } from '#/src/components/common/Murupolku';
-import { SidebarValikko } from '#/src/components/common/SidebarValikko';
+import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
+import {
+  SidebarBackButton,
+  SidebarValikko,
+} from '#/src/components/common/SidebarValikko';
 import { SIDEMENU_WIDTH } from '#/src/constants';
 import { useContentful } from '#/src/hooks/useContentful';
+import { useNavigationShortcuts } from '#/src/hooks/useNavigationShortcuts';
 import { getHeaderHeight, styled } from '#/src/theme';
 import { getOne } from '#/src/tools/getOne';
+import { ContentfulLink, ContentfulValikko } from '#/src/types/ContentfulTypes';
 
 import { TextButtonLink } from './TextButtonLink';
-import { useSuosikitLink } from '../../hooks/useSuosikitLink';
-
-const PREFIX = 'SideMenu';
-
-const classes = {
-  drawer: `${PREFIX}Drawer`,
-  drawerPaper: `${PREFIX}DrawerPaper`,
-  inputBackground: `${PREFIX}InputBackground`,
-  murupolku: `${PREFIX}Murupolku`,
-  inputRoot: `${PREFIX}InputRoot`,
-  input: `${PREFIX}Input`,
-  iconButton: `${PREFIX}IconButton`,
-  divider: `${PREFIX}Divider`,
-  drawerHeader: `${PREFIX}DrawerHeader`,
-};
 
 const StyledDrawer = styled(Drawer, {
-  shouldForwardProp: (prop) => !includes(['isSmall'], prop),
-})<{ isSmall: boolean }>(({ theme, isSmall }) => ({
-  width: isSmall ? '100%' : SIDEMENU_WIDTH,
-  flexShrink: 0,
+  shouldForwardProp: (prop) => prop !== 'isMenuOverlay',
+})<{ isMenuOverlay: boolean }>(({ theme, isMenuOverlay }) => ({
+  ...(isMenuOverlay
+    ? {
+        // Temporary-tilassa juuri on koko näytön Modal, joka renderöidään headerin sisään.
+        // Aloitetaan se headerin alapuolelta, jotta headerin painikkeet toimivat valikon ollessa auki.
+        top: getHeaderHeight(theme),
+        '& .MuiBackdrop-root': {
+          top: getHeaderHeight(theme),
+          backgroundColor: 'rgba(0, 0, 0, 0.2)',
+        },
+      }
+    : {
+        width: SIDEMENU_WIDTH,
+        flexShrink: 0,
+      }),
 
-  [`& .${classes.drawerPaper}`]: {
+  [`& .${drawerClasses.paper}`]: {
+    padding: theme.spacing(2, 1.5, 4, 1.5),
     marginTop: getHeaderHeight(theme),
     height: `calc(100% - ${getHeaderHeight(theme)}px)`,
-    width: isSmall ? '100%' : SIDEMENU_WIDTH,
-  },
-
-  [`& .${classes.inputBackground}`]: {
-    backgroundColor: colors.white,
-    paddingLeft: '20px',
-    paddingTop: '20px',
-    paddingBottom: '20px',
-  },
-
-  [`& .${classes.murupolku}`]: {
-    paddingLeft: '20px',
-    paddingTop: '20px',
-    paddingBottom: '20px',
-  },
-
-  [`& .${classes.inputRoot}`]: {
-    height: '38px',
-    display: 'flex',
-    alignItems: 'center',
-    boxSizing: 'border-box',
-    border: '1px solid #B2B2B2',
-    borderRadius: '2px',
-    width: 290,
-  },
-
-  [`& .${classes.input}`]: {
-    borderRadius: 0,
-    marginLeft: theme.spacing(1),
-    flex: 1,
-  },
-
-  [`& .${classes.iconButton}`]: {
-    minWidth: '40px',
-    maxWidth: '40px',
-    borderRadius: 0,
-  },
-
-  [`& .${classes.divider}`]: {
-    height: 28,
-    margin: 4,
-  },
-
-  [`& .${classes.drawerHeader}`]: {
-    display: 'flex',
-    alignItems: 'center',
-    padding: theme.spacing(0, 1),
-    ...theme.mixins.toolbar,
-    justifyContent: 'flex-end',
+    width: isMenuOverlay ? '100%' : SIDEMENU_WIDTH,
+    maxWidth: SIDEMENU_WIDTH,
   },
 }));
 
+const SearchForm = styled('form')(({ theme }) => ({
+  width: `calc(100% - ${theme.spacing(1.5)})`,
+}));
+
+const SEARCH_INPUT_RADIUS = '4px';
+
+const SearchInput = styled(InputBase)(({ theme }) => ({
+  width: '100%',
+  height: '42px',
+  boxSizing: 'border-box',
+  border: '1px solid',
+  borderColor: ophColors.grey400,
+  borderRadius: SEARCH_INPUT_RADIUS,
+  // Fokusreunus koko kentän (ml. hakunappi) ympärille, kun tekstikenttä on fokusoitu
+  [`&.${inputBaseClasses.focused}`]: {
+    outline: `2px solid ${ophColors.black}`,
+    outlineOffset: '2px',
+  },
+  [`& .${inputBaseClasses.input}`]: {
+    paddingLeft: theme.spacing(1),
+  },
+}));
+
+const withoutLanguagePrefix = (pathname: string) =>
+  pathname.replace(/^\/(fi|sv|en)(?=\/|$)/, '');
+
+const SEARCH_INPUT_ID = 'side-menu-search-input';
+
+// Valikon osio: otsikko (alivalikon nimi) ja sen alla näytettävät linkit
+type Osio = {
+  id: string;
+  name: string;
+  links: Array<ContentfulLink>;
+};
+
+const toOsio = (v: ContentfulValikko): Osio => ({
+  id: v.id,
+  name: v.name,
+  links: v.linkki ?? [],
+});
+
 export const SideMenu = (props: {
   menuVisible?: boolean;
-  isSmall: boolean;
+  isMenuOverlay: boolean;
   closeMenu: () => void;
   searchRef: React.RefObject<HTMLInputElement | null>;
 }) => {
-  const { menuVisible, isSmall, closeMenu, searchRef } = props;
+  const { menuVisible, isMenuOverlay, closeMenu, searchRef } = props;
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const suosikitLink = useSuosikitLink();
+  const shortcutLinks = useNavigationShortcuts('sidemenu');
+  const { pathname } = useLocation();
+
+  const modalContainerRef = useRef<HTMLDivElement>(null);
+  const getModalContainer = useCallback(() => modalContainerRef.current, []);
+
+  // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
+  const closeOverlayMenu = () => {
+    if (isMenuOverlay) {
+      closeMenu();
+    }
+  };
+
+  // Suljetaan päällä oleva valikko sivun vaihtuessa (esim. murupolun kautta). Pelkkä kielen
+  // vaihto (/fi/... -> /sv/...) ei ole sivunvaihto, joten valikko jää silloin auki. Myöskään
+  // uudelleenohjaukset (REPLACE) eivät sulje valikkoa, koska kielen vaihdon jälkeen esim.
+  // Contentful-sivun slug vaihdetaan uudelleenohjauksella valitun kielen mukaiseksi.
+  const navigationType = useNavigationType();
+  const pathWithoutLanguage = withoutLanguagePrefix(pathname);
+  const previousPathRef = useRef(pathWithoutLanguage);
+  useEffect(() => {
+    if (previousPathRef.current !== pathWithoutLanguage) {
+      previousPathRef.current = pathWithoutLanguage;
+      if (isMenuOverlay && navigationType !== NavigationType.Replace) {
+        closeMenu();
+      }
+    }
+  }, [pathWithoutLanguage, navigationType, isMenuOverlay, closeMenu]);
 
   const { data, isLoading } = useContentful();
   const [selected, setSelected] = useState<Array<string>>([]);
   const [search, setSearch] = useState('');
 
-  const { valikot, valikko } = data;
+  const { paavalikko, valikko } = data;
   const selectValikko = (newValikkoId: string) =>
     setSelected([...selected, newValikkoId]);
   const popSelected = () => setSelected(selected.slice(0, -1));
   const lastSelected = last(selected);
-  const selectedValikko = lastSelected ? (valikko ?? {})[lastSelected] : undefined;
-  const linkit = selectedValikko
-    ? [selectedValikko]
-    : (getOne(valikot)?.valikot ?? []).map((v) => valikko[v.id]);
+  const selectedValikko = lastSelected ? valikko?.[lastSelected] : undefined;
+
+  // Jos avatun valikon kaikki kohdat ovat alivalikoita, näytetään alivalikot omina
+  // otsikoituina osioinaan. Muuten kohdat näytetään avatun valikon otsikon alla.
+  const toOsiot = (avattu: ContentfulValikko): Array<Osio> => {
+    const alivalikot = (avattu.linkki ?? []).map((link) =>
+      link.type === 'valikko' ? valikko[link.id] : undefined
+    );
+    return alivalikot.length > 0 && alivalikot.every(Boolean)
+      ? (alivalikot as Array<ContentfulValikko>).map(toOsio)
+      : [toOsio(avattu)];
+  };
+
+  const osiot: Array<Osio> = selectedValikko
+    ? toOsiot(selectedValikko)
+    : (getOne(paavalikko)?.valikot ?? [])
+        .map((v) => valikko[v.id])
+        .filter(Boolean)
+        .map(toOsio);
 
   const doSearch = (event: React.SyntheticEvent) => {
     event.preventDefault();
-    if (isSmall) {
+    if (isMenuOverlay) {
       closeMenu();
     }
-    navigate(`/${i18n.language}/sisaltohaku/?hakusana=${search}`);
+    navigate(`/${i18n.language}/sisaltohaku/?hakusana=${encodeURIComponent(search)}`);
   };
 
   return (
-    <StyledDrawer
-      id="side-menu"
-      open={menuVisible}
-      className={classes.drawer}
-      variant="persistent"
-      anchor="left"
-      classes={{
-        paper: classes.drawerPaper,
-      }}
-      isSmall={props.isSmall}>
-      <div className={classes.inputBackground}>
-        <Box
-          sx={{
-            display: { xs: 'flex', sm: 'none' },
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-          }}>
-          {suosikitLink && <TextButtonLink {...suosikitLink} onClick={closeMenu} />}
-          <TextButtonLink
-            href={urls.url('oma-opintopolku')}
-            target="_blank"
-            startIcon={<MaterialIcon icon="apps" />}>
-            {t('oma-opintopolku')}
-          </TextButtonLink>
-          <MobileLanguageSelection />
-        </Box>
-        <label htmlFor="sidebar-search-input">
-          {t('sidebar.etsi-tietoa-opintopolusta')}:
-        </label>
-        <Paper
-          component="form"
-          onSubmit={doSearch}
-          className={classes.inputRoot}
-          role="search"
-          elevation={0}>
-          <InputBase
-            className={classes.input}
-            value={search}
-            onKeyUp={(event) => {
-              if (event.key === 'Enter') {
-                doSearch(event);
+    <OphThemeRoute>
+      {/* Temporary-valikon Modal renderöidään tähän eikä bodyyn. Näin valikko on DOM- ja
+          tab-järjestyksessä heti valikkonapin jälkeen, eikä Modal piilota headeria
+          ruudunlukijoilta (aria-hidden asetetaan vain containerin muille lapsille). Elementin
+          on oltava Drawerin edellä, jotta ref on asetettu ennen kuin Portal lukee sen. */}
+      <div ref={modalContainerRef} />
+      <StyledDrawer
+        id="side-menu"
+        open={menuVisible}
+        // Pienillä näytöillä valikko on sisällön päällä (temporary): Modal tuo taustan,
+        // vierityksen eston ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
+        variant={isMenuOverlay ? 'temporary' : 'persistent'}
+        onClose={closeMenu}
+        ModalProps={{
+          keepMounted: true,
+          container: getModalContainer,
+          // Header fokusoi hakukentän valikon avautuessa
+          disableAutoFocus: true,
+          // Fokusta ei lukita valikkoon, jotta näppäimistöllä pääsee headeriin
+          // (esim. valikon sulkunappiin ja kielivalintaan) valikon ollessa auki
+          disableEnforceFocus: true,
+        }}
+        anchor="left"
+        isMenuOverlay={isMenuOverlay}>
+        <Stack gap={3}>
+          <SearchForm onSubmit={doSearch} role="search">
+            <Box
+              component="label"
+              htmlFor={SEARCH_INPUT_ID}
+              sx={{ display: 'block', fontSize: '18px', marginBottom: 1 }}>
+              {t('sidebar.etsi-tietoa-opintopolusta')}:
+            </Box>
+            <SearchInput
+              id={SEARCH_INPUT_ID}
+              value={search}
+              inputRef={searchRef}
+              onChange={({ target }) => setSearch(target.value)}
+              endAdornment={
+                <OphButton
+                  type="submit"
+                  variant="contained"
+                  sx={{
+                    alignSelf: 'stretch',
+                    minWidth: '40px',
+                    maxWidth: '40px',
+                    // Nappi peittää inputin reunaviivan oikealta, ylhäältä ja alhaalta
+                    margin: '-1px -1px -1px 0',
+                    borderRadius: `0 ${SEARCH_INPUT_RADIUS} ${SEARCH_INPUT_RADIUS} 0`,
+                  }}
+                  aria-label={t('sidebar.etsi-tietoa-opintopolusta')}>
+                  <MaterialIcon icon="search" />
+                </OphButton>
               }
-            }}
-            inputRef={searchRef}
-            onChange={({ target }) => setSearch(target.value)}
-            inputProps={{
-              id: 'sidebar-search-input',
-            }}
-          />
-          <Button
-            type="submit"
-            variant="contained"
-            color="primary"
-            className={classes.iconButton}
-            aria-label={t('sidebar.etsi-tietoa-opintopolusta')}>
-            <MaterialIcon icon="search" />
-          </Button>
-        </Paper>
-      </div>
-      {selectedValikko ? null : (
-        <div className={classes.murupolku}>
-          <Murupolku path={[]} />
-        </div>
-      )}
-      {isLoading ? (
-        <LoadingCircle />
-      ) : (
-        linkit.map((linkkiValikko, index) => {
-          const id = linkkiValikko.id;
-          const links = linkkiValikko.linkki || [];
+            />
+          </SearchForm>
 
-          return (
-            <Fragment key={id}>
-              <SidebarValikko
-                parent={selectedValikko}
-                name={linkkiValikko.name}
-                deselect={popSelected}
-                select={selectValikko}
-                links={links}
-                closeMenu={closeMenu}
-              />
-              {/* Tutkintojen tunnustaminen näytetään toisena olevan ("Hae koulutukseen") valikon jälkeen */}
-              {!selectedValikko && index === 1 && (
-                <SidebarValikko
-                  name={t('tutu.tutu')}
-                  deselect={popSelected}
-                  select={selectValikko}
-                  links={[]}
-                  internalLinks={[
-                    {
-                      name: t('tutu.tutu-opas.tutu-opas'),
-                      href: '/tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
-                    },
-                  ]}
-                  closeMenu={closeMenu}
-                />
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: 0.5,
+            }}>
+            <EtusivuLink onClick={closeOverlayMenu} />
+            {shortcutLinks.map((link) => (
+              <TextButtonLink key={link.href} {...link} onClick={closeOverlayMenu} />
+            ))}
+          </Box>
+          <Box
+            sx={{
+              display: { xs: 'flex', sm: 'none' },
+            }}>
+            <MobileLanguageSelection />
+          </Box>
+        </Stack>
+        <Box>
+          {isLoading ? (
+            <LoadingCircle />
+          ) : (
+            <>
+              {selectedValikko && (
+                <SidebarBackButton valikko={selectedValikko} deselect={popSelected} />
               )}
-            </Fragment>
-          );
-        })
-      )}
-    </StyledDrawer>
+              {osiot.map((osio) => (
+                <SidebarValikko
+                  key={osio.id}
+                  name={osio.name}
+                  select={selectValikko}
+                  links={osio.links}
+                  closeMenu={closeOverlayMenu}
+                />
+              ))}
+            </>
+          )}
+        </Box>
+      </StyledDrawer>
+    </OphThemeRoute>
   );
 };

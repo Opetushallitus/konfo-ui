@@ -1,123 +1,84 @@
-import React from 'react';
+import { useId } from 'react';
 
-import {
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemButtonProps,
-  ListItemIcon,
-  ListItemText,
-} from '@mui/material';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-
-import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { useSideMenu } from '#/src/hooks';
+import { SmartLink } from '#/src/components/common/SmartLink';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
-import { ContentfulLink, ContentfulValikko } from '#/src/types/ContentfulTypes';
+import {
+  ContentfulLink,
+  ContentfulLinkki,
+  ContentfulValikko,
+} from '#/src/types/ContentfulTypes';
+import { ophColors } from '@opetushallitus/oph-design-system';
 
-const PREFIX = 'SidebarValikko';
+const Otsikko = styled('h2')(({ theme }) => ({
+  textTransform: 'uppercase',
+  fontWeight: 600,
+  fontSize: '15px',
+  color: ophColors.grey900,
+  margin: theme.spacing(4, 0, 1, 0),
+}));
 
-const classes = {
-  root: `${PREFIX}-root`,
-  valikko: `${PREFIX}-valikko`,
-  valikkoItem: `${PREFIX}-valikkoItem`,
-  otsikko: `${PREFIX}-otsikko`,
-  parentOtsikko: `${PREFIX}-parentOtsikko`,
-  parentOtsikkoIconBase: `${PREFIX}-parentOtsikkoIconBase`,
-  parentOtsikkoIcon: `${PREFIX}-parentOtsikkoIcon`,
-  otsikkoText: `${PREFIX}-otsikkoText`,
-  valintaText: `${PREFIX}-valintaText`,
-  valintaIconBase: `${PREFIX}-valintaIconBase`,
-  valintaIcon: `${PREFIX}-valintaIcon`,
-};
+const MenuList = styled('ul')(({ theme }) => ({
+  ...theme.typography.body1,
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+}));
 
-const StyledList = styled(List)({
-  color: colors.brandGreen,
-  marginLeft: '20px',
-  [`& .${classes.valikko}`]: {
-    paddingTop: '0',
-    paddingBottom: '0',
-    borderTopStyle: 'solid',
-    borderWidth: '1px',
-    borderColor: colors.grey500,
-    color: colors.grey700,
-    paddingRight: '0',
-    '&:last-child': {
-      borderBottomStyle: 'solid',
-      marginBottom: '40px',
-    },
-  },
-  [`& .${classes.valikkoItem}`]: {
-    paddingTop: '0',
-    paddingBottom: '0',
-    alignItems: 'stretch',
-    '&:hover': {
-      backgroundColor: colors.grey50,
-    },
-    '&.Mui-selected': {
-      backgroundColor: colors.grey50,
-    },
-  },
-  [`& .${classes.otsikko}`]: {
-    paddingTop: '0',
-    paddingBottom: '0',
-    color: colors.brandGreen,
-  },
-  [`& .${classes.parentOtsikko}`]: {
-    paddingTop: '0',
-    paddingBottom: '0',
-    '& .MuiListItemText-root': {
-      alignSelf: 'center',
-    },
-  },
-  [`& .${classes.parentOtsikkoIconBase}`]: {
-    backgroundColor: colors.brandGreen,
-    padding: '13px',
-    marginRight: '10px',
-  },
-  [`& .${classes.parentOtsikkoIcon}`]: {
-    color: colors.white,
-  },
-  [`& .${classes.otsikkoText}`]: {
-    textTransform: 'uppercase',
-    fontSize: '12px',
-    color: colors.brandGreen,
-  },
-  [`& .${classes.valintaText}`]: {
-    marginTop: '9px',
-    marginBottom: '9px',
-  },
-  [`& .${classes.valintaIconBase}`]: {
-    borderLeftWidth: '1px',
-    borderLeftStyle: 'solid',
-    borderColor: colors.grey500,
-    padding: '12px',
-    alignItems: 'center',
-  },
-  [`& .${classes.valintaIcon}`]: {
-    color: colors.brandGreen,
+const BorderedItem = styled('li')({
+  color: ophColors.grey900,
+  borderTop: `1px solid ${ophColors.grey400}`,
+  '&:last-child': {
+    borderBottom: `1px solid ${ophColors.grey400}`,
   },
 });
 
-const ListItemLink = ({
-  className,
-  href,
-  ...props
-}: ListItemButtonProps & { href?: string }) => {
-  return (
-    <ListItem disablePadding className={className}>
-      <ListItemButton
-        component="a"
-        {...props}
-        {...(href == null ? {} : ({ href } as object))}
-        className={classes.valikkoItem}
-      />
-    </ListItem>
-  );
-};
+// Yhteiset tyylit linkeille ja painikkeille, jotta ne näyttävät samalta.
+const menuItemStyles = {
+  display: 'flex',
+  alignItems: 'stretch',
+  width: '100%',
+  padding: 0,
+  color: 'inherit',
+  textDecoration: 'none',
+  cursor: 'pointer',
+  '&:hover': {
+    backgroundColor: ophColors.grey50,
+  },
+  '&:focus-visible': {
+    outline: `2px solid ${ophColors.grey900}`,
+    outlineOffset: '-2px',
+  },
+} as const;
+
+// Valikon avaaminen tai sulkeminen ei ole navigointia, joten niihin käytetään painiketta.
+const MenuButton = styled('button')({
+  ...menuItemStyles,
+  font: 'inherit',
+  textAlign: 'left',
+  background: 'none',
+  fontWeight: 'inherit',
+  border: 0,
+});
+
+const MenuText = styled('span')(({ theme }) => ({
+  flex: '1 1 auto',
+  margin: theme.spacing(1.5, 0),
+  paddingLeft: theme.spacing(2),
+}));
+
+const IconBox = styled('span')({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+  minWidth: '48px',
+});
+
+// SmartLink (RouterLink) lisää linkkiin sovelluksen basenamen (/konfo), joten linkki toimii myös avattaessa uuteen välilehteen
+const MenuSmartLink = styled(SmartLink)(menuItemStyles);
+
 const SivuItem = ({
   name,
   href,
@@ -125,25 +86,35 @@ const SivuItem = ({
 }: {
   name: string;
   href: string;
-  onClick: (e: React.MouseEvent, href: string) => void;
-}) => {
-  return (
-    <ListItemLink
-      href={href}
-      onClick={(e) => onClick(e, href)}
-      className={classes.valikko}>
-      <ListItemText className={classes.valintaText}>{name}</ListItemText>
-    </ListItemLink>
-  );
-};
+  onClick: () => void;
+}) => (
+  <BorderedItem>
+    <MenuSmartLink href={href} onClick={onClick}>
+      <MenuText>{name}</MenuText>
+    </MenuSmartLink>
+  </BorderedItem>
+);
 
-const OtsikkoItem = ({ name }: { name: string }) => {
-  return (
-    <li role="presentation">
-      <h2 className={classes.otsikkoText}>{name}</h2>
-    </li>
-  );
-};
+const LinkkiItem = ({
+  linkki,
+  onClick,
+}: {
+  linkki: ContentfulLinkki;
+  onClick: () => void;
+}) => (
+  <BorderedItem>
+    <MenuSmartLink href={linkki.href} onClick={onClick}>
+      {linkki.ikoni && (
+        <IconBox aria-hidden="true" sx={{ color: ophColors.green2 }}>
+          <MaterialIcon icon={linkki.ikoni as MaterialIconName} variant="outlined" />
+        </IconBox>
+      )}
+      <MenuText sx={linkki.ikoni ? { paddingLeft: 0 } : undefined}>
+        {linkki.teksti}
+      </MenuText>
+    </MenuSmartLink>
+  </BorderedItem>
+);
 
 const ValikkoItem = ({
   name,
@@ -153,89 +124,93 @@ const ValikkoItem = ({
   name: string;
   id: string;
   select: (id: string) => void;
-}) => {
-  return (
-    <ListItemLink
-      href="#"
-      className={classes.valikko}
-      onClick={(e) => {
-        e.preventDefault();
-        select(id);
+}) => (
+  <BorderedItem>
+    <MenuButton type="button" onClick={() => select(id)}>
+      <MenuText>{name}</MenuText>
+      <IconBox aria-hidden="true" sx={{ borderLeft: `1px solid ${ophColors.grey400}` }}>
+        <MaterialIcon icon="chevron_right" sx={{ color: ophColors.green2 }} />
+      </IconBox>
+    </MenuButton>
+  </BorderedItem>
+);
+
+// Paluu avatusta valikosta edelliselle tasolle
+export const SidebarBackButton = ({
+  valikko,
+  deselect,
+}: {
+  valikko: ContentfulValikko;
+  deselect: () => void;
+}) => (
+  <MenuButton
+    type="button"
+    onClick={deselect}
+    sx={{
+      typography: 'body1',
+      marginTop: 4,
+      paddingLeft: 0,
+      backgroundColor: ophColors.grey50,
+      fontWeight: 600,
+    }}>
+    <IconBox
+      aria-hidden="true"
+      sx={{
+        backgroundColor: ophColors.green2,
       }}>
-      <ListItemText className={classes.valintaText}>{name}</ListItemText>
-      <ListItemIcon className={classes.valintaIconBase} aria-hidden="true">
-        <MaterialIcon icon="chevron_right" className={classes.valintaIcon} />
-      </ListItemIcon>
-    </ListItemLink>
-  );
-};
+      <MaterialIcon icon="chevron_left" sx={{ color: ophColors.white }} />
+    </IconBox>
+    <MenuText>{valikko.name}</MenuText>
+  </MenuButton>
+);
 
 export const SidebarValikko = (props: {
-  parent?: ContentfulValikko;
   select: (id: string) => void;
-  deselect: () => void;
   closeMenu: () => void;
   name: string;
   links: Array<ContentfulLink>;
-  // Sovelluksen sisäiset linkit, jotka eivät tule Contentfulista. href ilman kielietuliitettä.
-  internalLinks?: Array<{ name: string; href: string }>;
 }) => {
-  const navigate = useNavigate();
-  const { i18n } = useTranslation();
-  const { forwardTo } = useContentful();
-  const { parent, select, deselect, closeMenu, name, links, internalLinks = [] } = props;
-  const { keepMenuVisible } = useSideMenu();
-
-  const forwardToPage = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    navigate(href);
-    if (!keepMenuVisible) {
-      closeMenu();
-    }
-  };
+  const { forwardTo, data } = useContentful();
+  const { select, closeMenu, name, links } = props;
+  const headingId = useId();
 
   return (
-    <nav aria-label={name}>
-      <StyledList className={classes.root}>
-        {parent ? (
-          <ListItemLink className={classes.parentOtsikko} onClick={deselect}>
-            <ListItemIcon className={classes.parentOtsikkoIconBase}>
-              <MaterialIcon icon="chevron_left" className={classes.parentOtsikkoIcon} />
-            </ListItemIcon>
-            <ListItemText>{parent.name}</ListItemText>
-          </ListItemLink>
-        ) : null}
-        <OtsikkoItem key={`otsikko-item-${name}`} name={name} />
+    <nav aria-labelledby={headingId}>
+      <Otsikko id={headingId}>{name}</Otsikko>
+      <MenuList>
         {links.map((i) => {
-          if (i.type === 'sivu') {
-            return (
-              <SivuItem
-                key={`sivu-item-${i.name}`}
-                name={i.name}
-                href={`/${i18n.language}${forwardTo(i.id)}`}
-                onClick={forwardToPage}
-              />
-            );
-          } else {
-            return (
-              <ValikkoItem
-                key={`valikko-item-${i.name}`}
-                name={i.name}
-                id={i.id}
-                select={select}
-              />
-            );
+          switch (i.type) {
+            case 'sivu':
+              return (
+                <SivuItem
+                  key={`sivu-item-${i.id}`}
+                  name={i.name}
+                  href={forwardTo(i.id)}
+                  onClick={closeMenu}
+                />
+              );
+            case 'linkki': {
+              const linkki = data.linkki[i.id];
+              return linkki ? (
+                <LinkkiItem
+                  key={`linkki-item-${i.id}`}
+                  linkki={linkki}
+                  onClick={closeMenu}
+                />
+              ) : null;
+            }
+            default:
+              return (
+                <ValikkoItem
+                  key={`valikko-item-${i.id}`}
+                  name={i.name}
+                  id={i.id}
+                  select={select}
+                />
+              );
           }
         })}
-        {internalLinks.map((link) => (
-          <SivuItem
-            key={`internal-item-${link.href}`}
-            name={link.name}
-            href={`/${i18n.language}${link.href}`}
-            onClick={forwardToPage}
-          />
-        ))}
-      </StyledList>
+      </MenuList>
     </nav>
   );
 };
