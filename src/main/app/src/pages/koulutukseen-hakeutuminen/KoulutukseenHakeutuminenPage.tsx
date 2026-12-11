@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
+import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
 import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
 import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
 
@@ -11,8 +12,14 @@ import { Hero } from '../common/Hero';
 
 // Koulutukseen hakeutumisen laskeutumissivu, joka korvaa vanhan Konfon etusivun (KonfoEtusivu)
 export const KoulutukseenHakeutuminenPage = () => {
-  const { isLoading, heroKuvaDesktop, heroKuvaMobiili, ylatasonNostot, oikopolut } =
-    useKoulutukseenHakeutuminenData();
+  const {
+    isLoading,
+    heroKuvaDesktop,
+    heroKuvaMobiili,
+    ylatasonNostot,
+    oikopolut,
+    ajankohtaista,
+  } = useKoulutukseenHakeutuminenData();
 
   return (
     <Box sx={{ width: '100%', minHeight: 0 }}>
@@ -29,6 +36,7 @@ export const KoulutukseenHakeutuminenPage = () => {
             <EtusivuHaku />
             <Koulutustieto osio={ylatasonNostot} firstFullWidth={false} />
             <Oikopolut otsikko={oikopolut.otsikko} sisallot={oikopolut.sisallot} />
+            <Ajankohtaista osio={ajankohtaista} expandable={true} />
           </WithSideMargins>
         </>
       )}
