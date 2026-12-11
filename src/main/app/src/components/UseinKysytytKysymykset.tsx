@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { Sisalto } from '#/src/components/sivu/Sisalto';
+import { SisaltoBase } from '#/src/components/sivu/SisaltoBase';
 import { colors } from '#/src/colors';
 import { Heading } from '#/src/components/Heading';
 
@@ -63,7 +63,7 @@ export const UseinKysytytKysymykset = ({
               paddingBottom: 2,
               paddingTop: 1,
             }}>
-            <Sisalto content={faq.vastaus} embedsEnabled={false} />
+            <SisaltoBase content={faq.vastaus} />
           </AccordionDetails>
         </Accordion>
       ))}
