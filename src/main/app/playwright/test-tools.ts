@@ -89,6 +89,18 @@ export const getFixturePath = (fileName: string) => path.resolve(FIXTURES_PATH, 
 export const fixtureFromFile = (fileName: string) => (route: Route) =>
   route.fulfill({ path: getFixturePath(fileName) });
 
+// Koulutushaun vastaus, jossa on mukana koulutuksen keston rajain (yläraja 72 kk) kuten
+// oikealla backendillä. Ilman sitä keston slider ei saa arvojaan rajaimelta.
+export const koulutuksetWithKestoRajain = async (route: Route) => {
+  const data = await getFixtureData('search-koulutukset-all.json');
+  await route.fulfill({
+    json: {
+      ...data,
+      filters: { ...data.filters, koulutuksenkestokuukausina: { count: 100, max: 72 } },
+    },
+  });
+};
+
 export const getFixtureData = async (fileName: string) =>
   (await import(getFixturePath(fileName), { with: { type: 'json' } }))?.default;
 

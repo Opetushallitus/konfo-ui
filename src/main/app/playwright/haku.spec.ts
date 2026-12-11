@@ -4,6 +4,7 @@ import {
   fixtureFromFile,
   getSearchButton,
   getSearchInput,
+  koulutuksetWithKestoRajain,
   mocksFromFile,
   setupCommonTest,
 } from './test-tools';
@@ -152,6 +153,25 @@ test.describe('Haku', () => {
 
     await ylempiAmkCheckbox.check();
     await expect(amkCheckbox).toBeChecked();
+  });
+
+  test('Koulutuksen kesto slider should keep focus after changing value', async ({
+    page,
+  }) => {
+    await page.route('/konfo-backend/search/koulutukset**', koulutuksetWithKestoRajain);
+    await page.goto('/konfo/fi/haku');
+    await page.getByRole('button', { name: 'Koulutuksen kesto' }).click();
+
+    const minThumb = page.getByRole('slider', { name: 'Koulutuksen kesto vähintään' });
+    await minThumb.focus();
+    await page.keyboard.press('ArrowRight');
+    await expectURLEndsWith(
+      page,
+      '/konfo/fi/haku?koulutuksenkestokuukausina_max=72&koulutuksenkestokuukausina_min=1&order=desc&size=20&sort=score'
+    );
+    await expect(minThumb).toHaveAttribute('aria-valuetext', '1 kuukausi');
+    await expect(minThumb).toBeFocused();
+    await expect(page.getByTestId('chip-koulutuksenkestokuukausina')).toBeVisible();
   });
 
   test('Opetustapa filter checkboxes and mobile summary view', async ({ page }) => {
