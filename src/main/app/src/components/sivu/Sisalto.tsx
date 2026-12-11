@@ -43,10 +43,12 @@ export const Sisalto = ({
   content,
   excludeMedia = false,
   rootRef,
+  embedsEnabled,
 }: {
   content?: string;
   excludeMedia?: boolean;
   rootRef?: RefObject<HTMLDivElement | null>;
+  embedsEnabled?: boolean;
 }) => {
   return content ? (
     <StyledMarkdown
@@ -113,7 +115,7 @@ export const Sisalto = ({
             component: EmbeddedHakutulosBox,
           },
           'ukk-list': {
-            component: EmbeddedUseinKysytytKysymykset,
+            component: embedsEnabled ? EmbeddedUseinKysytytKysymykset : () => null,
           },
         },
       }}>
