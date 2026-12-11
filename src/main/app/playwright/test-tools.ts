@@ -72,7 +72,8 @@ export const getCookie = async (context: BrowserContext, name: string) => {
 export const getSearchInput = (page: Page) =>
   page.getByRole('combobox', { name: 'Etsi koulutuksia tai oppilaitoksia' });
 
-export const getSearchButton = (page: Page) => page.getByRole('button', { name: /Etsi/ });
+export const getSearchButton = (page: Page) =>
+  page.getByRole('button', { name: 'Hae koulutuksia', exact: true });
 
 // Otsikollaan nimetty sivun osio (region-maamerkki), esim. laskeutumissivujen osiot
 export const getSection = (page: Page, name: string) =>

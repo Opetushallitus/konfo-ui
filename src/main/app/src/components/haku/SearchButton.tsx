@@ -1,5 +1,4 @@
 import { IconButton, Button } from '@mui/material';
-import { useTranslation } from 'react-i18next';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 
@@ -7,12 +6,12 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 export const SearchButton = ({
   isKeywordValid,
   mdUp,
+  label,
 }: {
   isKeywordValid: boolean;
   mdUp: boolean;
+  label: string;
 }) => {
-  const { t } = useTranslation();
-
   return mdUp ? (
     <Button
       startIcon={<MaterialIcon icon="search" />}
@@ -20,10 +19,10 @@ export const SearchButton = ({
       type="submit"
       variant="contained"
       sx={{ flexShrink: 0 }}>
-      {t('haku.etsi')}
+      {label}
     </Button>
   ) : (
-    <IconButton disabled={!isKeywordValid} type="submit" aria-label={t('haku.etsi')}>
+    <IconButton disabled={!isKeywordValid} type="submit" aria-label={label}>
       <MaterialIcon icon="search" />
     </IconButton>
   );
