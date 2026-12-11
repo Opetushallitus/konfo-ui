@@ -11,7 +11,7 @@ import {
   setupCommonTest,
 } from './test-tools';
 
-const ETUSIVU_URL = '/konfo/fi/etusivu';
+const ETUSIVU_URL = '/fi';
 
 const getRajaaButton = (page: Page) =>
   page.getByRole('button', { name: /^Rajaa etsimääsi/ });
@@ -52,7 +52,7 @@ test.describe('Opintopolun etusivu', () => {
     // Koulutustieto-osiolla ei ole otsikkoa, joten sen nostojen otsikot ovat osio-otsikoiden
     // tasolla (h2) eivätkä hakuosion alaotsikoita
     await expect(main.getByRole('heading', { level: 2 })).toHaveText([
-      'Hae koulutuksia ja oppilaitoksia',
+      'Etsi koulutuksia tai oppilaitoksia',
       'Hakeutuminen koulutukseen',
       'Kielitutkinnot',
       'Tutkintojen tunnustaminen',
@@ -60,11 +60,12 @@ test.describe('Opintopolun etusivu', () => {
       'Kirjautuneen palvelut',
       'Muut palvelut',
     ]);
-    // Otsikollisten osioiden nostojen otsikot ovat osion otsikon alla (h3)
+    // Otsikollisten osioiden nostojen otsikot ovat osion otsikon alla (h3). Otsikot ovat
+    // ulkoisia linkkejä, joten niissä on ruudunlukijalle teksti "Avautuu uuteen välilehteen".
     await expect(main.getByRole('heading', { level: 3 })).toHaveText([
-      'Oma Opintopolku',
-      'Opetushallitus',
-      'Osaamispolku',
+      'Oma Opintopolku (Avautuu uuteen välilehteen)',
+      'Opetushallitus (Avautuu uuteen välilehteen)',
+      'Osaamispolku (Avautuu uuteen välilehteen)',
     ]);
     await expect(getSection(page, 'Kirjautuneen palvelut')).toBeVisible();
     await expect(getSection(page, 'Muut palvelut')).toBeVisible();
@@ -123,6 +124,14 @@ test.describe('Opintopolun etusivu', () => {
       '/konfo/fi/sisaltohaku'
     );
 
+    // Ulkoiset linkit avautuvat uuteen välilehteen, mikä kerrotaan ruudunlukijalle
+    await expect(
+      section.getByRole('link', { name: 'Lisätietoa yhteishausta' })
+    ).toHaveAccessibleName('Lisätietoa yhteishausta (Avautuu uuteen välilehteen)');
+    await expect(
+      section.getByRole('link', { name: 'Hae yhteishaussa' })
+    ).toHaveAccessibleName('Hae yhteishaussa');
+
     await section.getByRole('link', { name: 'Hae yhteishaussa' }).click();
     await expect(page).toHaveURL(/\/konfo\/fi\/haku(\?.*)?$/);
   });
@@ -149,6 +158,16 @@ test.describe('Opintopolun etusivu', () => {
     await expect(
       muutPalvelut.getByRole('link', { name: 'Osaamispolku' })
     ).toHaveAttribute('href', 'https://osaamispolku.fi/');
+
+    // Ulkoiset linkit avautuvat uuteen välilehteen, mikä kerrotaan ruudunlukijalle
+    for (const link of [
+      kirjautuneenPalvelut.getByRole('link', { name: 'Oma Opintopolku' }),
+      muutPalvelut.getByRole('link', { name: 'Opetushallitus' }),
+      muutPalvelut.getByRole('link', { name: 'Osaamispolku' }),
+    ]) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAccessibleName(/ \(Avautuu uuteen välilehteen\)$/);
+    }
   });
 
   test('Should hide contentful sections without nostot', async ({ page }) => {
@@ -173,7 +192,7 @@ test.describe('Opintopolun etusivu', () => {
     await page.goto(ETUSIVU_URL);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opintopolku');
     await expect(
-      page.getByRole('heading', { level: 2, name: 'Hae koulutuksia ja oppilaitoksia' })
+      page.getByRole('heading', { level: 2, name: 'Etsi koulutuksia tai oppilaitoksia' })
     ).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(1);
   });

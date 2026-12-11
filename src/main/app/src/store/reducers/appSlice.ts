@@ -3,8 +3,9 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { KEEP_VALIKKO_OPEN_WIDTH } from '#/src/constants';
+import { getPageFromPathname } from '#/src/tools/paths';
 
-const getLocationPage = (location: Location) => location?.pathname?.split('/')?.[2];
+const getLocationPage = (location: Location) => getPageFromPathname(location.pathname);
 
 type AppState = {
   isSideMenuOpen: boolean;
@@ -56,11 +57,8 @@ export const usePreviousPage = () => useAppState((state) => state.previousPage);
 // aiheutti ongelmia reitityksessä
 export const useCurrentPage = () => getLocationPage(useLocation());
 
-// Nykyinen etusivu ('') tai uusi etusivu ('etusivu')
-export const useIsAtEtusivu = () => {
-  const page = useCurrentPage();
-  return page === '' || page === 'etusivu';
-};
+// Opintopolun etusivu (/fi) tai Konfon etusivu (/konfo/fi)
+export const useIsAtEtusivu = () => useCurrentPage() === '';
 
 export const useClosedHairioTiedotteet = (): [
   AppState['closedHairiotiedotteetIds'],

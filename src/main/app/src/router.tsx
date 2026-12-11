@@ -10,16 +10,13 @@ import { App } from '#/src/App';
 import { colors } from '#/src/colors';
 import { DefaultLayout } from '#/src/components/common/DefaultLayout';
 import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
-import { KonfoEtusivu } from '#/src/components/KonfoEtusivu';
-import { HakuLabel } from '#/src/components/haku/HakuLabel';
+import { SubpageSearch } from '#/src/components/haku/SubpageSearch';
 import { HakuPage } from '#/src/components/haku/HakuPage';
-import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
 import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
+import { KoulutukseenHakeutuminenPage } from '#/src/pages/koulutukseen-hakeutuminen/KoulutukseenHakeutuminenPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
-import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
 import { OppilaitosPage } from '#/src/components/oppilaitos/OppilaitosPage';
-import { ReactiveBorder } from '#/src/components/ReactiveBorder';
 import { Sisaltohaku } from '#/src/components/Sisaltohaku';
 import { SivuRouter } from '#/src/components/sivu/SivuRouter';
 import { SuosikitPage } from '#/src/components/SuosikitPage';
@@ -42,6 +39,7 @@ import {
 } from '#/src/store/reducers/hakutulosSlice';
 import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
 
+import { KONFO_BASE_PATH } from '#/src/tools/paths';
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
 import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './pages/common/utils';
 
@@ -61,6 +59,17 @@ const syncHakuParamsLoader = ({ request, params }: LoaderFunctionArgs) => {
   return null;
 };
 
+// Opintopolun etusivun ja laskeutumissivujen yhteinen ulkoasu
+const opintopolkuLayout = (
+  <OphThemeRoute>
+    <DefaultLayout
+      contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+      pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+      backgroundColor={colors.backgroundGrey}
+    />
+  </OphThemeRoute>
+);
+
 const routes: Array<RouteObject> = [
   {
     element: (
@@ -75,20 +84,29 @@ const routes: Array<RouteObject> = [
         element: <TranslatedRoute />,
         children: [
           {
-            element: (
-              <OphThemeRoute>
-                <DefaultLayout
-                  palvelutVisible={false}
-                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  backgroundColor={colors.backgroundGrey}
-                />
-              </OphThemeRoute>
-            ),
+            element: opintopolkuLayout,
             children: [
               {
-                path: 'etusivu',
+                index: true,
                 element: <OpintopolkuEtusivu />,
+                loader: resetHakuStateLoader,
+              },
+            ],
+          },
+        ],
+      },
+      // Konfon sivut ovat konfo-polun alla, esim. /konfo/fi/haku
+      {
+        path: 'konfo/:lng?',
+        element: <TranslatedRoute basePath={KONFO_BASE_PATH} />,
+        children: [
+          // Laskeutumissivut käyttävät etusivun ulkoasua, mutta ovat konfo-polun alla
+          {
+            element: opintopolkuLayout,
+            children: [
+              {
+                index: true,
+                element: <KoulutukseenHakeutuminenPage />,
                 loader: resetHakuStateLoader,
               },
               {
@@ -117,22 +135,13 @@ const routes: Array<RouteObject> = [
           {
             element: <DefaultLayout />,
             children: [
-              {
-                index: true,
-                element: <KonfoEtusivu />,
-                loader: resetHakuStateLoader,
-              },
               { path: 'sisaltohaku', element: <Sisaltohaku /> },
               { path: 'ohjaava-haku', element: <OhjaavaHakuPage /> },
               {
                 element: (
                   <>
                     <div style={{ margin: 'auto', maxWidth: '1600px' }}>
-                      <ReactiveBorder>
-                        <HakuLabel />
-                        <Hakupalkki />
-                        <OhjaavaHakuLink />
-                      </ReactiveBorder>
+                      <SubpageSearch />
                     </div>
                     <Outlet />
                   </>
@@ -168,11 +177,11 @@ const routes: Array<RouteObject> = [
         ],
       },
       {
-        element: <DefaultLayout hairiotiedoteVisible={false} palvelutVisible={false} />,
+        element: <DefaultLayout hairiotiedoteVisible={false} />,
         children: [{ path: '*', element: <NotFound /> }],
       },
     ],
   },
 ];
 
-export const router = createBrowserRouter(routes, { basename: '/konfo' });
+export const router = createBrowserRouter(routes);

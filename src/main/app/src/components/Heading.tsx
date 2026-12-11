@@ -13,7 +13,7 @@ export const HeadingBoundary = ({ children }: React.PropsWithChildren) => {
 export const Heading = ({ children, variant, ...props }: TypographyProps) => {
   const level = use(HeadingLevelContext);
   if (level === 0) {
-    throw Error('Heading used outside HeadingBoundary!');
+    throw new Error('Heading used outside HeadingBoundary!');
   }
 
   const component = `h${Math.min(6, level)}`;
