@@ -78,7 +78,6 @@ const routes: Array<RouteObject> = [
             element: (
               <OphThemeRoute>
                 <DefaultLayout
-                  palvelutVisible={false}
                   contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   backgroundColor={colors.backgroundGrey}
@@ -110,7 +109,6 @@ const routes: Array<RouteObject> = [
             element: (
               <OphThemeRoute>
                 <DefaultLayout
-                  palvelutVisible={false}
                   contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                 />
@@ -172,7 +170,7 @@ const routes: Array<RouteObject> = [
         ],
       },
       {
-        element: <DefaultLayout hairiotiedoteVisible={false} palvelutVisible={false} />,
+        element: <DefaultLayout hairiotiedoteVisible={false} />,
         children: [{ path: '*', element: <NotFound /> }],
       },
     ],
