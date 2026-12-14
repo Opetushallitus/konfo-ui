@@ -1,3 +1,4 @@
+import React, { useMemo } from 'react';
 import { Box, Grid, Stack } from '@mui/material';
 import Markdown from 'markdown-to-jsx/react';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +14,11 @@ import { getOne } from '#/src/tools/getOne';
 import { getLanguage } from '#/src/tools/localization';
 import { ophColors, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 import { ContentfulData, ContentfulLink } from '#/src/types/ContentfulTypes';
-import { NostoType } from '#/src/pages/common/types';
-import { resolveNostot, toCompleteNosto } from '#/src/pages/common/contentfulDataUtils';
-import React from 'react';
+import {
+  resolveNostot,
+  toCompleteNosto,
+  toNostoWithTeksti,
+} from '#/src/pages/common/contentfulDataUtils';
 import { MaterialIcon } from './MaterialIcon';
 import { SmartLink } from './SmartLink';
 
@@ -39,44 +42,6 @@ const toLinkit = (
       };
     }) ?? []
   );
-};
-
-const toSingleNosto = (
-  data: ContentfulData,
-  id?: string,
-  contentfulData?: ContentfulData
-): NostoType => {
-  const nosto = contentfulData?.nosto[id ?? ''];
-  return {
-    id: nosto?.id ?? '',
-    otsikko: nosto?.otsikko ?? '',
-    teksti: nosto?.teksti,
-    tyyppi: nosto?.tyyppi,
-    linkit: nosto ? toLinkit(data, nosto.linkit) : [],
-  };
-};
-
-const toFooterContentData = (
-  data: ContentfulData,
-  assetUrl: (url?: string) => string | undefined
-): {
-  kuvaus: NostoType;
-  konfoLinkit: Array<Linkki>;
-  ulkoisetPalvelut: Array<NostoType>;
-  lopputekstit?: string;
-} => {
-  // Footereita on vain yksi
-  const { konfoLinkit, kuvaus, ulkoisetPalvelut, lopputekstit } =
-    getOne(data.footer) ?? {};
-
-  return {
-    kuvaus: toSingleNosto(data, kuvaus?.id, data),
-    konfoLinkit: toLinkit(data, konfoLinkit),
-    ulkoisetPalvelut: resolveNostot(data, ulkoisetPalvelut ?? []).map(
-      toCompleteNosto(data, assetUrl)
-    ),
-    lopputekstit,
-  };
 };
 
 // Välit paddingeina eikä marginaaleina, jotta taustavärit ulottuvat oikein: yläväli on
@@ -127,7 +92,7 @@ const StyledMarkdown = ({
   fontSize = '16px',
   underline = 'hover',
 }: {
-  children?: string | undefined;
+  children?: string;
   fontSize?: string;
   underline?: string;
 }) => {
@@ -151,7 +116,7 @@ const StyledMarkdown = ({
         component: OphTypography,
         props: {
           marginTop: 0,
-          marginBottom: '16px',
+          marginBottom: theme.spacing(2),
         },
       },
     },
@@ -195,20 +160,38 @@ const FooterLink = ({ linkki }: { linkki: Linkki }) => {
 
 const LineWithLogo = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Grid container size={{ xs: 12 }} sx={{ padding: '0 32px' }}>
+    <Box sx={{ paddingX: 1 }}>
       <Hr>{children}</Hr>
-    </Grid>
+    </Box>
   );
+};
+
+const useFooterContentfulData = () => {
+  const { data, assetUrl } = useContentful();
+
+  const footer = useMemo(() => {
+    const { konfoLinkit, kuvaus, ulkoisetPalvelut, lopputekstit } =
+      getOne(data.footer) ?? {};
+
+    const nosto = data.nosto[kuvaus?.id ?? ''];
+    return {
+      kuvaus: nosto ? toNostoWithTeksti(data, assetUrl)(nosto) : undefined,
+      konfoLinkit: toLinkit(data, konfoLinkit),
+      ulkoisetPalvelut: resolveNostot(data, ulkoisetPalvelut ?? []).map(
+        toCompleteNosto(data, assetUrl)
+      ),
+      lopputekstit,
+    };
+  }, [data, assetUrl]);
+
+  return { ...footer };
 };
 
 export const Footer = () => {
   const { t } = useTranslation();
-  const { data, assetUrl } = useContentful();
 
-  const { kuvaus, konfoLinkit, ulkoisetPalvelut, lopputekstit } = toFooterContentData(
-    data,
-    assetUrl
-  );
+  const { kuvaus, konfoLinkit, ulkoisetPalvelut, lopputekstit } =
+    useFooterContentfulData();
 
   return (
     <Root>
@@ -219,26 +202,21 @@ export const Footer = () => {
         <nav aria-label={t('footer.valikko')}>
           <Stack
             sx={{
-              [theme.breakpoints.down('md')]: {
-                padding: '0 48px',
-              },
+              paddingX: { xs: 6, md: 0 },
             }}>
             <Grid container marginTop={3}>
               <Grid container size={{ xs: 12, md: 7 }}>
                 <Stack>
-                  <StyledMarkdown>{kuvaus.teksti ?? ''}</StyledMarkdown>
+                  <StyledMarkdown>{kuvaus?.teksti ?? ''}</StyledMarkdown>
                   {kuvaus?.linkit?.map((linkki: Linkki) => (
                     <FooterLink key={linkki.id} linkki={linkki} />
                   ))}
                 </Stack>
               </Grid>
               <Grid
-                size={{ xs: 12, md: 3 }}
+                size={{ xs: 12, md: 5 }}
                 sx={{
-                  paddingLeft: 6,
-                  [theme.breakpoints.down('md')]: {
-                    paddingLeft: 0,
-                  },
+                  paddingLeft: { xs: 0, md: 6 },
                 }}>
                 {konfoLinkit?.map((linkki: Linkki) => (
                   <FooterLink key={linkki.id} linkki={linkki} />
@@ -251,21 +229,22 @@ export const Footer = () => {
                   <Box
                     component="img"
                     src={nosto.kuvaUrl}
+                    alt=""
                     sx={{
                       height: '100px',
                       objectFit: 'contain',
                       objectPosition: 'left',
                     }}
                   />
-                  <Stack marginTop={1} fontSize={'14px'}>
+                  <Stack marginTop={1} sx={{ fontSize: theme.typography.body2 }}>
                     {nosto.teksti && (
-                      <StyledMarkdown fontSize="14px" underline="always">
+                      <StyledMarkdown fontSize="inherit" underline="always">
                         {nosto.teksti ?? ''}
                       </StyledMarkdown>
                     )}
                     {nosto.linkit?.map((linkki: Linkki) => (
                       <OphLink
-                        sx={{ fontSize: '14px' }}
+                        sx={{ fontSize: 'inherit', marginTop: theme.spacing(0.5) }}
                         key={linkki.id}
                         iconVisible={false}
                         href={linkki.href}
@@ -288,9 +267,7 @@ export const Footer = () => {
           container
           justifyContent="center"
           sx={{
-            [theme.breakpoints.down('md')]: {
-              padding: '0 48px',
-            },
+            paddingX: { xs: 6, md: 0 },
           }}>
           <Grid size={{ xs: 12, md: 8 }}>
             <StyledMarkdown fontSize="14px">{lopputekstit || ''}</StyledMarkdown>
