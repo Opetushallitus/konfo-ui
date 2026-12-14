@@ -10,7 +10,7 @@ import { test, expect } from './test-fixtures';
 
 test.use({ ...devices['Galaxy S9+'] });
 
-const ETUSIVU_URL = '/konfo/fi/etusivu';
+const ETUSIVU_URL = '/fi';
 
 test.describe('Opintopolun etusivu (mobiili)', () => {
   test.beforeEach(async ({ page, context, baseURL }) => {

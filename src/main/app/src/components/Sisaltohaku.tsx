@@ -22,6 +22,7 @@ import { MuiFlatPagination } from '#/src/components/MuiFlatPagination';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
+import { konfoPath } from '#/src/tools/paths';
 import { useUrlParams } from '#/src/tools/useUrlParams';
 import { ContentfulSivu } from '#/src/types/ContentfulTypes';
 
@@ -130,7 +131,7 @@ export const Sisaltohaku = () => {
     (event: SyntheticEvent) => {
       event?.preventDefault();
       navigate(
-        `/${i18n.language}/sisaltohaku/?hakusana=${encodeURIComponent(trim(search))}`
+        konfoPath(i18n.language, `/sisaltohaku/?hakusana=${encodeURIComponent(search)}`)
       );
       setOffset(0);
     },

@@ -8,6 +8,7 @@ import { NavigateFunction, useNavigate } from 'react-router-dom';
 import { searchKoulutukset } from '#/src/api/konfoApi';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { getLanguage } from '#/src/tools/localization';
+import { konfoPath } from '#/src/tools/paths';
 
 import { BackendErrorMessage } from './hakutulos/BackendErrorMessage';
 import {
@@ -55,12 +56,12 @@ const navigateToHakupage = ({ searchParams }: Props, navigate: NavigateFunction)
   const keywordAndParams = searchParams.split('?');
   const params = qs.parse(last(keywordAndParams) || '', { parseNumbers: true });
   const keyword = keywordAndParams.length > 1 ? keywordAndParams[0] : params['keyword'];
-  const url = `/${getLanguage()}/haku${keyword ? '/' + keyword : ''}?${qs.stringify(
-    omit(params, 'keyword'),
-    {
+  const url = konfoPath(
+    getLanguage(),
+    `/haku${keyword ? '/' + keyword : ''}?${qs.stringify(omit(params, 'keyword'), {
       arrayFormat: 'comma',
-    }
-  )}`;
+    })}`
+  );
   navigate(url);
 };
 

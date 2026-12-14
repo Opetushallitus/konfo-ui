@@ -11,7 +11,7 @@ import {
   setupCommonTest,
 } from './test-tools';
 
-const ETUSIVU_URL = '/konfo/fi/etusivu';
+const ETUSIVU_URL = '/fi';
 
 const getRajaaButton = (page: Page) =>
   page.getByRole('button', { name: /^Rajaa etsimääsi/ });

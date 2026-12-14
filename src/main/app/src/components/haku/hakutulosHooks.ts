@@ -16,6 +16,7 @@ import {
   some,
   merge,
 } from 'lodash-es';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { match, P } from 'ts-pattern';
@@ -29,7 +30,6 @@ import {
   getCombinedQueryIsFetching,
   getCombinedQueryStatus,
 } from '#/src/components/common/QueryResultWrapper/queryResultUtils';
-import { useLanguageState } from '#/src/hooks';
 import { useAppDispatch, useAppSelector } from '#/src/hooks/reduxHooks';
 import { useCurrentPage } from '#/src/store/reducers/appSlice';
 import {
@@ -144,8 +144,8 @@ export const useAutoComplete = () => {
   );
 };
 
-const isOnPageWithHaku = (currentPage: string) =>
-  ['', 'etusivu', 'haku', 'ohjaava-haku'].includes(currentPage);
+const isOnPageWithHaku = (currentPage?: string) =>
+  currentPage !== undefined && ['', 'haku', 'ohjaava-haku'].includes(currentPage);
 
 export const useSearch = () => {
   const isAnyRajainSelected = useSelector(getIsAnyFilterSelected);
@@ -432,7 +432,8 @@ export const useSearchTab = () => {
 
 export const useHakuUrl = (keyword: string, tab: 'koulutus' | 'oppilaitos') => {
   const { hakuParams } = useAppSelector(getHakuParams);
-  const [lng] = useLanguageState();
+  // Kieli i18n:stä, koska polussa ei ole kieltä kaikilla sivuilla (esim. NotFound /foo)
+  const { i18n } = useTranslation();
 
-  return createHakuUrl(keyword, { ...hakuParams, tab }, lng as string);
+  return createHakuUrl(keyword, { ...hakuParams, tab }, i18n.language);
 };

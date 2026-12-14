@@ -5,6 +5,7 @@ import { isEmpty, omit, concat } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
 
 import { localize } from '#/src/tools/localization';
+import { konfoPath } from '#/src/tools/paths';
 import { AutocompleteOption, AutocompleteResult } from '#/src/types/common';
 
 import { useHakuUrl } from '../components/haku/hakutulosHooks';
@@ -31,7 +32,7 @@ export const useAutocompleteOptions = (
               ...omit(hit, ['oid', 'nimi']),
               label: localize(hit.nimi),
               type,
-              link: `/${lng}/${type}/${hit.oid}`,
+              link: konfoPath(lng, `/${type}/${hit.oid}`),
             })) as Array<AutocompleteOption>,
             [
               {
