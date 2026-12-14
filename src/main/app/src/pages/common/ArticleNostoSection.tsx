@@ -5,11 +5,11 @@ import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { LandingpageSection } from '../common/LandingpageSection';
-import { NostoHeading } from '../common/NostoHeading';
-import { NostoHeadingDomainLink } from '../common/NostoHeadingDomainLink';
-import { LINK_PAPER_SX } from '../common/utils';
-import { NostoType, SivuOsio } from '../common/types';
+import { LandingpageSection } from './LandingpageSection';
+import { NostoHeading } from './NostoHeading';
+import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
+import { LINK_PAPER_SX } from './utils';
+import { NostoType, SivuOsio } from './types';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {
@@ -17,11 +17,12 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
   return isValid(date) ? format(date, 'd.M.yyyy') : undefined;
 };
 
-// Ajankohtaista-osio: laatikoissa ylhäältä alas kuva, tyyppi, otsikko, asiasanat ja julkaisuaika.
-// Isoilla näytöillä kolme laatikkoa rinnakkain.
+// Laskeutumissivun artikkelimainen nosto-osio (esim. Kielitutkinnot-sivun ja koulutukseen
+// hakeutumisen laskeutumissivun ajankohtaista): laatikoissa ylhäältä alas kuva, tyyppi, otsikko,
+// asiasanat ja julkaisuaika. Isoilla näytöillä kolme laatikkoa rinnakkain.
 // expandable: aluksi näytetään vain ensimmäinen rivi (isoilla näytöillä 3, muuten 2 laatikkoa)
 // ja "Näytä kaikki" -painike, joka tuo loput näkyviin.
-export const Ajankohtaista = ({
+export const ArticleNostoSection = ({
   osio,
   expandable,
 }: {
@@ -31,9 +32,7 @@ export const Ajankohtaista = ({
   const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
 
-  // noSsr: oikea arvo heti ensimmäisellä renderöinnillä, jottei isolla näytöllä näytetä hetkeä
-  // kahta laatikkoa ennen kolmea
-  const isLgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), { noSsr: true });
+  const isLgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
 
   const firstRowCount = isLgUp ? 3 : 2;
   const nostot =
@@ -127,7 +126,7 @@ export const Ajankohtaista = ({
                 )}
                 {julkaistu && (
                   <OphTypography variant="body2" sx={{ color: 'inherit' }}>
-                    {t('kielitutkinnot.julkaistu', { pvm: julkaistu })}
+                    {t('julkaistu', { pvm: julkaistu })}
                   </OphTypography>
                 )}
               </Box>

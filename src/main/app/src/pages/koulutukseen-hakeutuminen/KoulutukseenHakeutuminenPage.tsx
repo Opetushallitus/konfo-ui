@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
-import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
+import { ArticleNostoSection } from '#/src/pages/common/ArticleNostoSection';
 import { ColoredNostoSection } from '#/src/pages/common/ColoredNostoSection';
 import { LandingpageSearch } from '#/src/pages/common/LandingpageSearch';
 
@@ -38,7 +38,7 @@ export const KoulutukseenHakeutuminenPage = () => {
             <LandingpageSearch />
             <ColoredNostoSection osio={ylatasonNostot} firstFullWidth={false} />
             <Oikopolut otsikko={oikopolut.otsikko} sisallot={oikopolut.sisallot} />
-            <Ajankohtaista osio={ajankohtaista} expandable={true} />
+            <ArticleNostoSection osio={ajankohtaista} expandable={true} />
             <OhjeetJaTuki osio={ohjeetJaTuki} />
           </WithSideMargins>
         </>
