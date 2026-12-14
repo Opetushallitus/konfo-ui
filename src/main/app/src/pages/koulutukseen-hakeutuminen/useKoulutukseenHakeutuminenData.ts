@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 
+import { toCompleteNosto, toNostoOsio } from '../common/contentfulDataUtils';
+
 // Hakee koulutukseen hakeutumisen laskeutumissivun tiedot contentfulista ja purkaa viittaukset
 // valmiiksi, jotta komponenttien ei tarvitse käsitellä contentfulin tietorakennetta
 export const useKoulutukseenHakeutuminenData = () => {
@@ -14,6 +16,14 @@ export const useKoulutukseenHakeutuminenData = () => {
     return {
       heroKuvaDesktop: assetUrl(sivuData?.kuvaDesktop?.url),
       heroKuvaMobiili: assetUrl(sivuData?.kuvaMobiili?.url),
+      // Ylätason nostoilla ei ole otsikkoa
+      ylatasonNostot: toNostoOsio(
+        data,
+        assetUrl,
+        toCompleteNosto,
+        undefined,
+        sivuData?.ylatasonNostot
+      ),
     };
   }, [data, assetUrl]);
 
