@@ -1,13 +1,15 @@
-import { Box, Paper } from '@mui/material';
-import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
+import { useState } from 'react';
+
+import { Box, Paper, useMediaQuery } from '@mui/material';
+import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { LandingpageSection } from '../common/LandingpageSection';
-import { NostoHeading } from '../common/NostoHeading';
-import { NostoHeadingDomainLink } from '../common/NostoHeadingDomainLink';
-import { LINK_PAPER_SX } from '../common/utils';
-import { NostoType, SivuOsio } from '../common/types';
+import { LandingpageSection } from './LandingpageSection';
+import { NostoHeading } from './NostoHeading';
+import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
+import { LINK_PAPER_SX } from './utils';
+import { NostoType, SivuOsio } from './types';
 
 // Julkaisuaika (ISO 8601) muodossa D.M.YYYY
 const formatJulkaisuaika = (julkaisuaika: string) => {
@@ -15,10 +17,27 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
   return isValid(date) ? format(date, 'd.M.yyyy') : undefined;
 };
 
-// Ajankohtaista-osio: laatikoissa ylhäältä alas kuva, tyyppi, otsikko, asiasanat ja julkaisuaika.
-// Isoilla näytöillä kolme laatikkoa rinnakkain.
-export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
+// Laskeutumissivun artikkelimainen nosto-osio (esim. Kielitutkinnot-sivun ja koulutukseen
+// hakeutumisen laskeutumissivun ajankohtaista): laatikoissa ylhäältä alas kuva, tyyppi, otsikko,
+// asiasanat ja julkaisuaika. Isoilla näytöillä kolme laatikkoa rinnakkain.
+// expandable: aluksi näytetään vain ensimmäinen rivi (isoilla näytöillä 3, muuten 2 laatikkoa)
+// ja "Näytä kaikki" -painike, joka tuo loput näkyviin.
+export const ArticleNostoSection = ({
+  osio,
+  expandable,
+}: {
+  osio: SivuOsio;
+  expandable?: boolean;
+}) => {
   const { t } = useTranslation();
+  const [showAll, setShowAll] = useState(false);
+
+  const isLgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+
+  const firstRowCount = isLgUp ? 3 : 2;
+  const nostot =
+    expandable && !showAll ? osio.nostot.slice(0, firstRowCount) : osio.nostot;
+  const hasHidden = nostot.length < osio.nostot.length;
 
   return osio.nostot.length > 0 ? (
     <LandingpageSection otsikko={osio.otsikko}>
@@ -32,7 +51,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
           },
           gap: 4,
         }}>
-        {osio.nostot.map((nosto: NostoType) => {
+        {nostot.map((nosto: NostoType) => {
           const julkaistu = nosto.julkaisuaika && formatJulkaisuaika(nosto.julkaisuaika);
           return (
             <Paper
@@ -107,7 +126,7 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
                 )}
                 {julkaistu && (
                   <OphTypography variant="body2" sx={{ color: 'inherit' }}>
-                    {t('kielitutkinnot.julkaistu', { pvm: julkaistu })}
+                    {t('julkaistu', { pvm: julkaistu })}
                   </OphTypography>
                 )}
               </Box>
@@ -115,6 +134,13 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
           );
         })}
       </Box>
+      {hasHidden && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
+          <OphButton variant="contained" onClick={() => setShowAll(true)}>
+            {t('näytä-kaikki')}
+          </OphButton>
+        </Box>
+      )}
     </LandingpageSection>
   ) : null;
 };

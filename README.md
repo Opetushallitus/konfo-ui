@@ -88,7 +88,7 @@ Kun salaisuudet ovat paikallaan, luo tyypitykset npm-skriptillä:
 
     pnpm run contentful:typegen
 
-Contentfulin tyyppien yhteneväisyys testi ja master ympäristöissä tarkistetaan ajastetulla GitHub Actionilla kerran päivässä. Tarkistuksen voi käynnistää myös käsin GitHubin Actions sivulta.
+Contentfulin sisältötyyppien yhteneväisyyden master- ja testi-ympäristöjen välillä voi tarkistaa ajamalla sitä varten luodun [Github Actions -workflown](https://github.com/Opetushallitus/konfo-ui/actions/workflows/contentful-type-check.yml).
 
 Tarkan raportin löytää contentful-type-check actionin workflow runs historiasta.
 

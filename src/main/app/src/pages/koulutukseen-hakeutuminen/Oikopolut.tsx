@@ -1,21 +1,16 @@
 import React from 'react';
 
 import { Box, Grid, Link, Paper, useMediaQuery, useTheme } from '@mui/material';
-import { size } from 'lodash-es';
 import Markdown from 'markdown-to-jsx/react';
 
 import { colors } from '#/src/colors';
+import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
+import { MaterialIcon } from '#/src/components/common/MaterialIcon';
+import { Heading } from '#/src/components/Heading';
 import { styled } from '#/src/theme';
-import {
-  CfRecord,
-  ContentfulContent,
-  ContentfulPikalinkit,
-} from '#/src/types/ContentfulTypes';
+import { ContentfulContent } from '#/src/types/ContentfulTypes';
 
-import { InlineSvgIcon } from './common/InlineSvgIcon';
-import { MaterialIcon } from './common/MaterialIcon';
-import { ContentSection } from './ContentSection';
-import { Heading } from './Heading';
+import { LandingpageSection } from '../common/LandingpageSection';
 
 const StyledList = styled('ul')({
   listStyleType: 'none',
@@ -42,7 +37,7 @@ const ListItemWithChevron = ({ children }: React.PropsWithChildren) => (
   </StyledLI>
 );
 
-const PikalinkkiGroup = (group: ContentfulContent) => {
+const OikopolkuGroup = (group: ContentfulContent) => {
   const { name, content, iconURL } = group;
   const theme = useTheme();
   const isSM = useMediaQuery(theme.breakpoints.down('sm'));
@@ -84,7 +79,16 @@ const PikalinkkiGroup = (group: ContentfulContent) => {
   );
 };
 
-const PikalinkitPaper = styled(Paper)({
+// Linkkiryhmät ruudukossa
+const OikopolkuGroups = ({ osiot }: { osiot: Array<ContentfulContent> }) => (
+  <Grid spacing={3} container>
+    {osiot.map((linkkiOsio) => (
+      <OikopolkuGroup key={linkkiOsio.id} {...linkkiOsio} />
+    ))}
+  </Grid>
+);
+
+const OikopolutPaper = styled(Paper)({
   backgroundColor: colors.white,
   borderRadius: 0,
   padding: '20px 0',
@@ -95,23 +99,18 @@ const PikalinkitPaper = styled(Paper)({
   },
 });
 
-export const Pikalinkit = ({
-  pikalinkit,
-  content,
+export const Oikopolut = ({
+  otsikko,
+  sisallot,
 }: {
-  pikalinkit?: ContentfulPikalinkit;
-  content: CfRecord<ContentfulContent>;
-}) => {
-  return size(pikalinkit?.osiot) > 0 ? (
-    <PikalinkitPaper elevation={0}>
-      <ContentSection heading={pikalinkit?.name}>
-        <Grid spacing={3} container>
-          {pikalinkit?.osiot?.map((osio) => {
-            const linkkiOsio = content[osio?.id];
-            return <PikalinkkiGroup key={linkkiOsio?.name} {...linkkiOsio} />;
-          })}
-        </Grid>
-      </ContentSection>
-    </PikalinkitPaper>
+  otsikko?: string;
+  sisallot: Array<ContentfulContent>;
+}) =>
+  sisallot.length > 0 ? (
+    <LandingpageSection otsikko={otsikko}>
+      {/* Linkkiryhmien otsikkotaso tulee LandingpageSectionin HeadingBoundarysta */}
+      <OikopolutPaper elevation={0}>
+        <OikopolkuGroups osiot={sisallot} />
+      </OikopolutPaper>
+    </LandingpageSection>
   ) : null;
-};

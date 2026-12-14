@@ -1,37 +1,28 @@
 import { IconButton, Button } from '@mui/material';
-import { useTranslation } from 'react-i18next';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-
-// Hakulaatikko (SearchBox) tyylittelee painikkeen tällä luokalla
-export const SEARCH_BUTTON_CLASS = 'search-button';
 
 // Isoilla näytöillä tekstillinen painike, kapeilla pelkkä suurennuslasi
 export const SearchButton = ({
   isKeywordValid,
   mdUp,
+  label,
 }: {
   isKeywordValid: boolean;
   mdUp: boolean;
+  label: string;
 }) => {
-  const { t } = useTranslation();
-
   return mdUp ? (
     <Button
-      className={SEARCH_BUTTON_CLASS}
       startIcon={<MaterialIcon icon="search" />}
       disabled={!isKeywordValid}
       type="submit"
       variant="contained"
       sx={{ flexShrink: 0 }}>
-      {t('haku.etsi')}
+      {label}
     </Button>
   ) : (
-    <IconButton
-      className={SEARCH_BUTTON_CLASS}
-      disabled={!isKeywordValid}
-      type="submit"
-      aria-label={t('haku.etsi')}>
+    <IconButton disabled={!isKeywordValid} type="submit" aria-label={label}>
       <MaterialIcon icon="search" />
     </IconButton>
   );
