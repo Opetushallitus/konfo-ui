@@ -1,5 +1,7 @@
+import { useId, useState } from 'react';
+
 import { Typography } from '@mui/material';
-import { sortBy, castArray } from 'lodash-es';
+import { sortBy, castArray, isEqual } from 'lodash-es';
 
 import { SuodatinSlider } from './CustomizedMuiComponents';
 
@@ -17,10 +19,10 @@ type SliderProps = {
   onRangeCommit: (numberVals: Array<number>) => void;
   disabled?: boolean;
   sliderLabel?: string;
+  // Kahvakohtainen saavutettava nimi, kun näkyvää sliderLabelia ei ole
+  getAriaLabel?: (thumbIndex: number) => string;
   ariaValueText?: (value: number) => string;
 };
-
-const valueToKey = (value: Array<number>) => `${value[0]},${value[1]}`;
 
 export const NumberRangeSlider = ({
   values,
@@ -31,37 +33,52 @@ export const NumberRangeSlider = ({
   onRangeCommit,
   disabled,
   sliderLabel,
+  getAriaLabel,
   ariaValueText,
 }: SliderProps) => {
+  const labelId = useId();
+
+  // Kontrolloitu tila: slideria ei saa renderöidä uudelleen (esim. key-propin vaihdolla) arvon
+  // muuttuessa, koska silloin kahvan fokus katoaa (WCAG 3.2.2).
+  const [value, setValue] = useState(values);
+  const [prevValues, setPrevValues] = useState(values);
+  // Synkataan ulkoa tulleet muutokset (esim. rajainten tyhjennys) paikalliseen tilaan
+  if (!isEqual(values, prevValues)) {
+    setPrevValues(values);
+    setValue(values);
+  }
+
+  const handleSliderValueChange = (_e: Event, newValue: number | Array<number>) => {
+    setValue(castArray(newValue));
+  };
+
   const handleSliderValueCommit = (
     _e: React.SyntheticEvent | Event,
-    value: number | Array<number>
+    newValue: number | Array<number>
   ) => {
-    onRangeCommit(sortBy(Array.isArray(value) ? value : castArray(value)));
+    onRangeCommit(sortBy(castArray(newValue)));
   };
 
   return (
     <>
       {sliderLabel && (
-        <Typography id="suodatin-slider" gutterBottom>
+        <Typography id={labelId} gutterBottom>
           {sliderLabel}
         </Typography>
       )}
       <SuodatinSlider
-        key={valueToKey(values)}
-        {...(sliderLabel && { 'aria-labelledby': 'suodatin-slider' })}
+        {...(sliderLabel ? { 'aria-labelledby': labelId } : { getAriaLabel })}
         disabled={disabled}
-        defaultValue={values}
+        value={value}
         min={min}
         max={max}
-        aria-valuemin={min}
-        aria-valuemax={max}
         marks={marks}
         step={1}
         valueLabelDisplay="auto"
         valueLabelFormat={labelFormatter}
+        onChange={handleSliderValueChange}
         onChangeCommitted={handleSliderValueCommit}
-        {...(ariaValueText && { getAriaValueText: ariaValueText })}
+        getAriaValueText={ariaValueText}
       />
     </>
   );

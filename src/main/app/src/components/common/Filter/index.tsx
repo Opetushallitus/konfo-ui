@@ -25,6 +25,7 @@ import { P, match } from 'ts-pattern';
 import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { useConfig } from '#/src/config';
+import { focusRing } from '#/src/theme';
 import { localizeIfNimiObject, translateRajainItem } from '#/src/tools/localization';
 import { TODOType } from '#/src/types/common';
 import { RajainItem, isCheckboxRajainId } from '#/src/types/SuodatinTypes';
@@ -266,6 +267,11 @@ const FilterCheckboxGroup = ({
         expandButton={
           <IconButton
             size="small"
+            // Fokusrengas määritellään tässä eikä teemassa, koska rajaimia käytetään myös
+            // oph-design-systemin teemaa käyttävillä sivuilla (OphThemeRoute), joissa sitä ei ole
+            sx={{
+              '&.Mui-focusVisible': { outline: 'none', boxShadow: focusRing.onLight },
+            }}
             aria-expanded={isOpen}
             aria-label={`${localizeIfNimiObject(value)} ${t('haku.nayta-lisarajaimet')}`}
             onClick={handleToggle}
