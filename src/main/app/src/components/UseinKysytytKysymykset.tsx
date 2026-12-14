@@ -63,7 +63,14 @@ export const UseinKysytytKysymykset = ({
               paddingBottom: 2,
               paddingTop: 1,
             }}>
-            <Sisalto content={faq.vastaus} embedsEnabled={false} />
+            <Sisalto
+              content={faq.vastaus}
+              additionalOverrides={{
+                'ukk-list': {
+                  component: () => null,
+                },
+              }}
+            />
           </AccordionDetails>
         </Accordion>
       ))}
