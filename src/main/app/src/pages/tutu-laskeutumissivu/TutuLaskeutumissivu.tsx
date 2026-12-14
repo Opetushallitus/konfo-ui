@@ -1,14 +1,16 @@
 import { Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 
-import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
 import { Yhteystiedot } from '../common/Yhteystiedot';
-import { Hero } from '../common/Hero';
+import { HeroIntro } from '../common/HeroIntro';
+import { HeroWrapper } from '../common/HeroWrapper';
 import { BasicNostoSection } from '../common/BasicNostoSection';
 
 export const TutuLaskeutumissivu = () => {
+  const { t } = useTranslation();
   const {
     isLoading,
     heroKuvaDesktop,
@@ -25,27 +27,24 @@ export const TutuLaskeutumissivu = () => {
       {isLoading ? (
         <LoadingCircle />
       ) : (
-        <>
-          <Hero
-            kuvaDesktop={heroKuvaDesktop}
-            kuvaMobiili={heroKuvaMobiili}
-            translationKey="tutu-laskeutumissivu"
+        <HeroWrapper kuvaDesktop={heroKuvaDesktop} kuvaMobiili={heroKuvaMobiili}>
+          <HeroIntro
+            otsikko={t('tutu-laskeutumissivu.otsikko')}
+            ingressi={t('tutu-laskeutumissivu.ingressi')}
           />
-          <Box sx={{ position: 'relative', marginTop: 4 }}>
-            <WithSideMargins>
-              <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
-              <BasicNostoSection osio={paatoksenHakeminen} />
-              <BasicNostoSection osio={tutuUKK} />
-              <BasicNostoSection
-                osio={videot}
-                maxNumOfColumns={3}
-                withArrowIcon={false}
-                headingSize="small"
-              />
-              <Yhteystiedot yhteystiedot={yhteystiedot} />
-            </WithSideMargins>
+          <Box sx={{ marginTop: 4 }}>
+            <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
+            <BasicNostoSection osio={paatoksenHakeminen} />
+            <BasicNostoSection osio={tutuUKK} />
+            <BasicNostoSection
+              osio={videot}
+              maxNumOfColumns={3}
+              withArrowIcon={false}
+              headingSize="small"
+            />
+            <Yhteystiedot yhteystiedot={yhteystiedot} />
           </Box>
-        </>
+        </HeroWrapper>
       )}
     </Box>
   );
