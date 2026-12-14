@@ -449,6 +449,10 @@
     "jarjestaa-urheilijan-amm-koulutusta-otsikko": "Oppilaitos järjestää urheilijan ammatillista koulutusta",
     "jarjestaa-urheilijan-amm-koulutusta-teksti": "Katso urheilijoille sopivat koulutukset alta koulutustarjonnasta."
   },
+  "toimipiste": {
+    "toimipisteessa-jarjestettavatkoulutukset": "Toimipisteessä järjestettävät koulutukset",
+    "ei-rajaimia-vastaavia-toteutuksia": "Rajaimia vastaavia koulutuksia ei ole tarjolla tässä toimipisteessä."
+  },
   "koulutus": {
     "yleiskuvaus": "Yleiskuvaus",
     "laajuus": "Laajuus",
