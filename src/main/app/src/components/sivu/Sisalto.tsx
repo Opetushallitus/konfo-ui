@@ -1,7 +1,7 @@
 import { RefObject } from 'react';
 
 import { Link, Typography } from '@mui/material';
-import Markdown from 'markdown-to-jsx/react';
+import Markdown, { MarkdownToJSX } from 'markdown-to-jsx/react';
 
 import { EmbeddedPistelaskuri } from '#/src/components/laskuri/EmbeddedPistelaskuri';
 import { ImageComponent } from '#/src/components/sivu/ImageComponent';
@@ -42,10 +42,12 @@ export const Sisalto = ({
   content,
   excludeMedia = false,
   rootRef,
+  additionalOverrides,
 }: {
   content?: string;
   excludeMedia?: boolean;
   rootRef?: RefObject<HTMLDivElement | null>;
+  additionalOverrides?: { 'ukk-list'?: MarkdownToJSX.Override };
 }) => {
   return content ? (
     <StyledMarkdown
@@ -111,6 +113,7 @@ export const Sisalto = ({
           koulutushaku: {
             component: EmbeddedHakutulosBox,
           },
+          ...additionalOverrides,
         },
       }}>
       {content}
