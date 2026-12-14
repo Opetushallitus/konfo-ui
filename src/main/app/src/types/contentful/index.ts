@@ -8,6 +8,7 @@ export type { TypeInfoYhteishaku, TypeInfoYhteishakuFields, TypeInfoYhteishakuSk
 export type { TypeKielitutkinnotLaskeutumissivu, TypeKielitutkinnotLaskeutumissivuFields, TypeKielitutkinnotLaskeutumissivuSkeleton } from "./TypeKielitutkinnotLaskeutumissivu";
 export type { TypeKortit, TypeKortitFields, TypeKortitSkeleton } from "./TypeKortit";
 export type { TypeKortti, TypeKorttiFields, TypeKorttiSkeleton } from "./TypeKortti";
+export type { TypeKoulutukseenHakeutuminenLaskeutumissivu, TypeKoulutukseenHakeutuminenLaskeutumissivuFields, TypeKoulutukseenHakeutuminenLaskeutumissivuSkeleton } from "./TypeKoulutukseenHakeutuminenLaskeutumissivu";
 export type { TypeLinkki, TypeLinkkiFields, TypeLinkkiSkeleton } from "./TypeLinkki";
 export type { TypeNosto, TypeNostoFields, TypeNostoSkeleton } from "./TypeNosto";
 export type { TypeOhjeetJaTuki, TypeOhjeetJaTukiFields, TypeOhjeetJaTukiSkeleton } from "./TypeOhjeetJaTuki";

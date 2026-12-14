@@ -115,14 +115,18 @@ export const HeroContent = ({
   translationKey: string;
   children?: React.ReactNode;
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ingressiKey = `${translationKey}.ingressi`;
   return (
     <>
       <OphTypography variant="h1">{t(`${translationKey}.otsikko`)}</OphTypography>
       <HorizontalLine />
-      <OphTypography component="p" sx={{ typography: 'ingress', marginBottom: 2 }}>
-        {t(`${translationKey}.ingressi`)}
-      </OphTypography>
+      {/* Ingressi on valinnainen: näytetään vain, jos sille on käännös */}
+      {i18n.exists(ingressiKey) && (
+        <OphTypography component="p" sx={{ typography: 'ingress', marginBottom: 2 }}>
+          {t(ingressiKey)}
+        </OphTypography>
+      )}
       {children}
     </>
   );
