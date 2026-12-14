@@ -152,7 +152,7 @@ const FooterLink = ({ linkki }: { linkki: Linkki }) => {
       variant="body1"
       underline="hover"
       sx={{ display: 'flex' }}>
-      <MaterialIcon icon="keyboard_arrow_right" aria-hidden sx={{ height: '1lh' }} />
+      <MaterialIcon icon="keyboard_arrow_right" aria-hidden />
       {linkki?.teksti}
     </OphLink>
   );
@@ -244,7 +244,7 @@ export const Footer = () => {
                     )}
                     {nosto.linkit?.map((linkki: Linkki) => (
                       <OphLink
-                        sx={{ fontSize: 'inherit', marginTop: theme.spacing(0.5) }}
+                        sx={{ fontSize: 'inherit' }}
                         key={linkki.id}
                         iconVisible={false}
                         href={linkki.href}
