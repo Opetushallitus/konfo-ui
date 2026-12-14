@@ -197,6 +197,8 @@ export const SearchBox = ({
   // Hakukentän nimeävän elementin (otsikon tai labelin) id
   labelledBy?: string;
 }) => {
+  const { t } = useTranslation();
+
   const { draftKeyword, goToSearchPage, setKeyword, setDraftKeyword } = useSearch();
   const doSearch = useCallback(
     (phrase: string) => {
@@ -214,9 +216,14 @@ export const SearchBox = ({
 
   // Isoilla näytöillä tekstillinen Etsi-painike, kapeilla pelkkä suurennuslasi
   const mdUp = useMediaQuery((muiTheme) => muiTheme.breakpoints.up('md'));
-  const searchButton = <SearchButton isKeywordValid={isKeywordValid} mdUp={mdUp} />;
 
-  const { t } = useTranslation();
+  const searchButton = (
+    <SearchButton
+      isKeywordValid={isKeywordValid}
+      mdUp={mdUp}
+      label={t('haku.hae-koulutuksia')}
+    />
+  );
 
   const koulutusOptions = useAutocompleteOptions(
     draftKeyword,
