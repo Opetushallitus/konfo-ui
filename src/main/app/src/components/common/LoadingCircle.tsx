@@ -4,6 +4,7 @@ import { Backdrop, Box, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { styled } from '#/src/theme';
+import { visuallyHidden } from '@mui/utils';
 
 const CIRCLE_MIN_HEIGHT = 100;
 
@@ -17,17 +18,7 @@ const StyledBackdrop = styled(Backdrop, {
   boxShadow: noContent ? 'none' : '0 0 5px 5px rgba(0,0,0,0.3)',
 }));
 
-const VisuallyHiddenBox = styled(Box)(() => ({
-  border: 0,
-  clip: 'rect(0 0 0 0)',
-  height: '1px',
-  margin: '-1px',
-  overflow: 'hidden',
-  padding: 0,
-  position: 'absolute',
-  width: '1px',
-  whiteSpace: 'nowrap',
-}));
+const VisuallyHiddenBox = styled(Box)(visuallyHidden);
 
 export const LoadingCircleUntranslated = ({ hiddenLabel }: { hiddenLabel?: string }) => {
   return (
