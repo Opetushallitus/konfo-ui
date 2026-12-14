@@ -104,7 +104,11 @@ const routes: Array<RouteObject> = [
           {
             element: (
               <OphThemeRoute>
-                <DefaultLayout />
+                <DefaultLayout
+                  palvelutVisible={false}
+                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+                  pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
+                />
               </OphThemeRoute>
             ),
             children: [
