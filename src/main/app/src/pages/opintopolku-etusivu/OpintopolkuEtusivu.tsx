@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
+import { LandingpageSearch } from '#/src/pages/common/LandingpageSearch';
 import { HeroImageContent } from '#/src/pages/opintopolku-etusivu/HeroImageContent';
 import { KirjautuneenPalvelut } from '#/src/pages/opintopolku-etusivu/KirjautuneenPalvelut';
 import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
@@ -31,7 +31,7 @@ export const OpintopolkuEtusivu = () => {
           päälle, ja koska hero on sijoitettu (relative), se piirrettäisiin muuten sisällön päälle. */}
           <Box sx={{ position: 'relative', marginTop: 4, backgroundColor: 'white' }}>
             <WithSideMargins>
-              <EtusivuHaku />
+              <LandingpageSearch />
               <Koulutustieto osio={koulutustieto} />
               <KirjautuneenPalvelut osio={kirjautuneenPalvelut} />
               <MuutPalvelut osio={muutPalvelut} />
