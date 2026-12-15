@@ -28,21 +28,14 @@ type Linkki = {
   teksti?: string;
 };
 
-const toLinkit = (
-  data: ContentfulData,
-  linkit?: Array<ContentfulLink>
-): Array<Linkki> => {
-  return (
-    linkit?.map((linkkiRef: ContentfulLink) => {
-      const linkkiData = data.linkki[linkkiRef.id ?? ''];
-      return {
-        id: linkkiRef.id,
-        href: linkkiData?.href,
-        teksti: linkkiData?.teksti,
-      };
-    }) ?? []
-  );
-};
+// Ohitetaan viittaukset, joiden linkkiä ei löydy (esim. julkaisematon tai puuttuu kieleltä)
+const toLinkit = (data: ContentfulData, linkit?: Array<ContentfulLink>): Array<Linkki> =>
+  linkit?.flatMap((linkkiRef: ContentfulLink) => {
+    const linkkiData = data.linkki[linkkiRef.id ?? ''];
+    return linkkiData
+      ? [{ id: linkkiRef.id, href: linkkiData.href, teksti: linkkiData.teksti }]
+      : [];
+  }) ?? [];
 
 // Välit paddingeina eikä marginaaleina, jotta taustavärit ulottuvat oikein: yläväli on
 // MainContentin alapaddingina ja alaväli footerin omana paddingina (marginaali valuisi
@@ -228,16 +221,18 @@ export const Footer = () => {
             <Grid container spacing={3} marginTop={6} marginBottom={6}>
               {ulkoisetPalvelut.map((nosto) => (
                 <Stack key={nosto.id} sx={{ width: '300px' }}>
-                  <Box
-                    component="img"
-                    src={nosto.kuvaUrl}
-                    alt=""
-                    sx={{
-                      height: '100px',
-                      objectFit: 'contain',
-                      objectPosition: 'left',
-                    }}
-                  />
+                  {nosto.kuvaUrl && (
+                    <Box
+                      component="img"
+                      src={nosto.kuvaUrl}
+                      alt=""
+                      sx={{
+                        height: '100px',
+                        objectFit: 'contain',
+                        objectPosition: 'left',
+                      }}
+                    />
+                  )}
                   <Stack marginTop={1} sx={{ fontSize: theme.typography.body2 }}>
                     {nosto.teksti && (
                       <StyledMarkdown fontSize="inherit" underline="always">
