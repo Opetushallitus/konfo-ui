@@ -58,7 +58,7 @@ const syncHakuParamsLoader = ({ request, params }: LoaderFunctionArgs) => {
   return null;
 };
 
-// Uuuta teemaa käyttävien sivujen yhteinen ulkoasu
+// Uutta teemaa käyttävien sivujen yhteinen ulkoasu
 const ophThemeLayout = (
   <WithOphTheme>
     <DefaultLayout />
