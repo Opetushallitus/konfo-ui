@@ -27,10 +27,12 @@ export const removeLanguageFromPathname = (pathname: string) =>
 // Opintopolun etusivu: /, /fi, /sv tai /en (valinnaisella loppukauttaviivalla)
 const ETUSIVU_PATH_RE = /^\/((fi|sv|en)\/?)?$/;
 
+export const isEtusivuPathname = (pathname: string) => ETUSIVU_PATH_RE.test(pathname);
+
 // Konfon sivu kielen jälkeen, esim. '/konfo/fi/haku/abc' => 'haku'. Etusivuilla ''.
 // Muille poluille (esim. NotFound-sivu /fi/abc) undefined.
 export const getPageFromPathname = (pathname: string): string | undefined => {
-  if (ETUSIVU_PATH_RE.test(pathname)) {
+  if (isEtusivuPathname(pathname)) {
     return '';
   }
   const [, maybeKonfo, , page] = pathname.split('/');
