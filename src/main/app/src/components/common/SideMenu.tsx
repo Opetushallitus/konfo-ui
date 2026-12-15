@@ -22,7 +22,7 @@ import { EtusivuLink } from '#/src/components/common/EtusivuLink';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { MobileLanguageSelection } from '#/src/components/common/MobileLanguageSelection';
-import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
+import { WithOphTheme } from '#/src/components/common/WithOphTheme';
 import {
   SidebarBackButton,
   SidebarValikko,
@@ -180,7 +180,7 @@ export const SideMenu = (props: {
   };
 
   return (
-    <OphThemeRoute>
+    <WithOphTheme>
       {/* Temporary-valikon Modal renderöidään tähän eikä bodyyn. Näin valikko on DOM- ja
           tab-järjestyksessä heti valikkonapin jälkeen, eikä Modal piilota headeria
           ruudunlukijoilta (aria-hidden asetetaan vain containerin muille lapsille). Elementin
@@ -276,6 +276,6 @@ export const SideMenu = (props: {
           )}
         </Box>
       </StyledDrawer>
-    </OphThemeRoute>
+    </WithOphTheme>
   );
 };

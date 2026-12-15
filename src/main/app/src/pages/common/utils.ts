@@ -35,5 +35,3 @@ export const LINK_PAPER_SX = {
     color: ophColors.grey400,
   },
 } as const;
-
-export const OPINTOPOLKU_ETUSIVU_MAX_WIDTH = 1440;

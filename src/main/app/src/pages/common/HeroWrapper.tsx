@@ -12,6 +12,9 @@ const HeroRoot = styled(Box)(({ theme }) => ({
   marginLeft: 'auto',
   marginRight: 'auto',
   display: 'grid',
+  // Ilman eksplisiittistä saraketta grid-sarake levenee sisällön min-content-leveyteen
+  // (esim. kuvallinen nosto), jolloin sisältö leikkautuu kapeilla näytöillä oikeasta reunasta
+  gridTemplateColumns: 'minmax(0, 1fr)',
   '& > *': {
     gridArea: '1 / 1',
   },

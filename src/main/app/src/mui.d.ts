@@ -21,7 +21,7 @@ declare module '@mui/material/styles' {
   interface Palette extends CustomPalette {}
   interface PaletteOptions extends CustomPaletteOptions {}
 
-  // Uusien laskeutumissivujen typografiavariantit, jotka määritellään vain OphThemeRoutessa.
+  // Uusien laskeutumissivujen typografiavariantit, jotka määritellään vain WithOphTheme-komponentissa.
   // OphTypographyn variant-prop ei hyväksy näitä, joten niitä käytetään sx={{ typography: 'ingress' }}.
   interface CustomTypographyVariants {
     h1Frontpage: React.CSSProperties;

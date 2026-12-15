@@ -9,6 +9,8 @@ import { getHeaderHeight, theme } from '#/src/theme';
 import { Footer } from './Footer';
 import { MainContent } from './MainContent';
 import { Notifications } from './Notifications';
+import { DEFAULT_CONTENT_MAX_WIDTH, DEFAULT_PAGE_MAX_WIDTH } from '#/src/constants';
+import { colors } from '#/src/colors';
 
 type DefaultLayoutProps = {
   hairiotiedoteVisible?: boolean;
@@ -23,9 +25,9 @@ type DefaultLayoutProps = {
 // Oletussivupohja: häiriötiedotteet, sivun sisältö, ilmoitukset, palvelut ja footer.
 export const DefaultLayout = ({
   hairiotiedoteVisible = true,
-  contentMaxWidth,
-  pageMaxWidth,
-  backgroundColor,
+  contentMaxWidth = DEFAULT_CONTENT_MAX_WIDTH,
+  pageMaxWidth = DEFAULT_PAGE_MAX_WIDTH,
+  backgroundColor = colors.backgroundGrey,
 }: DefaultLayoutProps) => (
   <ContentMaxWidthContext value={contentMaxWidth}>
     {/* Yläpadding jättää tilan kiinteälle headerille, joten häiriötiedotteet näkyvät sen alla
@@ -40,6 +42,9 @@ export const DefaultLayout = ({
           marginLeft: 'auto',
           marginRight: 'auto',
           backgroundColor: 'white',
+          // Oma lohkomuotoilukonteksti estää sisällön ylämarginaalia (esim. murupolun <ol>)
+          // valumasta tämän laatikon ulkopuolelle, jolloin headerin alle jäisi taustavärinen rako
+          display: 'flow-root',
         }}>
         <Box className="content-container" sx={{ maxWidth: pageMaxWidth }}>
           <MainContent>

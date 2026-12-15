@@ -91,7 +91,7 @@ const typography = {
 // oph-design-systemin teeman. Header (App.tsx) on tämän ulkopuolella, joten se säilyttää Konfon
 // teeman. Sivuvalikko (SideMenu) käärii itsensä tähän erikseen.
 // Käytetään ThemeProvideria OphThemeProviderin sijaan, koska jälkimmäinen lisää globaalin CssBaselinen.
-export const OphThemeRoute = ({ children }: { children: React.ReactNode }) => {
+export const WithOphTheme = ({ children }: { children: React.ReactNode }) => {
   const language = useTranslation().i18n.language;
   const options = useMemo(
     () => ({
