@@ -65,6 +65,7 @@ export const isAbsoluteKonfoUrl = (href: string | undefined | null) =>
   Boolean(href && toKonfoPath(href));
 
 const ABSOLUTE_URL_RE = /^(https?:)?\/\//i;
+const URI_SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
 
 // Osoittaako linkki Konfon ulkopuolelle, eli onko se absoluuttinen http(s)-osoite,
 // jota localizeHref ei muuta sovelluksen sisäiseksi poluksi
@@ -80,8 +81,9 @@ export const localizeHref = (href: string | undefined | null, lng: string) => {
   if (konfoPath) {
     return konfoPath;
   }
-  // Jos linkissä on protokolla, ei muuteta linkkiä
-  if (href.includes('://') || href.startsWith('#')) {
+  // Jos linkissä on protokolla (https:, mailto:, tel: jne.) tai se on protokollarelatiivinen
+  // (//host/polku) tai pelkkä ankkuri, ei muuteta linkkiä
+  if (URI_SCHEME_RE.test(href) || ABSOLUTE_URL_RE.test(href) || href.startsWith('#')) {
     return href;
   }
   return localizePath(href, lng);

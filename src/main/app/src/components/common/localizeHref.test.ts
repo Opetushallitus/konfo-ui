@@ -45,6 +45,9 @@ test.each([
     'fi',
     'https://oph.fi/fi/asdf?ref=opintopolku.fi/konfo',
   ],
+  ['//example.com/asdf', 'fi', '//example.com/asdf'],
+  ['mailto:kirjaamo@oph.fi', 'fi', 'mailto:kirjaamo@oph.fi'],
+  ['tel:+358295331000', 'fi', 'tel:+358295331000'],
   ['#asdf', 'fi', '#asdf'],
   ['', 'fi', ''],
 ])('localizeHref(%s, %s) => %s', (input: string, lng: string, output: string) => {
