@@ -51,6 +51,16 @@ test.describe('Opintopolun etusivu (mobiili)', () => {
     await expect(page).toHaveURL(/\/konfo\/fi\/haku(\?.*)?$/);
   });
 
+  test('Filter drawer should have a named close button', async ({ page }) => {
+    await page.goto(ETUSIVU_URL);
+    await page.getByRole('button', { name: /^Rajaa etsimääsi/ }).click();
+
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole('button', { name: 'Sulje', exact: true }).click();
+    await expect(drawer).toBeHidden();
+  });
+
   test('Should pass koulutustyyppi filter selection from drawer to haku page', async ({
     page,
   }) => {

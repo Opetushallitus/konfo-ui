@@ -261,6 +261,19 @@ test.describe('Opintopolun etusivu', () => {
     await expect(page.getByRole('contentinfo')).toBeVisible();
   });
 
+  test('Skip link should move keyboard focus to the main content', async ({ page }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(getSearchInput(page)).toBeVisible();
+    await page.keyboard.press('Tab');
+    const skipLink = page.getByRole('link', { name: 'Siirry sisältöön' });
+    await expect(skipLink).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    // Seuraava Tab vie pääsisällön ensimmäiseen interaktiiviseen elementtiin eikä headeriin
+    await page.keyboard.press('Tab');
+    await expect(getSearchInput(page)).toBeFocused();
+  });
+
   test('Should pass accessibility checks', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
     await expect(

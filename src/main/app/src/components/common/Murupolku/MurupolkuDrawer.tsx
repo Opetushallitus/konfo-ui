@@ -67,7 +67,10 @@ export const MurupolkuDrawer = ({ path, onClose, isOpen }: MurupolkuDrawerProps)
               flexWrap: 'nowrap',
             }}>
             <Grid>
-              <IconButton color="inherit" onClick={() => onClose()}>
+              <IconButton
+                color="inherit"
+                onClick={() => onClose()}
+                aria-label={t('sulje')}>
                 <MaterialIcon icon="close" />
               </IconButton>
             </Grid>
