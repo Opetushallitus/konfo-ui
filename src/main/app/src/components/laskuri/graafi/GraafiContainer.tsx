@@ -23,6 +23,7 @@ import { Hakutieto } from '#/src/types/ToteutusTypes';
 import { AccessibleGraafi } from './AccessibleGraafi';
 import {
   containsOnlyTodistusvalinta,
+  getGraafiPisteHistoria,
   getStyleByPistetyyppi,
   getPistetyyppiText,
   getUniquePistetyypit,
@@ -122,6 +123,7 @@ export const GraafiContainer = ({ hakutiedot, isLukio, tulos, hakukohdeOid }: Pr
     )
     .flatMap((tieto: Hakutieto) => tieto.hakukohteet);
   const [hakukohde, setHakukohde] = useState(hakukohteet[0]);
+  const pistehistoriaKuvaajanAikavalilla = getGraafiPisteHistoria(hakukohde);
   const [calculatedTulos, setCalculatedTulos] = useState(tulos);
   const [isTodistusvalinta, setTodistusvalinta] = useState(
     containsOnlyTodistusvalinta(hakukohteet[0])
@@ -196,77 +198,74 @@ export const GraafiContainer = ({ hakutiedot, isLukio, tulos, hakukohdeOid }: Pr
           </Select>
         </FormControl>
       )}
-      {hakukohde?.metadata?.pistehistoria &&
-        hakukohde?.metadata?.pistehistoria?.length > 0 && (
-          <Box>
-            <PisteGraafi
-              hakukohde={hakukohde}
-              tulos={calculatedTulos}
-              isLukio={isLukio}
-              isTodistusvalinta={isTodistusvalinta}
-            />
-            <Box className={classes.legend} aria-hidden={true}>
-              {getUniquePistetyypit(hakukohde).map((valintatapajonoTyyppi, index) => (
-                <Typography
-                  key={valintatapajonoTyyppi || `vt-${index}`}
-                  className={classes.pistetyyppiText}
-                  sx={{ fontSize: '0.875rem' }}>
-                  <Box
-                    component="span"
-                    className={classes.pistetyyppiBox}
-                    sx={{
-                      justifyContent: 'center',
-                      width: '12px',
-                      height: '12px',
-                      marginLeft: '24px',
-                      marginRight: '6px',
-                      verticalAlign: 'middle',
-                      display: 'inline-block',
-                      backgroundColor: getStyleByPistetyyppi(valintatapajonoTyyppi),
-                    }}
-                  />
-                  {isLukio
-                    ? getLukioPisteText(valintatapajonoTyyppi, t)
-                    : t('pistelaskuri.graafi.alin-pisteet') +
-                      getPistetyyppiText(valintatapajonoTyyppi, t)}
-                </Typography>
-              ))}
+      {pistehistoriaKuvaajanAikavalilla.length > 0 ? (
+        <Box>
+          <PisteGraafi
+            hakukohde={hakukohde}
+            tulos={calculatedTulos}
+            isLukio={isLukio}
+            isTodistusvalinta={isTodistusvalinta}
+          />
+          <Box className={classes.legend} aria-hidden={true}>
+            {getUniquePistetyypit(hakukohde).map((valintatapajonoTyyppi, index) => (
+              <Typography
+                key={valintatapajonoTyyppi || `vt-${index}`}
+                className={classes.pistetyyppiText}
+                sx={{ fontSize: '0.875rem' }}>
+                <Box
+                  component="span"
+                  className={classes.pistetyyppiBox}
+                  sx={{
+                    justifyContent: 'center',
+                    width: '12px',
+                    height: '12px',
+                    marginLeft: '24px',
+                    marginRight: '6px',
+                    verticalAlign: 'middle',
+                    display: 'inline-block',
+                    backgroundColor: getStyleByPistetyyppi(valintatapajonoTyyppi),
+                  }}
+                />
+                {isLukio
+                  ? getLukioPisteText(valintatapajonoTyyppi, t)
+                  : t('pistelaskuri.graafi.alin-pisteet') +
+                    getPistetyyppiText(valintatapajonoTyyppi, t)}
+              </Typography>
+            ))}
 
-              {tulos && (
-                <Typography sx={{ fontSize: '0.875rem' }}>
-                  <Box
-                    component="span"
-                    sx={{
-                      width: '19px',
-                      height: 0,
-                      border: `3px solid ${colors.sunglow}`,
-                      marginLeft: '25px',
-                      marginRight: '12px',
-                      verticalAlign: 'middle',
-                      display: 'inline-block',
-                    }}
-                  />
-                  {t(
-                    isLukio
-                      ? 'pistelaskuri.graafi.keskiarvosi'
-                      : 'pistelaskuri.graafi.pisteesi'
-                  )}
-                </Typography>
-              )}
-            </Box>
-            <AccessibleGraafi
-              isLukio={isLukio}
-              tulos={calculatedTulos}
-              hakukohde={hakukohde}
-            />
+            {tulos && (
+              <Typography sx={{ fontSize: '0.875rem' }}>
+                <Box
+                  component="span"
+                  sx={{
+                    width: '19px',
+                    height: 0,
+                    border: `3px solid ${colors.sunglow}`,
+                    marginLeft: '25px',
+                    marginRight: '12px',
+                    verticalAlign: 'middle',
+                    display: 'inline-block',
+                  }}
+                />
+                {t(
+                  isLukio
+                    ? 'pistelaskuri.graafi.keskiarvosi'
+                    : 'pistelaskuri.graafi.pisteesi'
+                )}
+              </Typography>
+            )}
           </Box>
-        )}
-      {!hakukohde?.metadata?.pistehistoria ||
-        (hakukohde?.metadata?.pistehistoria?.length < 1 && (
-          <Typography variant="body1" sx={{ fontWeight: 600, margin: '1rem 0' }}>
-            {t('pistelaskuri.graafi.ei-tuloksia')}
-          </Typography>
-        ))}
+          <AccessibleGraafi
+            isLukio={isLukio}
+            tulos={calculatedTulos}
+            hakukohde={hakukohde}
+          />
+        </Box>
+      ) : (
+        <Typography variant="body1" sx={{ fontWeight: 600, margin: '1rem 0' }}>
+          {t('pistelaskuri.graafi.ei-tuloksia')}
+        </Typography>
+      )}
       {hakukohde && hasPainokertoimia(hakukohde) && (
         <PainotetutArvosanat
           painotetutArvosanat={hakukohde.hakukohteenLinja?.painotetutArvosanat || []}
