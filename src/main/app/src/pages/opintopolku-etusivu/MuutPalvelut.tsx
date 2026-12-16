@@ -4,7 +4,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
-import { LINK_PAPER_SX } from '../common/utils';
+import { LINK_PAPER_SX, LINK_PAPER_ARROW_CLASS } from '../common/utils';
 import { SivuOsio } from '../common/types';
 
 // Muut palvelut -osio: kuusi valkoista laatikkoa, isoilla näytöillä kolme rivissä. Kuvake otsikon
@@ -35,26 +35,26 @@ export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) => (
             textAlign: 'left',
           }}>
           <MaterialIcon
+            className={LINK_PAPER_ARROW_CLASS}
             icon="arrow_forward"
             aria-hidden
             sx={{
               position: 'absolute',
               top: 30,
               right: 16,
-              color: ophColors.grey500,
             }}
           />
           {/* Oikea reunus jättää tilaa nuolelle */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, paddingRight: 4 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingRight: 4 }}>
             <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '40px' }} />
             <PaperHeading
-              color={ophColors.green2}
               fontWeight={400}
+              color={ophColors.green2}
               to={nosto.linkit?.[0]?.href}
               otsikko={nosto.otsikko}
             />
           </Box>
-          <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>
+          <OphTypography>{nosto.teksti}</OphTypography>
         </Paper>
       ))}
     </Box>

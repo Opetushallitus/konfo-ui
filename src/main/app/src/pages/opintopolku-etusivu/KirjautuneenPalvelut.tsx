@@ -21,6 +21,7 @@ export const KirjautuneenPalvelut = ({ osio }: { osio: SivuOsio }) => (
         }}>
         <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '38px' }} />
         <PaperHeading
+          fontSize="20px"
           color={ophColors.green2}
           to={nosto.linkit?.[0]?.href}
           otsikko={nosto.otsikko}

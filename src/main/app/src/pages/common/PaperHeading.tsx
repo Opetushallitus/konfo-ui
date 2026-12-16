@@ -14,7 +14,7 @@ export type PaperHeadingLinkProps = {
 // linkin nimeksi vain otsikon. Linkkikomponentin voi vaihtaa linkComponent-propilla.
 export const PaperHeading = ({
   color = 'inherit',
-  fontWeight = 600,
+  fontWeight = 400,
   fontSize = '18px',
   to,
   otsikko,

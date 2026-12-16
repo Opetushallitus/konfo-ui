@@ -5,7 +5,7 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SivuSection } from './SivuSection';
 import { PaperHeading } from './PaperHeading';
 import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
-import { LINK_PAPER_SX } from './utils';
+import { LINK_PAPER_ARROW_CLASS, LINK_PAPER_SX } from './utils';
 import { NostoType, SivuOsio } from './types';
 
 type BasicNostoProps = {
@@ -27,11 +27,6 @@ const BasicNosto = ({
         color: ophColors.grey900,
         overflow: 'hidden',
         gap: 0,
-        '&:hover': {
-          '.arrow_icon': {
-            color: ophColors.green2,
-          },
-        },
       }}>
       {nosto.kuvaUrl && (
         <Box
@@ -67,7 +62,7 @@ const BasicNosto = ({
           <MaterialIcon
             icon="arrow_forward"
             aria-hidden
-            className="arrow_icon"
+            className={LINK_PAPER_ARROW_CLASS}
             sx={{ color: ophColors.grey400, alignSelf: 'flex-start' }}
           />
         )}
