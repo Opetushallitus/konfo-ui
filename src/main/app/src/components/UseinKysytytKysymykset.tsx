@@ -63,7 +63,7 @@ export const UseinKysytytKysymykset = ({
               paddingBottom: 2,
               paddingTop: 1,
             }}>
-            <Sisalto content={faq.vastaus} />
+            <Sisalto content={faq.vastaus} embedsEnabled={false} />
           </AccordionDetails>
         </Accordion>
       ))}
