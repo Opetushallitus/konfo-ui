@@ -117,6 +117,20 @@ export const SideMenu = (props: {
   const modalContainerRef = useRef<HTMLDivElement>(null);
   const getModalContainer = useCallback(() => modalContainerRef.current, []);
 
+  // Estetään taustan vieritys sisällön päällä olevan valikon ollessa auki. Modalin oma
+  // vierityksen esto ei toimi, koska se kohdistuu Modalin containeriin eikä bodyyn.
+  const isOverlayOpen = isMenuOverlay && Boolean(menuVisible);
+  useEffect(() => {
+    if (!isOverlayOpen) {
+      return;
+    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOverlayOpen]);
+
   // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
   const closeOverlayMenu = () => {
     if (isMenuOverlay) {
@@ -189,13 +203,15 @@ export const SideMenu = (props: {
       <StyledDrawer
         id="side-menu"
         open={menuVisible}
-        // Pienillä näytöillä valikko on sisällön päällä (temporary): Modal tuo taustan,
-        // vierityksen eston ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
+        // Pienillä näytöillä valikko on sisällön päällä (temporary): Modal tuo taustan
+        // ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
         variant={isMenuOverlay ? 'temporary' : 'persistent'}
         onClose={closeMenu}
         ModalProps={{
           keepMounted: true,
           container: getModalContainer,
+          // Vierityksen esto tehdään bodyyn yllä (Modal estäisi vain containerin vierityksen)
+          disableScrollLock: true,
           // Header fokusoi hakukentän valikon avautuessa
           disableAutoFocus: true,
           // Fokusta ei lukita valikkoon, jotta näppäimistöllä pääsee headeriin

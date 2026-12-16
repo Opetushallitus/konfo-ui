@@ -12,7 +12,7 @@ const Main = styled('main')({
 
 // Sivun pääsisältö (<main>). Jokainen sivupohja (layout) renderöi tämän ja footerin itse, jotta
 // sivupohjat voivat asetella sisällön ja footerin eri tavoin.
-// Sisällön päälle avautuva sivuvalikko (Modal) estää taustan vierityksen, joten sisällön asettelua
+// Sisällön päälle avautuva sivuvalikko (SideMenu) estää taustan vierityksen, joten sisällön asettelua
 // ei tarvitse muuttaa valikon ollessa auki.
 export const MainContent = ({ children }: React.PropsWithChildren) => (
   <Main id="app-main-content">{children}</Main>
