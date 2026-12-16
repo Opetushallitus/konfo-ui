@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import {
+  Backdrop,
   Drawer,
   drawerClasses,
   InputBase,
@@ -41,15 +42,7 @@ const StyledDrawer = styled(Drawer, {
   shouldForwardProp: (prop) => prop !== 'isMenuOverlay',
 })<{ isMenuOverlay: boolean }>(({ theme, isMenuOverlay }) => ({
   ...(isMenuOverlay
-    ? {
-        // Temporary-tilassa juuri on koko näytön Modal, joka renderöidään headerin sisään.
-        // Aloitetaan se headerin alapuolelta, jotta headerin painikkeet toimivat valikon ollessa auki.
-        top: getHeaderHeight(theme),
-        '& .MuiBackdrop-root': {
-          top: getHeaderHeight(theme),
-          backgroundColor: 'rgba(0, 0, 0, 0.2)',
-        },
-      }
+    ? {}
     : {
         width: SIDEMENU_WIDTH,
         flexShrink: 0,
@@ -62,6 +55,14 @@ const StyledDrawer = styled(Drawer, {
     width: isMenuOverlay ? '100%' : SIDEMENU_WIDTH,
     maxWidth: SIDEMENU_WIDTH,
   },
+}));
+
+// Sisällön päällä olevan valikon tausta. Alkaa headerin alapuolelta, jotta headerin painikkeet
+// ovat käytettävissä valikon ollessa auki.
+const MenuBackdrop = styled(Backdrop)(({ theme }) => ({
+  top: getHeaderHeight(theme),
+  zIndex: theme.zIndex.drawer - 1,
+  backgroundColor: 'rgba(0, 0, 0, 0.2)',
 }));
 
 const SearchForm = styled('form')(({ theme }) => ({
@@ -107,18 +108,18 @@ export const SideMenu = (props: {
   isMenuOverlay: boolean;
   closeMenu: () => void;
   searchRef: React.RefObject<HTMLInputElement | null>;
+  menuButtonRef: React.RefObject<HTMLButtonElement | null>;
 }) => {
-  const { menuVisible, isMenuOverlay, closeMenu, searchRef } = props;
+  const { menuVisible, isMenuOverlay, closeMenu, searchRef, menuButtonRef } = props;
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const shortcutLinks = useNavigationShortcuts('sidemenu');
   const { pathname } = useLocation();
 
-  const modalContainerRef = useRef<HTMLDivElement>(null);
-  const getModalContainer = useCallback(() => modalContainerRef.current, []);
-
-  // Estetään taustan vieritys sisällön päällä olevan valikon ollessa auki. Modalin oma
-  // vierityksen esto ei toimi, koska se kohdistuu Modalin containeriin eikä bodyyn.
+  // Sisällön päällä oleva valikko ei ole MUI:n Modal (temporary-Drawer), koska Modalin fokuslukko
+  // kierrättäisi fokusta vain valikon sisällä eikä headeriin pääsisi näppäimistöllä. Sen sijaan
+  // App asettaa sisällön inert-tilaan valikon ollessa auki, jolloin fokus kiertää luontevasti
+  // headerin ja valikon välillä. Taustan vierityksen esto ja Esc-sulkeminen tehdään tässä.
   const isOverlayOpen = isMenuOverlay && Boolean(menuVisible);
   useEffect(() => {
     if (!isOverlayOpen) {
@@ -126,10 +127,18 @@ export const SideMenu = (props: {
     }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        closeMenu();
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOverlayOpen]);
+  }, [isOverlayOpen, closeMenu, menuButtonRef]);
 
   // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
   const closeOverlayMenu = () => {
@@ -195,29 +204,14 @@ export const SideMenu = (props: {
 
   return (
     <WithOphTheme>
-      {/* Temporary-valikon Modal renderöidään tähän eikä bodyyn. Näin valikko on DOM- ja
-          tab-järjestyksessä heti valikkonapin jälkeen, eikä Modal piilota headeria
-          ruudunlukijoilta (aria-hidden asetetaan vain containerin muille lapsille). Elementin
-          on oltava Drawerin edellä, jotta ref on asetettu ennen kuin Portal lukee sen. */}
-      <div ref={modalContainerRef} />
+      {isMenuOverlay && <MenuBackdrop open={isOverlayOpen} onClick={closeMenu} />}
+      {/* Valikko renderöidään headerin sisään heti valikkonapin jälkeen, joten se on
+          DOM- ja tab-järjestyksessä napin perässä. Pienillä näytöillä valikko on sisällön
+          päällä, muuten se siirtää sisältöä. */}
       <StyledDrawer
         id="side-menu"
         open={menuVisible}
-        // Pienillä näytöillä valikko on sisällön päällä (temporary): Modal tuo taustan
-        // ja Esc-sulkemisen. Muuten valikko siirtää sisältöä.
-        variant={isMenuOverlay ? 'temporary' : 'persistent'}
-        onClose={closeMenu}
-        ModalProps={{
-          keepMounted: true,
-          container: getModalContainer,
-          // Vierityksen esto tehdään bodyyn yllä (Modal estäisi vain containerin vierityksen)
-          disableScrollLock: true,
-          // Header fokusoi hakukentän valikon avautuessa
-          disableAutoFocus: true,
-          // Fokusta ei lukita valikkoon, jotta näppäimistöllä pääsee headeriin
-          // (esim. valikon sulkunappiin ja kielivalintaan) valikon ollessa auki
-          disableEnforceFocus: true,
-        }}
+        variant="persistent"
         anchor="left"
         isMenuOverlay={isMenuOverlay}>
         <Stack gap={3}>

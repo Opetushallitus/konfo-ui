@@ -145,6 +145,7 @@ export const Header = ({
 
   const OpintopolkuHeaderLogo = getOpintopolkuHeaderLogo();
   const searchRef = useRef<HTMLInputElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     if (isOpen) {
       searchRef.current?.focus();
@@ -158,8 +159,8 @@ export const Header = ({
           <IconButton
             color="inherit"
             aria-label={t('avaa-sulje-valikko')}
+            ref={menuButtonRef}
             aria-expanded={isOpen}
-            aria-haspopup="true"
             aria-controls="side-menu"
             onClick={toggleMenu}
             edge="start"
@@ -176,6 +177,7 @@ export const Header = ({
               menuVisible={menuVisible}
               closeMenu={closeMenu}
               searchRef={searchRef}
+              menuButtonRef={menuButtonRef}
             />
           </Box>
           <Link

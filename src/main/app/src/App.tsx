@@ -129,6 +129,10 @@ export const App = () => {
   const isAtEtusivu = useIsAtEtusivu();
   const isFetching = useIsFetching();
   const [sideMenuKey, setSideMenuKey] = useState(1);
+  // Sisällön päällä olevan valikon ollessa auki valikon peittämä sisältö on inert: sitä ei voi
+  // fokusoida eikä klikata, ja se on piilotettu ruudunlukijoilta. Näppäimistöfokus kiertää siis
+  // vain headerin ja valikon välillä.
+  const isMenuOverlayOpen = isNotFullHD && menuVisible;
 
   const focusRef = useRef<HTMLSpanElement>(null);
   const previousPathnameRef = useRef<string>(null);
@@ -171,7 +175,7 @@ export const App = () => {
   return (
     <div>
       <span style={visuallyHidden} id="focus-reset-target" tabIndex={-1} ref={focusRef} />
-      <SkipToContent />
+      <SkipToContent inert={isMenuOverlayOpen} />
       <CssBaseline />
       <Draft />
       <CookieModal />
@@ -186,7 +190,10 @@ export const App = () => {
           closeMenu={closeMenu}
           sideMenuKey={sideMenuKey}
         />
-        <ContentColumn isMenuOverlay={isNotFullHD} menuVisible={menuVisible}>
+        <ContentColumn
+          isMenuOverlay={isNotFullHD}
+          menuVisible={menuVisible}
+          inert={isMenuOverlayOpen}>
           <MatomoTracker />
           {/* Sivupohja (DefaultLayout tai Etusivu) renderöi pääsisällön (<main>) ja footerin */}
           <Outlet />

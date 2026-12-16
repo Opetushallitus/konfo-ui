@@ -23,7 +23,11 @@ const SkipLink = styled(Link)({
   },
 });
 
-export const SkipToContent = () => {
+export const SkipToContent = ({ inert }: { inert?: boolean }) => {
   const { t } = useTranslation();
-  return <SkipLink href="#app-main-content">{t('siirry-sisaltoon')}</SkipLink>;
+  return (
+    <SkipLink href="#app-main-content" inert={inert}>
+      {t('siirry-sisaltoon')}
+    </SkipLink>
+  );
 };
