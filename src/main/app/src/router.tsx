@@ -14,7 +14,7 @@ import { KonfoEtusivu } from '#/src/components/KonfoEtusivu';
 import { HakuLabel } from '#/src/components/haku/HakuLabel';
 import { HakuPage } from '#/src/components/haku/HakuPage';
 import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
-import { KielitutkinnotPage } from '#/src/components/kielitutkinnot/KielitutkinnotPage';
+import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
 import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
@@ -26,8 +26,8 @@ import { SuosikitPage } from '#/src/components/SuosikitPage';
 import { SuosikitVertailuPage } from '#/src/components/SuosikitVertailuPage';
 import { ToteutusPage } from '#/src/components/toteutus/ToteutusPage';
 import { TranslatedRoute } from '#/src/components/TranslatedRoute';
-import { OpintopolkuEtusivu } from '#/src/components/opintopolku-etusivu/OpintopolkuEtusivu';
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
+import { OpintopolkuEtusivu } from '#/src/pages/opintopolku-etusivu/OpintopolkuEtusivu';
+import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
 import {
   ValintaperustePage,
   ValintaperustePreviewPage,
@@ -41,7 +41,7 @@ import {
   setKeyword,
   urlParamsChanged,
 } from '#/src/store/reducers/hakutulosSlice';
-import { TutuLaskeutumissivu } from '#/src/components/tutu-laskeutumissivu/TutuLaskeutumissivu';
+import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
 
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
 

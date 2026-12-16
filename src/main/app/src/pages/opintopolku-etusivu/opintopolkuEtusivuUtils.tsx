@@ -5,8 +5,8 @@ import { Box } from '@mui/material';
 import { OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { SmartLink } from '#/src/components/common/SmartLink';
-import { PAPER_LINK_CLASS } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { PAPER_LINK_CLASS } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
+import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 
 // Etusivun osio otsikkoineen. Osiota ei näytetä, jos siinä ei ole nostoja.

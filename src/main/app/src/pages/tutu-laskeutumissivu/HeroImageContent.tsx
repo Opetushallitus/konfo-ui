@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { styled } from '#/src/theme';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
-import { WithSideMargins } from '../WithSideMargins';
+import { WithSideMargins } from '#/src/components/WithSideMargins';
 
 const HERO_MAX_WIDTH = 1700;
 

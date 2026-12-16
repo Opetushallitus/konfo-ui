@@ -1,12 +1,12 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { EtusivuHaku } from '#/src/components/opintopolku-etusivu/EtusivuHaku';
-import { HeroImageContent } from '#/src/components/opintopolku-etusivu/HeroImageContent';
-import { KirjautuneenPalvelut } from '#/src/components/opintopolku-etusivu/KirjautuneenPalvelut';
-import { Koulutustieto } from '#/src/components/opintopolku-etusivu/Koulutustieto';
-import { MuutPalvelut } from '#/src/components/opintopolku-etusivu/MuutPalvelut';
-import { useOpintopolkuEtusivuData } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
+import { HeroImageContent } from '#/src/pages/opintopolku-etusivu/HeroImageContent';
+import { KirjautuneenPalvelut } from '#/src/pages/opintopolku-etusivu/KirjautuneenPalvelut';
+import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
+import { MuutPalvelut } from '#/src/pages/opintopolku-etusivu/MuutPalvelut';
+import { useOpintopolkuEtusivuData } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 
 export const OpintopolkuEtusivu = () => {

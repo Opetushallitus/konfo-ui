@@ -2,12 +2,12 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { LINK_PAPER_SX } from '#/src/components/opintopolku-etusivu/linkPaperStyles';
+import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
   EtusivuSection,
   PaperHeading,
-} from '#/src/components/opintopolku-etusivu/opintopolkuEtusivuUtils';
-import { EtusivuOsio } from '#/src/components/opintopolku-etusivu/useOpintopolkuEtusivuData';
+} from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
+import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 
 // Muut palvelut -osio: kuusi valkoista laatikkoa, isoilla näytöillä kolme rivissä. Kuvake otsikon
 // vasemmalla puolella ja sisältö tasattu vasemmalle.

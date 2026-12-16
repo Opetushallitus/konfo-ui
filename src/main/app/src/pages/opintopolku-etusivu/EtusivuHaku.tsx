@@ -15,7 +15,7 @@ import {
   RajaimetPopover,
 } from '#/src/components/haku/RajaimetPopover';
 import { styled } from '#/src/theme';
-import { PageSectionHeading } from '../PageSectionHeading';
+import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 
 // Hakukenttä oph-design-systemin oletustyyleillä. Rajaa-painike (ja kapeilla näytöillä
 // hakupainike) on kentän sisällä Autocompleten tyhjennyspainikkeen jälkeen.
