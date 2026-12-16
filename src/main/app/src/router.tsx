@@ -112,11 +112,6 @@ const routes: Array<RouteObject> = [
                 path: 'tutkintojen-tunnustaminen',
                 element: <TutuLaskeutumissivu />,
               },
-            ],
-          },
-          {
-            element: ophThemeLayout,
-            children: [
               {
                 path: 'tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
                 element: <TutuOpas />,
