@@ -3,7 +3,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SivuSection } from './SivuSection';
-import { PaperHeading } from './PaperHeading';
+import { NostoHeading } from './NostoHeading';
 import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
 import { LINK_PAPER_ARROW_CLASS, LINK_PAPER_SX } from './utils';
 import { NostoType, SivuOsio } from './types';
@@ -45,7 +45,7 @@ const BasicNosto = ({
           padding: 2,
           paddingBottom: 3,
         }}>
-        <PaperHeading
+        <NostoHeading
           color={ophColors.green2}
           fontSize="20px"
           fontWeight={400}

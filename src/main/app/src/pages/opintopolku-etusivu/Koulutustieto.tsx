@@ -5,7 +5,7 @@ import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
 import { SivuSection } from '../common/SivuSection';
-import { PaperHeading } from '../common/PaperHeading';
+import { NostoHeading } from '../common/NostoHeading';
 import { LINK_PAPER_SX } from '../common/utils';
 import { SivuOsio } from '../common/types';
 
@@ -103,7 +103,7 @@ export const Koulutustieto = ({ osio }: { osio: SivuOsio }) => (
             {nosto.kuvaUrl && (
               <InlineSvgIcon src={nosto.kuvaUrl} aria-hidden sx={{ fontSize: '64px' }} />
             )}
-            <PaperHeading
+            <NostoHeading
               fontSize="20px"
               to={singleNostoLink?.href}
               otsikko={nosto.otsikko}
