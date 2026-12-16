@@ -34,6 +34,7 @@ import {
   TypeLinkki,
   TypeFaq,
 } from './contentful';
+import { TypeUseinKysytytKysymyksetOsio } from './contentful/TypeUseinKysytytKysymyksetOsio';
 
 export type CommonContentfulFields = {
   id: string;
@@ -126,6 +127,9 @@ export type ContentfulTutkintojenTunnustaminenLaskeutumissivu = ContentfulItem<
 export type ContentfulNosto = ContentfulItem<TypeNosto<Mod, ''>>;
 export type ContentfulLinkki = ContentfulItem<TypeLinkki<Mod, ''>>;
 export type ContentfulFaq = ContentfulItem<TypeFaq<Mod, ''>>;
+export type ContentfulUseinKysytytKysymyksetOsio = ContentfulItem<
+  TypeUseinKysytytKysymyksetOsio<Mod, ''>
+>;
 
 export type CfRecord<T> = Record<string, T>;
 
@@ -155,6 +159,7 @@ export type ContentfulData = {
   linkki: CfRecord<ContentfulLinkki>;
   faq: CfRecord<ContentfulFaq>;
   tutkintojenTunnustaminenLaskeutumissivu: CfRecord<ContentfulTutkintojenTunnustaminenLaskeutumissivu>;
+  useinKysytytKysymyksetOsio: CfRecord<ContentfulUseinKysytytKysymyksetOsio>;
 };
 
 type ContentTypeId = keyof ContentfulData;

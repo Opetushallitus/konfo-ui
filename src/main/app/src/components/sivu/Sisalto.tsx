@@ -11,6 +11,8 @@ import { styled } from '#/src/theme';
 import { Accordion, Summary } from './Accordion';
 import { LinkOrYoutube } from './LinkOrYoutube';
 import { EmbeddedHakutulosBox } from '../haku/EmbeddedHakutulosBox';
+import { Kysymykset } from '#/src/common/UseinKysytytKysymykset';
+import { isEmpty } from 'lodash-es';
 
 const isBlank = (str?: string) => {
   return !str || /^\s*$/.test(str);
@@ -22,6 +24,33 @@ const StyledMarkdown = styled(Markdown)({
     outlineOffset: '4px',
   },
 });
+
+const EmbeddedUseinKysytytKysymykset = ({
+  contentful_id,
+}: {
+  contentful_id?: string;
+}) => {
+  const { data } = useContentful();
+  const ukkOsioData = data?.useinKysytytKysymyksetOsio;
+  const ukkOsio = contentful_id ? ukkOsioData[contentful_id] : undefined;
+  const useinKysytytKysymyksetRefs = ukkOsio?.useinKysytytKysymykset;
+
+  const useinKysytytKysymykset = useinKysytytKysymyksetRefs?.flatMap((ref) => {
+    const faq = data.faq[ref?.id ?? ''];
+    return faq ? [{ id: faq.id, kysymys: faq.question, vastaus: faq.answer }] : [];
+  });
+
+  return (
+    <>
+      {useinKysytytKysymykset && !isEmpty(useinKysytytKysymykset) ? (
+        <Kysymykset
+          kysymykset={useinKysytytKysymykset}
+          sx={{ marginBottom: 3, marginTop: 3 }}
+        />
+      ) : null}
+    </>
+  );
+};
 
 // Markdownissa tällainen:
 // <sivu slug="sivun-url-tunniste">Kuvaava linkin teksti</sivu>
@@ -110,6 +139,9 @@ export const Sisalto = ({
           },
           koulutushaku: {
             component: EmbeddedHakutulosBox,
+          },
+          'ukk-list': {
+            component: EmbeddedUseinKysytytKysymykset,
           },
         },
       }}>
