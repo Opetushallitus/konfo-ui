@@ -9,7 +9,7 @@ import {
   Stack,
 } from '@mui/material';
 import { OphButton, ophColors } from '@opetushallitus/oph-design-system';
-import { includes, last } from 'lodash-es';
+import { last } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
 import {
   NavigationType,
@@ -37,7 +37,7 @@ import { ContentfulLink, ContentfulValikko } from '#/src/types/ContentfulTypes';
 import { TextButtonLink } from './TextButtonLink';
 
 const StyledDrawer = styled(Drawer, {
-  shouldForwardProp: (prop) => !includes(['isMenuOverlay'], prop),
+  shouldForwardProp: (prop) => prop !== 'isMenuOverlay',
 })<{ isMenuOverlay: boolean }>(({ theme, isMenuOverlay }) => ({
   ...(isMenuOverlay
     ? {
@@ -221,7 +221,7 @@ export const SideMenu = (props: {
 
           <Box
             sx={{
-              display: { xs: 'flex', sm: 'none' },
+              display: 'flex',
               flexDirection: 'column',
               alignItems: 'flex-start',
               gap: 0.5,

@@ -6,6 +6,7 @@ import { SuosikitIcon } from '#/src/components/common/SuosikitIcon';
 import { TextButtonLinkProps } from '#/src/components/common/TextButtonLink';
 import { useSuosikitCount } from '#/src/hooks/useSuosikitSelection';
 import { isTruthy } from '../tools/utils';
+import { ophColors } from '@opetushallitus/oph-design-system';
 
 type ShortcutLink = Pick<
   TextButtonLinkProps,
@@ -24,7 +25,9 @@ export const useNavigationShortcuts = (
   return [
     suosikitCount > 0 && {
       href: 'suosikit',
-      startIcon: <SuosikitIcon />,
+      startIcon: (
+        <SuosikitIcon badgeColor={inSidemenu ? ophColors.green2 : ophColors.green1} />
+      ),
       children: t('suosikit.otsikko'),
     },
     {
@@ -34,7 +37,7 @@ export const useNavigationShortcuts = (
       children: t('oma-opintopolku'),
     },
     inSidemenu && {
-      href: '/konfo/haku',
+      href: 'haku',
       startIcon: <MaterialIcon icon="school" variant="outlined" />,
       children: t('koulutukset-ja-oppilaitokset'),
     },
