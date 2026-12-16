@@ -29,6 +29,7 @@ export const PageSection = ({ heading, headingProps, children, ...props }: Props
       <Typography
         id={id}
         variant="h2"
+        margin={0}
         sx={{ textAlign: 'center' }}
         {...(headingProps ?? {})}>
         {heading}

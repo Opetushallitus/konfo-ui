@@ -93,7 +93,7 @@ export const ToteutuksenYhteystiedot = ({
           alignItems="center">
           {filtered.map((oppilaitos: any) => (
             <React.Fragment key={oppilaitos.oid}>
-              <Typography variant="h2">
+              <Typography margin={0} variant="h2">
                 {t('oppilaitos.tietoa-oppilaitoksesta')}
               </Typography>
               <Spacer />
