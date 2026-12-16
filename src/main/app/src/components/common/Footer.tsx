@@ -82,7 +82,9 @@ const StyledOphIcon = styled('img')({
   padding: '0 24px',
 });
 
-const StyledMarkdownContainer = styled('div')<{ fontSize?: string }>(({ fontSize }) => ({
+const StyledMarkdownContainer = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'fontSize',
+})<{ fontSize?: string }>(({ fontSize }) => ({
   fontSize,
   marginTop: 0,
 }));
