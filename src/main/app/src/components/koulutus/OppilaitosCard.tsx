@@ -17,7 +17,9 @@ const classes = {
   heading: `${PREFIX}-heading`,
 };
 
-const StyledGrid = styled(Grid)<StylesProps>(({ tyyppi }) => ({
+const StyledGrid = styled(Grid, {
+  shouldForwardProp: (prop) => prop !== 'tyyppi',
+})<StylesProps>(({ tyyppi }) => ({
   [`& .${classes.content}`]: {
     width: 'unset',
     margin: '12px',

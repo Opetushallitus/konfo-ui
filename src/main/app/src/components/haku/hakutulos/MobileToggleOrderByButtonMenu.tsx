@@ -8,7 +8,9 @@ import { styled } from '#/src/theme';
 
 import { useSearchSortOrder } from '../hakutulosHooks';
 
-const SortOrderButton = styled(Button)<{ isActive: boolean }>(({ isActive }) => ({
+const SortOrderButton = styled(Button, {
+  shouldForwardProp: (prop) => prop !== 'isActive',
+})<{ isActive: boolean }>(({ isActive }) => ({
   backgroundColor: colors.white,
   color: colors.brandGreen,
   fontSize: 14,
