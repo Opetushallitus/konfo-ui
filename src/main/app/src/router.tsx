@@ -74,7 +74,6 @@ const routes: Array<RouteObject> = [
         path: ':lng?',
         element: <TranslatedRoute />,
         children: [
-          // Uusi etusivu ja kielitutkintojen sivu: oph-design-systemin teema, ei palveluita ja sisältö rajattu 1200px levyiseksi
           {
             element: (
               <OphThemeRoute>
