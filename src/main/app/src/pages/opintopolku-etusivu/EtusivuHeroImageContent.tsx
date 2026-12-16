@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { styled } from '#/src/theme';
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from '../common/utils';
+import { DEFAULT_PAGE_MAX_WIDTH } from '#/src/constants';
+
+const OPINTOPOLKU_ETUSIVU_MAX_WIDTH = DEFAULT_PAGE_MAX_WIDTH;
 
 // Ison näytön kuvassa on kaareva alareuna, sen alla raita ja valkoista tilaa. Sivun sisältö
 // nostetaan näin paljon kuvan alaosan päälle, jotta se alkaa suunnilleen kaaren alta. Prosentit
@@ -20,7 +22,7 @@ const TEXT_TOP_SLOPE =
   TEXT_TOP_MAX_PX / (OPINTOPOLKU_ETUSIVU_MAX_WIDTH - TEXT_TOP_ZERO_WIDTH);
 const TEXT_TOP_MARGIN = `clamp(0px, calc((100cqw - ${TEXT_TOP_ZERO_WIDTH}px) * ${TEXT_TOP_SLOPE.toFixed(4)}), ${TEXT_TOP_MAX_PX}px)`;
 
-// Teeman (OphThemeRoute) h1Frontpage-variantin mobiilikoko ja riviväli, joiden avulla
+// Teeman h1Frontpage-variantin mobiilikoko ja riviväli, joiden avulla
 // mobiilissa lasketaan, kuinka paljon otsikkoa nostetaan kuvan päälle
 const TITLE_LINE_HEIGHT = 1.1;
 const MOBILE_TITLE_FONT_SIZE = '36px';

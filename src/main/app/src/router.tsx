@@ -7,9 +7,8 @@ import {
 } from 'react-router-dom';
 
 import { App } from '#/src/App';
-import { colors } from '#/src/colors';
 import { DefaultLayout } from '#/src/components/common/DefaultLayout';
-import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
+import { WithOphTheme } from '#/src/components/common/WithOphTheme';
 import { SubpageSearch } from '#/src/components/haku/SubpageSearch';
 import { HakuPage } from '#/src/components/haku/HakuPage';
 import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
@@ -41,7 +40,7 @@ import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeu
 
 import { KONFO_BASE_PATH } from '#/src/tools/paths';
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
-import { OPINTOPOLKU_ETUSIVU_MAX_WIDTH } from './pages/common/utils';
+import { DEFAULT_PAGE_MAX_WIDTH } from './constants';
 
 // Ajetaan aina kun etusivulle navigoidaan (myös selaimen takaisin/eteenpäin-napeilla),
 // eli hakutulosvalinnat ovat tyhjät ennen kuin sivu renderöityy - ei vaadi erillistä efektiä.
@@ -59,15 +58,11 @@ const syncHakuParamsLoader = ({ request, params }: LoaderFunctionArgs) => {
   return null;
 };
 
-// Opintopolun etusivun ja laskeutumissivujen yhteinen ulkoasu
-const opintopolkuLayout = (
-  <OphThemeRoute>
-    <DefaultLayout
-      contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-      pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-      backgroundColor={colors.backgroundGrey}
-    />
-  </OphThemeRoute>
+// Uuuta teemaa käyttävien sivujen yhteinen ulkoasu
+const ophThemeLayout = (
+  <WithOphTheme>
+    <DefaultLayout />
+  </WithOphTheme>
 );
 
 const routes: Array<RouteObject> = [
@@ -84,7 +79,7 @@ const routes: Array<RouteObject> = [
         element: <TranslatedRoute />,
         children: [
           {
-            element: opintopolkuLayout,
+            element: ophThemeLayout,
             children: [
               {
                 index: true,
@@ -102,7 +97,7 @@ const routes: Array<RouteObject> = [
         children: [
           // Laskeutumissivut käyttävät etusivun ulkoasua, mutta ovat konfo-polun alla
           {
-            element: opintopolkuLayout,
+            element: ophThemeLayout,
             children: [
               {
                 index: true,
@@ -120,14 +115,7 @@ const routes: Array<RouteObject> = [
             ],
           },
           {
-            element: (
-              <OphThemeRoute>
-                <DefaultLayout
-                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                  pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
-                />
-              </OphThemeRoute>
-            ),
+            element: ophThemeLayout,
             children: [
               {
                 path: 'tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
@@ -136,16 +124,14 @@ const routes: Array<RouteObject> = [
             ],
           },
           {
-            element: <DefaultLayout />,
+            element: <DefaultLayout contentMaxWidth={DEFAULT_PAGE_MAX_WIDTH} />,
             children: [
               { path: 'sisaltohaku', element: <Sisaltohaku /> },
               { path: 'ohjaava-haku', element: <OhjaavaHakuPage /> },
               {
                 element: (
                   <>
-                    <div style={{ margin: 'auto', maxWidth: '1600px' }}>
-                      <SubpageSearch />
-                    </div>
+                    <SubpageSearch />
                     <Outlet />
                   </>
                 ),

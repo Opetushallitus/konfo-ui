@@ -271,7 +271,7 @@ const FilterCheckboxGroup = ({
           <IconButton
             size="small"
             // Fokusrengas määritellään tässä eikä teemassa, koska rajaimia käytetään myös
-            // oph-design-systemin teemaa käyttävillä sivuilla (OphThemeRoute), joissa sitä ei ole
+            // oph-design-systemin teemaa käyttävillä sivuilla, joissa sitä ei ole
             sx={{
               '&.Mui-focusVisible': { outline: 'none', boxShadow: focusRing.onLight },
             }}
