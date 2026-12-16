@@ -1,3 +1,4 @@
+import React, { useMemo } from 'react';
 import { Box, Grid, Stack } from '@mui/material';
 import Markdown from 'markdown-to-jsx/react';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +14,11 @@ import { getOne } from '#/src/tools/getOne';
 import { getLanguage } from '#/src/tools/localization';
 import { ophColors, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
 import { ContentfulData, ContentfulLink } from '#/src/types/ContentfulTypes';
-import { NostoType } from '#/src/pages/common/types';
-import { resolveNostot, toCompleteNosto } from '#/src/pages/common/contentfulDataUtils';
-import React from 'react';
+import {
+  resolveNostot,
+  toCompleteNosto,
+  toNostoWithTeksti,
+} from '#/src/pages/common/contentfulDataUtils';
 import { MaterialIcon } from './MaterialIcon';
 import { SmartLink } from './SmartLink';
 
@@ -39,44 +42,6 @@ const toLinkit = (
       };
     }) ?? []
   );
-};
-
-const toSingleNosto = (
-  data: ContentfulData,
-  id?: string,
-  contentfulData?: ContentfulData
-): NostoType => {
-  const nosto = contentfulData?.nosto[id ?? ''];
-  return {
-    id: nosto?.id ?? '',
-    otsikko: nosto?.otsikko ?? '',
-    teksti: nosto?.teksti,
-    tyyppi: nosto?.tyyppi,
-    linkit: nosto ? toLinkit(data, nosto.linkit) : [],
-  };
-};
-
-const toFooterContentData = (
-  data: ContentfulData,
-  assetUrl: (url?: string) => string | undefined
-): {
-  kuvaus: NostoType;
-  konfoLinkit: Array<Linkki>;
-  ulkoisetPalvelut: Array<NostoType>;
-  lopputekstit?: string;
-} => {
-  // Footereita on vain yksi
-  const { konfoLinkit, kuvaus, ulkoisetPalvelut, lopputekstit } =
-    getOne(data.footer) ?? {};
-
-  return {
-    kuvaus: toSingleNosto(data, kuvaus?.id, data),
-    konfoLinkit: toLinkit(data, konfoLinkit),
-    ulkoisetPalvelut: resolveNostot(data, ulkoisetPalvelut ?? []).map(
-      toCompleteNosto(data, assetUrl)
-    ),
-    lopputekstit,
-  };
 };
 
 // Välit paddingeina eikä marginaaleina, jotta taustavärit ulottuvat oikein: yläväli on
@@ -201,14 +166,32 @@ const LineWithLogo = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export const Footer = () => {
-  const { t } = useTranslation();
+const useFooterContentfulData = () => {
   const { data, assetUrl } = useContentful();
 
-  const { kuvaus, konfoLinkit, ulkoisetPalvelut, lopputekstit } = toFooterContentData(
-    data,
-    assetUrl
-  );
+  const footer = useMemo(() => {
+    const { konfoLinkit, kuvaus, ulkoisetPalvelut, lopputekstit } =
+      getOne(data.footer) ?? {};
+
+    const nosto = data.nosto[kuvaus?.id ?? ''];
+    return {
+      kuvaus: nosto ? toNostoWithTeksti(data, assetUrl)(nosto) : undefined,
+      konfoLinkit: toLinkit(data, konfoLinkit),
+      ulkoisetPalvelut: resolveNostot(data, ulkoisetPalvelut ?? []).map(
+        toCompleteNosto(data, assetUrl)
+      ),
+      lopputekstit,
+    };
+  }, [data, assetUrl]);
+
+  return { ...footer };
+};
+
+export const Footer = () => {
+  const { t } = useTranslation();
+
+  const { kuvaus, konfoLinkit, ulkoisetPalvelut, lopputekstit } =
+    useFooterContentfulData();
 
   return (
     <Root>
@@ -226,7 +209,7 @@ export const Footer = () => {
             <Grid container marginTop={3}>
               <Grid container size={{ xs: 12, md: 7 }}>
                 <Stack>
-                  <StyledMarkdown>{kuvaus.teksti ?? ''}</StyledMarkdown>
+                  <StyledMarkdown>{kuvaus?.teksti ?? ''}</StyledMarkdown>
                   {kuvaus?.linkit?.map((linkki: Linkki) => (
                     <FooterLink key={linkki.id} linkki={linkki} />
                   ))}
