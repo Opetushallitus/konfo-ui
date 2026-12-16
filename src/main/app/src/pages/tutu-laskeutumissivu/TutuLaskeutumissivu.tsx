@@ -4,7 +4,7 @@ import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
-import { Yhteystiedot } from './Yhteystiedot';
+import { Yhteystiedot } from '../common/Yhteystiedot';
 import { VideotOsio } from './VideotOsio';
 import { useMediaQuery } from '@mui/system';
 import { theme } from '#/src/theme';

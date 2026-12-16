@@ -40,6 +40,10 @@ export const useKielitutkinnotData = () => {
           return faq ? [{ id: faq.id, kysymys: faq.question, vastaus: faq.answer }] : [];
         }),
       },
+      yhteystiedot: {
+        otsikko: sivuData?.yhteystiedotOtsikko,
+        sisalto: sivuData?.yhteystiedotSisalto,
+      },
     };
   }, [data, assetUrl]);
 

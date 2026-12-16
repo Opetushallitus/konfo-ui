@@ -1,7 +1,7 @@
 import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 import { Box } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
-import { HorizontalLine } from '../common/HorizontalLine';
+import { HorizontalLine } from './HorizontalLine';
 
 export type YhteystiedotType = {
   otsikko?: string;
