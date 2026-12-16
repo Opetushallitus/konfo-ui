@@ -4,6 +4,7 @@ import { match } from 'ts-pattern';
 
 import { RAJAIN_TYPES, MAKSULLISUUSTYYPPI_RAJAIN } from '#/src/constants';
 import { getLanguage } from '#/src/tools/localization';
+import { konfoPath } from '#/src/tools/paths';
 import { sortArray } from '#/src/tools/utils';
 import { KonfoKoulutustyyppi, TODOType } from '#/src/types/common';
 
@@ -297,5 +298,5 @@ export const navigateToHaku =
   (_dispatch: TODOType, getState: TODOType) => {
     const state = getState();
     const url = getHakuUrl(state);
-    navigate('/' + getLanguage() + url);
+    navigate(konfoPath(getLanguage(), url));
   };

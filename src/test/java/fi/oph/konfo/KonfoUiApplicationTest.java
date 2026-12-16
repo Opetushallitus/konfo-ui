@@ -68,6 +68,7 @@ class KonfoUiApplicationTest {
   @ValueSource(
       strings = {
         "/konfo/",
+        "/konfo/fi",
         "/konfo/fi/",
         "/konfo/sv/haku",
         "/konfo/en/haku/tampere",
@@ -77,11 +78,26 @@ class KonfoUiApplicationTest {
         "/konfo/fi/hakukohde/1.2.246.562.20.00000000000000000001/valintaperuste",
         "/konfo/fi/sivu/tietoa-palvelusta",
         "/konfo/fi/omapolku/suosikit",
+        "/konfo/fi/suosikit/vertailu",
+        "/konfo/fi/ohjaava-haku",
+        "/konfo/fi/oppilaitososa/1.2.246.562.10.00000000002",
+        "/konfo/fi/valintaperuste/00000000-0000-0000-0000-000000000001",
+        // Tuntemattomat sivut renderöivät frontendin NotFound-sivun
+        "/konfo/fi/olematon/polku",
+        "/konfo/olematon/polku",
+        // Kielettömät sivut, jotka frontend ohjaa kielipolkuun
+        "/konfo/haku",
+        "/konfo/haku/tampere",
+        "/konfo/koulutus/1.2.246.562.13.00000000000000000001",
+        "/konfo/sivu/tietoa-palvelusta",
+        "/konfo/hakukohde/1.2.246.562.20.00000000000000000001/valintaperuste",
       })
   void frontendRoutesServeIndexHtml(String path) throws Exception {
     HttpResponse<String> response = get(path);
 
     assertThat(response.statusCode()).isEqualTo(200);
+    assertThat(response.headers().firstValue("Content-Type"))
+        .hasValueSatisfying(contentType -> assertThat(contentType).startsWith("text/html"));
     assertThat(response.body()).contains(INDEX_MARKER);
   }
 
@@ -94,8 +110,8 @@ class KonfoUiApplicationTest {
   }
 
   @Test
-  void unknownPathFallsBackToIndexHtmlThroughErrorController() throws Exception {
-    HttpResponse<String> response = get("/konfo/fi/olematon/polku");
+  void missingAssetFallsBackToIndexHtmlWith404() throws Exception {
+    HttpResponse<String> response = get("/konfo/assets/olematon.js");
 
     assertThat(response.statusCode()).isEqualTo(404);
     assertThat(response.body()).contains(INDEX_MARKER);

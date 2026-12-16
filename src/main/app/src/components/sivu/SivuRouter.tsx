@@ -4,6 +4,7 @@ import { useParams, Navigate } from 'react-router-dom';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { useContentful } from '#/src/hooks/useContentful';
+import { konfoPath } from '#/src/tools/paths';
 import { resolveNewSlug } from '#/src/tools/slugUtils';
 
 import { Sivu } from './Sivu';
@@ -106,9 +107,10 @@ export const SivuRouter = () => {
     if (vanhatMaailmalleSivustoSlugs.includes(slug)) {
       return (
         <Navigate
-          to={`/${lngParam}/sivu/${
-            lngParam === 'sv' ? maailmalleSuljettuSlugSv : maailmalleSuljettuSlugFi
-          }`}
+          to={konfoPath(
+            lngParam,
+            `/sivu/${lngParam === 'sv' ? maailmalleSuljettuSlugSv : maailmalleSuljettuSlugFi}`
+          )}
           replace
         />
       );
@@ -123,7 +125,7 @@ export const SivuRouter = () => {
     } else {
       const newSlug = resolveNewSlug(slugsToIds, idInfo, lngParam);
       if (newSlug) {
-        return <Navigate to={`/${lngParam}/sivu/${newSlug}`} replace />;
+        return <Navigate to={konfoPath(lngParam, `/sivu/${newSlug}`)} replace />;
       }
     }
   }
