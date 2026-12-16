@@ -92,7 +92,7 @@ const StyledMarkdown = ({
   fontSize = '16px',
   underline = 'hover',
 }: {
-  children?: string | undefined;
+  children?: string;
   fontSize?: string;
   underline?: string;
 }) => {
@@ -229,21 +229,22 @@ export const Footer = () => {
                   <Box
                     component="img"
                     src={nosto.kuvaUrl}
+                    alt=""
                     sx={{
                       height: '100px',
                       objectFit: 'contain',
                       objectPosition: 'left',
                     }}
                   />
-                  <Stack marginTop={1} fontSize={'14px'}>
+                  <Stack marginTop={1} sx={{ fontSize: theme.typography.body2 }}>
                     {nosto.teksti && (
-                      <StyledMarkdown fontSize="14px" underline="always">
+                      <StyledMarkdown fontSize="inherit" underline="always">
                         {nosto.teksti ?? ''}
                       </StyledMarkdown>
                     )}
                     {nosto.linkit?.map((linkki: Linkki) => (
                       <OphLink
-                        sx={{ fontSize: '14px' }}
+                        sx={{ fontSize: 'inherit', marginTop: theme.spacing(0.5) }}
                         key={linkki.id}
                         iconVisible={false}
                         href={linkki.href}
