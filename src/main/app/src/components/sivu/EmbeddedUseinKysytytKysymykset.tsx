@@ -1,6 +1,18 @@
 import { useContentful } from '#/src/hooks/useContentful';
 
 import { UseinKysytytKysymykset } from '#/src/common/UseinKysytytKysymykset';
+import { toFaq } from '#/src/pages/common/contentfulDataUtils';
+import { ContentfulData } from '#/src/types/ContentfulTypes';
+
+const getUseinKysytytKysymykset = (data: ContentfulData, ukkOsioId?: string) => {
+  const useinKysytytKysymyksetOsioData = data.useinKysytytKysymyksetOsio;
+  const useinKysytytKysymyksetOsio = ukkOsioId
+    ? useinKysytytKysymyksetOsioData?.[ukkOsioId]
+    : undefined;
+  const useinKysytytKysymyksetRefs = useinKysytytKysymyksetOsio?.useinKysytytKysymykset;
+
+  return toFaq(data, useinKysytytKysymyksetRefs);
+};
 
 export const EmbeddedUseinKysytytKysymykset = ({
   ukk_osio_id,
@@ -8,23 +20,14 @@ export const EmbeddedUseinKysytytKysymykset = ({
   ukk_osio_id?: string;
 }) => {
   const { data } = useContentful();
-  const useinKysytytKysymyksetOsioData = data?.useinKysytytKysymyksetOsio;
-  const useinKysytytKysymyksetOsio = ukk_osio_id
-    ? useinKysytytKysymyksetOsioData[ukk_osio_id]
-    : undefined;
-  const useinKysytytKysymyksetRefs = useinKysytytKysymyksetOsio?.useinKysytytKysymykset;
-
-  const useinKysytytKysymykset = useinKysytytKysymyksetRefs?.flatMap((ref) => {
-    const faq = data.faq[ref?.id ?? ''];
-    return faq ? [{ id: faq.id, kysymys: faq.question, vastaus: faq.answer }] : [];
-  });
+  const useinKysytytKysymykset = getUseinKysytytKysymykset(data, ukk_osio_id);
 
   return (
     <>
       {useinKysytytKysymykset && useinKysytytKysymykset.length > 0 ? (
         <UseinKysytytKysymykset
           kysymykset={useinKysytytKysymykset}
-          sx={{ marginBottom: 3, marginTop: 3 }}
+          sx={{ marginBottom: 4, marginTop: 2 }}
         />
       ) : null}
     </>

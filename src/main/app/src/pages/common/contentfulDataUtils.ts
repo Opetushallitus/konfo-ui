@@ -1,5 +1,9 @@
 import { parseArrayField } from '#/src/tools/utils';
-import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
+import {
+  ContentfulData,
+  ContentfulLink,
+  ContentfulNosto,
+} from '#/src/types/ContentfulTypes';
 import { NostoType, SivuOsio, NostoRef } from '../common/types';
 
 // Ohitetaan viittaukset, joita vastaavaa nostoa ei löydy (esim. julkaisematon nosto)
@@ -68,3 +72,10 @@ export const toNostoOsio = (
   otsikko,
   nostot: resolveNostot(data, nostoRefs).map(toNosto(data, assetUrl)),
 });
+
+export const toFaq = (data: ContentfulData, ukkList?: Array<ContentfulLink>) =>
+  // Ohitetaan viittaukset, joita vastaavaa kysymystä ei löydy (esim. julkaisematon)
+  (ukkList ?? []).flatMap((ref) => {
+    const faq = data.faq[ref?.id ?? ''];
+    return faq ? [{ id: faq.id, kysymys: faq.question, vastaus: faq.answer }] : [];
+  });
