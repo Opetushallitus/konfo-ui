@@ -27,12 +27,12 @@ export const colors = {
   // grey400: '#CCCCCC', // TBA, Not used yet
   grey200: '#E6E6E6', // keyboard focus background
   grey50: '#F5F7F9', // Desktop background
+  backgroundGrey: '#FAFAFA',
   white: '#FFFFFF', // Content area bg, text on dark bg
 
   brightGreenBg: '#64bc46',
   lightGrayishGreenBg: '#e3ecdd', // Ohjaava haku
   darkerGrayishGreenBg: '#a5c291', // Ohjaava haku hover
-  pageBackgroundGray: '#FAFAFA', // Page background color
 };
 
 // NOTE: kts. speksi Invision -> Oppija styleguide -> Konfo-UI colors

@@ -4,6 +4,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Sisalto } from '#/src/components/sivu/Sisalto';
 import { LandingpageSection } from '../common/LandingpageSection';
+import { colors } from '#/src/colors';
 
 export type UseinKysyttyKysymys = {
   id: string;
@@ -30,7 +31,7 @@ export const UseinKysytytKysymykset = ({
             disableGutters
             elevation={0}
             sx={{
-              backgroundColor: ophColors.grey50,
+              backgroundColor: colors.backgroundGrey,
               color: ophColors.grey900,
               borderRadius: '4px',
               '&::before': { display: 'none' },
