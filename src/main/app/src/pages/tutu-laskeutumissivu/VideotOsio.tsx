@@ -1,11 +1,11 @@
 import { Box } from '@mui/material';
 
-import { EtusivuSection } from '#/src/pages/opintopolku-etusivu/opintopolkuEtusivuUtils';
 import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { Nostot } from '../common/NostoOsio';
+import { SivuSection } from '../common/SivuSection';
 
 export const VideotOsio = ({ osio }: { osio: EtusivuOsio }) => (
-  <EtusivuSection osio={osio}>
+  <SivuSection osio={osio}>
     <Box
       sx={{
         display: 'grid',
@@ -17,5 +17,5 @@ export const VideotOsio = ({ osio }: { osio: EtusivuOsio }) => (
       }}>
       <Nostot osio={osio} />
     </Box>
-  </EtusivuSection>
+  </SivuSection>
 );
