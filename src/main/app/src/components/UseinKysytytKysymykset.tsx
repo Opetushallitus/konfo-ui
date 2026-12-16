@@ -9,7 +9,6 @@ import {
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Sisalto } from '#/src/components/sivu/Sisalto';
-import { LandingpageSection } from '../pages/common/LandingpageSection';
 import { colors } from '#/src/colors';
 import { Heading } from '#/src/components/Heading';
 
@@ -70,19 +69,4 @@ export const UseinKysytytKysymykset = ({
       ))}
     </Box>
   );
-};
-
-export const UseinKysytytKysymyksetWithHeading = ({
-  otsikko,
-  kysymykset,
-}: {
-  otsikko?: string;
-  kysymykset: Array<UseinKysyttyKysymys>;
-}) => {
-  // Osiota ei näytetä, jos siinä ei ole kysymyksiä.
-  return kysymykset.length > 0 ? (
-    <LandingpageSection otsikko={otsikko}>
-      <UseinKysytytKysymykset kysymykset={kysymykset} />
-    </LandingpageSection>
-  ) : null;
 };

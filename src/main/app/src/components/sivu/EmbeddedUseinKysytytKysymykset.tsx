@@ -1,6 +1,6 @@
 import { useContentful } from '#/src/hooks/useContentful';
 
-import { UseinKysytytKysymykset } from '#/src/common/UseinKysytytKysymykset';
+import { UseinKysytytKysymykset } from '#/src/components/UseinKysytytKysymykset';
 import { toFaq } from '#/src/pages/common/contentfulDataUtils';
 import { ContentfulData } from '#/src/types/ContentfulTypes';
 
