@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 import { Box } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
@@ -10,10 +12,11 @@ export type YhteystiedotType = {
 };
 
 export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType }) => {
-  const headingId = 'yhteystiedot-section';
+  const headingId = useId();
   return (
     <Box
       component="section"
+      aria-labelledby={headingId}
       sx={{
         marginTop: { xs: 6, md: 8 },
         marginBottom: 4,
@@ -35,7 +38,6 @@ export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType 
       </PageSectionHeading>
       <HorizontalLine />
       <OphTypography
-        aria-labelledby={headingId}
         sx={{
           typography: 'cardHeadingSmall',
           maxWidth: '600px',
