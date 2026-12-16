@@ -116,7 +116,7 @@ const StyledMarkdown = ({
         component: OphTypography,
         props: {
           marginTop: 0,
-          marginBottom: '16px',
+          marginBottom: theme.spacing(2),
         },
       },
     },
@@ -160,9 +160,9 @@ const FooterLink = ({ linkki }: { linkki: Linkki }) => {
 
 const LineWithLogo = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Grid container size={{ xs: 12 }} sx={{ padding: '0 32px' }}>
+    <Box sx={{ paddingX: 1 }}>
       <Hr>{children}</Hr>
-    </Grid>
+    </Box>
   );
 };
 
@@ -202,9 +202,7 @@ export const Footer = () => {
         <nav aria-label={t('footer.valikko')}>
           <Stack
             sx={{
-              [theme.breakpoints.down('md')]: {
-                padding: '0 48px',
-              },
+              paddingX: { xs: 6, md: 0 },
             }}>
             <Grid container marginTop={3}>
               <Grid container size={{ xs: 12, md: 7 }}>
@@ -216,12 +214,9 @@ export const Footer = () => {
                 </Stack>
               </Grid>
               <Grid
-                size={{ xs: 12, md: 3 }}
+                size={{ xs: 12, md: 5 }}
                 sx={{
-                  paddingLeft: 6,
-                  [theme.breakpoints.down('md')]: {
-                    paddingLeft: 0,
-                  },
+                  paddingLeft: { xs: 0, md: 6 },
                 }}>
                 {konfoLinkit?.map((linkki: Linkki) => (
                   <FooterLink key={linkki.id} linkki={linkki} />
@@ -271,9 +266,7 @@ export const Footer = () => {
           container
           justifyContent="center"
           sx={{
-            [theme.breakpoints.down('md')]: {
-              padding: '0 48px',
-            },
+            paddingX: { xs: 6, md: 0 },
           }}>
           <Grid size={{ xs: 12, md: 8 }}>
             <StyledMarkdown fontSize="14px">{lopputekstit || ''}</StyledMarkdown>
