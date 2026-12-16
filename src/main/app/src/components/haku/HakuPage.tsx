@@ -8,6 +8,7 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import { useTranslation } from 'react-i18next';
 
 import { colors } from '#/src/colors';
@@ -200,19 +201,7 @@ export const HakuPage = () => {
             <Typography sx={{ pt: '10px' }} variant="h5" component="h2">
               {t('haku.rajaa-tuloksia')}
             </Typography>
-            <Box
-              component="p"
-              sx={{
-                border: 0,
-                clip: 'rect(0 0 0 0)',
-                height: 1,
-                margin: 0,
-                overflow: 'hidden',
-                padding: 0,
-                position: 'absolute',
-                width: 1,
-                whiteSpace: 'nowrap',
-              }}>
+            <Box component="p" sx={visuallyHidden}>
               {t('haku.rajaa-ohjeteksti')}
             </Box>
           </Grid>

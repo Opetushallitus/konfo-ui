@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import {
   Drawer,
@@ -108,7 +108,7 @@ export const SideMenu = (props: {
   const { menuVisible, isMenuOverlay, closeMenu, searchRef } = props;
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const shortcutLinks = useNavigationShortcuts();
+  const shortcutLinks = useNavigationShortcuts('sidemenu');
   const { pathname } = useLocation();
 
   // Sisällön päällä oleva valikko suljetaan, kun jotain valitaan. Sivua siirtävä valikko jää auki.
@@ -227,7 +227,7 @@ export const SideMenu = (props: {
               gap: 0.5,
             }}>
             <EtusivuLink onClick={closeOverlayMenu} />
-            {shortcutLinks.map(({ showInHeader: _, ...link }) => (
+            {shortcutLinks.map((link) => (
               <TextButtonLink key={link.href} {...link} onClick={closeOverlayMenu} />
             ))}
           </Box>
@@ -247,14 +247,13 @@ export const SideMenu = (props: {
                 <SidebarBackButton valikko={selectedValikko} deselect={popSelected} />
               )}
               {osiot.map((osio) => (
-                <Fragment key={osio.id}>
-                  <SidebarValikko
-                    name={osio.name}
-                    select={selectValikko}
-                    links={osio.links}
-                    closeMenu={closeOverlayMenu}
-                  />
-                </Fragment>
+                <SidebarValikko
+                  key={osio.id}
+                  name={osio.name}
+                  select={selectValikko}
+                  links={osio.links}
+                  closeMenu={closeOverlayMenu}
+                />
               ))}
             </>
           )}

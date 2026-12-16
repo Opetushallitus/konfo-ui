@@ -172,13 +172,11 @@ export const SidebarValikko = (props: {
   closeMenu: () => void;
   name: string;
   links: Array<ContentfulLink>;
-  // Sovelluksen sisäiset linkit, jotka eivät tule Contentfulista. href ilman kielietuliitettä.
-  internalLinks?: Array<{ name: string; href: string }>;
 }) => {
   const navigate = useNavigate();
   const { i18n } = useTranslation();
   const { forwardTo, data } = useContentful();
-  const { select, closeMenu, name, links, internalLinks } = props;
+  const { select, closeMenu, name, links } = props;
   const headingId = useId();
 
   const forwardToPage = (e: React.MouseEvent, href: string) => {
@@ -223,14 +221,6 @@ export const SidebarValikko = (props: {
               );
           }
         })}
-        {internalLinks?.map((link) => (
-          <SivuItem
-            key={`internal-item-${link.href}`}
-            name={link.name}
-            href={`/${i18n.language}${link.href}`}
-            onClick={forwardToPage}
-          />
-        ))}
       </MenuList>
     </nav>
   );
