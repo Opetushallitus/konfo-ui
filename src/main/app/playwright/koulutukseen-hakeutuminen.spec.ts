@@ -32,9 +32,10 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Hakeutuminen koulutukseen'
     );
-    // Ylätason nostoilla ei ole osion otsikkoa, joten nostojen otsikot ovat osion otsikon tasolla
+    // Ylätason nostojen osiolla ei ole otsikkoa, joten nostojen otsikot ovat osio-otsikoiden
+    // tasolla (h2) eivätkä hakuosion alaotsikoita
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      'Hae koulutuksia ja oppilaitoksia',
+      'Etsi koulutuksia tai oppilaitoksia',
       'Yhteishaku',
       'Kielitutkinnot',
       'Tutkintojen tunnustaminen',
