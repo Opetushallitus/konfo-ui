@@ -80,7 +80,7 @@ const routes: Array<RouteObject> = [
               <OphThemeRoute>
                 <DefaultLayout
                   palvelutVisible={false}
-                  contentMaxWidth={1200}
+                  contentMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   pageMaxWidth={OPINTOPOLKU_ETUSIVU_MAX_WIDTH}
                   backgroundColor={colors.pageBackgroundGray}
                 />
