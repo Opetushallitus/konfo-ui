@@ -45,11 +45,13 @@ test.describe('Kielitutkinnot-laskeutumissivu', () => {
     await expect(external).toHaveAttribute('href', 'https://yki.opintopolku.fi/');
     await expect(external).toHaveAttribute('target', '_blank');
     await expect(external).toContainText('(yki.opintopolku.fi)');
+    await expect(external).toHaveAccessibleName(/ \(Avautuu uuteen välilehteen\)$/);
 
     // Sisäinen linkki lokalisoidaan ja avautuu samaan ikkunaan
     const internal = section.getByRole('link', { name: 'Tutkintopäivät' });
     await expect(internal).toHaveAttribute('href', '/konfo/fi/sisaltohaku');
     await expect(internal).not.toHaveAttribute('target');
+    await expect(internal).toHaveAccessibleName('Tutkintopäivät');
     await internal.click();
     await expect(page).toHaveURL(/\/konfo\/fi\/sisaltohaku/);
   });

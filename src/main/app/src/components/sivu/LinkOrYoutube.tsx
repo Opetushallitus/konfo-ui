@@ -1,9 +1,8 @@
 import React from 'react';
 
 import { Link } from '@mui/material';
-import { useTranslation } from 'react-i18next';
 
-import { AccessibleInvisibleText } from '#/src/components/common/accessibility/AccessibleInvisibleText';
+import { isExternalHref } from '#/src/components/common/localizeHref';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { styled } from '#/src/theme';
 import { parseUrl } from '#/src/tools/utils';
@@ -52,7 +51,6 @@ export const LinkOrYoutube = ({
   href,
   ...props
 }: LinkOrYoutubeProps) => {
-  const { t } = useTranslation();
   const url = parseUrl(href);
   const v = url?.searchParams?.get?.('v');
 
@@ -73,30 +71,22 @@ export const LinkOrYoutube = ({
       </div>
     );
   } else {
-    const absolute = href.startsWith('http://') || href.startsWith('https://');
-
+    // SmartLink (MUI Linkin oletuskomponentti) avaa Konfon ulkopuoliset linkit uuteen
+    // välilehteen ja lisää niihin ruudunlukijatekstin
     return (
-      <StyledLink
-        target={absolute ? '_blank' : '_self'}
-        rel={absolute ? 'noopener' : undefined}
-        {...props}
-        href={href}
-        underline="always">
+      <StyledLink {...props} href={href} underline="always">
         {children}
-        {absolute && (
-          <>
-            <AccessibleInvisibleText text={` (${t('avautuu-uuteen-valilehteen')})`} />
-            <MaterialIcon
-              icon="open_in_new"
-              aria-hidden="true"
-              sx={{
-                verticalAlign: 'middle',
-                marginLeft: '5px',
-                marginBottom: '1px',
-                fontSize: '20px',
-              }}
-            />
-          </>
+        {isExternalHref(href) && (
+          <MaterialIcon
+            icon="open_in_new"
+            aria-hidden="true"
+            sx={{
+              verticalAlign: 'middle',
+              marginLeft: '5px',
+              marginBottom: '1px',
+              fontSize: '20px',
+            }}
+          />
         )}
       </StyledLink>
     );

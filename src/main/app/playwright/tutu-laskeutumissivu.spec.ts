@@ -66,12 +66,14 @@ test.describe('Tutkintojen tunnustamisen laskeutumissivu', () => {
     await expect(external).toHaveAttribute('href', 'https://www.oph.fi/fi/tunnustaminen');
     await expect(external).toHaveAttribute('target', '_blank');
     await expect(external).toContainText('(oph.fi)');
+    await expect(external).toHaveAccessibleName(/ \(Avautuu uuteen välilehteen\)$/);
 
     const internal = getSection(page, 'Usein kysytyt kysymykset').getByRole('link', {
       name: 'Kysymyksiä tunnustamisesta',
     });
     await expect(internal).toHaveAttribute('href', '/konfo/fi/sisaltohaku');
     await expect(internal).not.toHaveAttribute('target');
+    await expect(internal).toHaveAccessibleName('Kysymyksiä tunnustamisesta');
   });
 
   test('Should hide contentful sections without nostot', async ({ page }) => {
