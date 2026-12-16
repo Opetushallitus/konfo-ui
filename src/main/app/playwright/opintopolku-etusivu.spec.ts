@@ -45,34 +45,55 @@ test.describe('Opintopolun etusivu', () => {
     await expect(heroImage).toHaveAttribute('alt', '');
   });
 
-  test('Should render section headings from contentful', async ({ page }) => {
+  test('Should render headings in a valid hierarchy', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
-    for (const name of [
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText(['Opintopolku']);
+    // Koulutustieto-osiolla ei ole otsikkoa, joten sen nostojen otsikot ovat osio-otsikoiden
+    // tasolla (h2) eivätkä hakuosion alaotsikoita
+    await expect(main.getByRole('heading', { level: 2 })).toHaveText([
       'Hae koulutuksia ja oppilaitoksia',
-      'Koulutustieto',
+      'Hakeutuminen koulutukseen',
+      'Kielitutkinnot',
+      'Tutkintojen tunnustaminen',
+      'Yhteishaku',
       'Kirjautuneen palvelut',
       'Muut palvelut',
-    ]) {
-      await expect(
-        page.getByRole('heading', { level: 2, name, exact: true })
-      ).toBeVisible();
-    }
+    ]);
+    // Otsikollisten osioiden nostojen otsikot ovat osion otsikon alla (h3)
+    await expect(main.getByRole('heading', { level: 3 })).toHaveText([
+      'Oma Opintopolku',
+      'Opetushallitus',
+      'Osaamispolku',
+    ]);
+    await expect(getSection(page, 'Kirjautuneen palvelut')).toBeVisible();
+    await expect(getSection(page, 'Muut palvelut')).toBeVisible();
+  });
+
+  test('Should render koulutustieto without heading and region landmark', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(
+      page.getByRole('heading', { name: 'Hakeutuminen koulutukseen' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Koulutustieto' })).toHaveCount(0);
+    await expect(getSection(page, 'Koulutustieto')).toHaveCount(0);
   });
 
   test('Should render koulutustieto nostot as internal links', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
-    const section = getSection(page, 'Koulutustieto');
     for (const name of [
       'Hakeutuminen koulutukseen',
       'Kielitutkinnot',
       'Tutkintojen tunnustaminen',
     ]) {
-      await expect(section.getByRole('heading', { level: 3, name })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { level: 2, name }).getByRole('link', { name })
+      ).toBeVisible();
     }
-    // Kolme yhden linkin nostoa ja kolmen linkin nosto (Yhteishaku)
-    await expect(section.getByRole('link')).toHaveCount(6);
 
-    await section.getByRole('link', { name: 'Hakeutuminen koulutukseen' }).click();
+    await page.getByRole('link', { name: 'Hakeutuminen koulutukseen' }).click();
     await expect(page).toHaveURL(/\/konfo\/fi\/$/);
   });
 
@@ -80,11 +101,12 @@ test.describe('Opintopolun etusivu', () => {
     page,
   }) => {
     await page.goto(ETUSIVU_URL);
-    const section = getSection(page, 'Koulutustieto');
+    // Otsikoton Koulutustieto-osio ei ole maamerkki, joten haetaan pääsisällöstä
+    const section = page.getByRole('main');
 
     // Monen linkin nostossa otsikko ei ole linkki, vaan linkit ovat erillisiä painikkeita
     await expect(
-      section.getByRole('heading', { level: 3, name: 'Yhteishaku' })
+      section.getByRole('heading', { level: 2, name: 'Yhteishaku' })
     ).toBeVisible();
     await expect(section.getByRole('link', { name: 'Yhteishaku' })).toHaveCount(0);
 
@@ -139,7 +161,6 @@ test.describe('Opintopolun etusivu', () => {
               id: 'etusivu-1',
               name: 'Opintopolun etusivu',
               type: 'opintopolkuEtusivu',
-              koulutustietoOtsikko: 'Koulutustieto',
               koulutustietoNostot: [],
               kirjautuneenPalvelutOtsikko: 'Kirjautuneen palvelut',
               kirjautuneenPalvelutNostot: [],
