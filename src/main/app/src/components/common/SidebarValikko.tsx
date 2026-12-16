@@ -140,7 +140,7 @@ const ValikkoItem = ({
 );
 
 // Paluu avatusta valikosta edelliselle tasolle
-export const SidebarTakaisin = ({
+export const SidebarBackButton = ({
   valikko,
   deselect,
 }: {

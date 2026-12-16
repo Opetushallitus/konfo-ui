@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 
 import { AppBar, Box, Chip, IconButton, Toolbar, Typography } from '@mui/material';
 import Link from '@mui/material/Link';
-import { urls } from 'oph-urls-js';
 import { useTranslation } from 'react-i18next';
 
 import OPOLogoEN from '#/src/assets/images/opintopolku_logo_header_en.svg?react';
@@ -11,12 +10,12 @@ import OPOLogoSV from '#/src/assets/images/opintopolku_logo_header_sv.svg?react'
 import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SideMenu } from '#/src/components/common/SideMenu';
+import { useNavigationShortcuts } from '#/src/hooks/useNavigationShortcuts';
 import { styled, theme } from '#/src/theme';
 import { getLanguage } from '#/src/tools/localization';
 
 import { LanguageAccordion } from './LanguageAccordion';
 import { SmartLink } from './SmartLink';
-import { useSuosikitLink } from '../../hooks/useSuosikitLink';
 
 const PREFIX = 'Header';
 
@@ -125,7 +124,7 @@ export const Header = ({
   toggleMenu,
   isOpen,
   refreshSideMenu,
-  isMenuOverlay: isMenuOverlay,
+  isMenuOverlay,
   menuVisible,
   closeMenu,
   sideMenuKey,
@@ -139,7 +138,7 @@ export const Header = ({
   sideMenuKey: number;
 }) => {
   const { t } = useTranslation();
-  const suosikitLink = useSuosikitLink();
+  const shortcutLinks = useNavigationShortcuts();
 
   const testiLabel = getTestiLabel();
   const showTestiLabel = testiLabel != null;
@@ -200,13 +199,11 @@ export const Header = ({
           columnGap={2}
           marginRight="170px"
           sx={{ display: { xs: 'none', sm: 'flex' } }}>
-          {suosikitLink && <ToolbarLink {...suosikitLink} />}
-          <ToolbarLink
-            href={urls.url('oma-opintopolku')}
-            target="_blank"
-            startIcon={<MaterialIcon icon="apps" />}>
-            {t('oma-opintopolku')}
-          </ToolbarLink>
+          {shortcutLinks
+            .filter((link) => link.showInHeader)
+            .map(({ showInHeader: _, ...link }) => (
+              <ToolbarLink key={link.href} {...link} />
+            ))}
         </Box>
         <LanguageAccordion sx={{ display: { xs: 'none', sm: 'block' } }} />
       </Toolbar>
