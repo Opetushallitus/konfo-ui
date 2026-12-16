@@ -76,6 +76,11 @@ const SearchInput = styled(InputBase)(({ theme }) => ({
   border: '1px solid',
   borderColor: ophColors.grey400,
   borderRadius: SEARCH_INPUT_RADIUS,
+  // Fokusreunus koko kentän (ml. hakunappi) ympärille, kun tekstikenttä on fokusoitu
+  [`&.${inputBaseClasses.focused}`]: {
+    outline: `2px solid ${ophColors.black}`,
+    outlineOffset: '2px',
+  },
   [`& .${inputBaseClasses.input}`]: {
     paddingLeft: theme.spacing(1),
   },
