@@ -102,6 +102,7 @@ test.describe('Kielitutkinnot-laskeutumissivu', () => {
               ajankohtaistaOtsikko: 'Ajankohtaista',
               ajankohtaistaNostot: [],
               yhteystiedotOtsikko: 'Yhteystiedot',
+              yhteystiedotSisalto: 'Yhteystiedot sisältö',
             },
           ],
         })
