@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { KEEP_VALIKKO_OPEN_WIDTH } from '#/src/constants';
-import { getPageFromPathname } from '#/src/tools/paths';
+import { getPageFromPathname, isEtusivuPathname } from '#/src/tools/paths';
 
 const getLocationPage = (location: Location) => getPageFromPathname(location.pathname);
 
@@ -57,8 +57,9 @@ export const usePreviousPage = () => useAppState((state) => state.previousPage);
 // aiheutti ongelmia reitityksessä
 export const useCurrentPage = () => getLocationPage(useLocation());
 
-// Opintopolun etusivu (/fi) tai Konfon etusivu (/konfo/fi)
-export const useIsAtEtusivu = () => useCurrentPage() === '';
+// Opintopolun etusivu (/fi). Konfon laskeutumissivu (/konfo/fi) ei ole etusivu,
+// jotta sen otsikko saadaan sivun h1:stä.
+export const useIsAtEtusivu = () => isEtusivuPathname(useLocation().pathname);
 
 export const useClosedHairioTiedotteet = (): [
   AppState['closedHairiotiedotteetIds'],
