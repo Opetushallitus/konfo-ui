@@ -13,7 +13,10 @@ import { RajaaPopoverButton, RajaimetPopover } from './RajaimetPopover';
 import { SearchBox } from './SearchBox';
 
 // Hakupalkin alla olevat linkit kaikkiin hakutuloksiin ja ohjaavaan hakuun
-const NAYTA_KAIKKI_LINKKI = { href: '/haku', teksti: 'opintopolku-etusivu.nayta-kaikki' };
+const NAYTA_KAIKKI_LINKKI = {
+  href: '/haku',
+  teksti: 'haku.nayta-kaikki-koulutukset-ja-oppilaitokset',
+};
 const OHJAAVA_HAKU_LINKKI = { href: '/ohjaava-haku', teksti: 'ohjaava-haku.otsikko' };
 
 // Koulutus- ja oppilaitoshaun hakupalkki sekä linkit kaikkiin hakutuloksiin ja ohjaavaan hakuun.
@@ -59,7 +62,6 @@ export const Hakupalkki = ({
         inputEndAdornment={
           showPopover ? (
             <RajaaPopoverButton
-              variant="oph"
               isPopoverOpen={Boolean(anchorEl)}
               isLoading={isFetching}
               selectedCount={selectedCount}
@@ -95,7 +97,6 @@ export const Hakupalkki = ({
           <MobileFiltersOnTopMenu
             mode="etusivu"
             isButtonInline
-            buttonLabel={t('opintopolku-etusivu.rajaa-etsimaasi')}
             buttonTextColor="primary.main"
           />
         )}

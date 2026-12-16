@@ -252,7 +252,7 @@
     "poista-valitut": "Poista valitut",
     "poista-valitut-rajaimet": "Poista valitut rajaimet",
     "poista-vertailusta": "Poista vertailusta",
-    "rajaa": "Rajaa",
+    "rajaa": "Rajaa etsimääsi",
     "rajaa-etsintää": "+ RAJAA ETSINTÄÄ",
     "rajaa-tuloksia": "Rajaa",
     "rajaa-ohjeteksti": "Hakurajainten muuttaminen päivittää hakutulokset automaattisesti.",
@@ -323,6 +323,7 @@
     },
     "hakuaika": "Hakuaika",
     "nayta-kaikki-koulutukset": "Näytä kaikki koulutukset",
+    "nayta-kaikki-koulutukset-ja-oppilaitokset": "Näytä kaikki koulutukset ja oppilaitokset",
     "pieniosaamiskokonaisuus": "Pieni osaamiskokonaisuus"
   },
   "ohjaava-haku": {
@@ -927,8 +928,6 @@
   "opintopolku-etusivu": {
     "hero-title": "Opintopolku",
     "hero-text": "Kaikki Suomen koulutukset ja oppilaitokset yhdessä palvelussa. Opintopolku tarjoaa myös kielitutkintojen suorittamista sekä ulkomailla suoritettujen tutkintojen tunnustamista Suomessa.",
-    "nayta-kaikki": "Näytä kaikki koulutukset ja oppilaitokset",
-    "rajaa-etsimaasi": "Rajaa etsimääsi",
     "hae-otsikko": "Etsi koulutuksia tai oppilaitoksia"
   },
   "kielitutkinnot": {

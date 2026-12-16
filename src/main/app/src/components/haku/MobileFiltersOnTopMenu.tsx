@@ -19,12 +19,10 @@ export type MobileFiltersMode = 'etusivu' | 'haku';
 export const MobileFiltersOnTopMenu = ({
   mode = 'haku',
   isButtonInline = false,
-  buttonLabel,
   buttonTextColor = 'white',
 }: {
   mode?: MobileFiltersMode;
   isButtonInline?: boolean;
-  buttonLabel?: string;
   buttonTextColor?: string;
 }) => {
   const { t } = useTranslation();
@@ -68,7 +66,7 @@ export const MobileFiltersOnTopMenu = ({
           textColor={buttonTextColor}
           selectedRajainCount={rajainCount}
           onClick={onToggleDrawer}>
-          {buttonLabel ?? (isEtusivuMode ? t('haku.rajaa') : t('haku.rajaa-tuloksia'))}
+          {isEtusivuMode ? t('haku.rajaa') : t('haku.rajaa-tuloksia')}
         </FilterSearchResultsButton>
       )}
       <MobileRajainDrawer

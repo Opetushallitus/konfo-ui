@@ -50,38 +50,24 @@ const InlineBadge = ({ count }: { count: number }) =>
     />
   ) : null;
 
-// default: Konfon etusivun rajaa-painike hakukentän vieressä
-// oph: uuden etusivun rajaa-painike hakukentän sisällä. Valittujen rajainten määrä badgena ja
-// ei pystysuuntaista paddingia, jotta painike ei kasvata hakukentän korkeutta.
+// Rajaa-painike hakukentän sisällä. Valittujen rajainten määrä badgena ja ei pystysuuntaista
+// paddingia, jotta painike ei kasvata hakukentän korkeutta.
 export const RajaaPopoverButton = ({
   isPopoverOpen,
   isLoading,
   setAnchorEl,
-  variant = 'default',
   selectedCount = 0,
 }: {
   isPopoverOpen: boolean;
   isLoading: boolean;
   setAnchorEl: (el: HTMLButtonElement) => void;
-  variant?: 'default' | 'oph';
   selectedCount?: number;
 }) => {
   const { t } = useTranslation();
-  const isOph = variant === 'oph';
 
   return (
-    <Box
-      sx={
-        isOph
-          ? { display: 'flex', alignItems: 'center' }
-          : {
-              borderLeft: `2px solid ${colors.grey500}`,
-              paddingLeft: '10px',
-              marginLeft: '10px',
-              display: { xs: 'none', md: 'block' },
-            }
-      }>
-      <Divider orientation="vertical" flexItem={isOph} />
+    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <Divider orientation="vertical" flexItem />
       <Button
         aria-describedby={POPOVER_ID}
         aria-expanded={isPopoverOpen}
@@ -90,24 +76,14 @@ export const RajaaPopoverButton = ({
             <CircularProgress size={25} color="inherit" />
           ) : (
             <>
-              {isOph && <InlineBadge count={selectedCount} />}
+              <InlineBadge count={selectedCount} />
               <MaterialIcon icon={isPopoverOpen ? 'expand_less' : 'expand_more'} />
             </>
           )
         }
         onClick={(e) => setAnchorEl(e.currentTarget)}
-        sx={
-          isOph
-            ? { fontWeight: 600, paddingY: 0, marginY: 0 }
-            : {
-                height: '40px',
-                fontSize: '16px',
-                fontWeight: '600',
-                lineHeight: '16px',
-                textAlign: 'center',
-              }
-        }>
-        {isOph ? t('opintopolku-etusivu.rajaa-etsimaasi') : t('haku.rajaa')}
+        sx={{ fontWeight: 600, paddingY: 0, marginY: 0 }}>
+        {t('haku.rajaa')}
       </Button>
     </Box>
   );
