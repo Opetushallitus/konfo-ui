@@ -84,7 +84,16 @@ const PikalinkkiGroup = (group: ContentfulContent) => {
   );
 };
 
-const PikalinkitPaper = styled(Paper)({
+// Linkkiryhmät ruudukossa. Käytetään myös koulutukseen hakeutumisen laskeutumissivun oikopoluissa.
+export const PikalinkkiGroups = ({ osiot }: { osiot: Array<ContentfulContent> }) => (
+  <Grid spacing={3} container>
+    {osiot.map((linkkiOsio) => (
+      <PikalinkkiGroup key={linkkiOsio.id} {...linkkiOsio} />
+    ))}
+  </Grid>
+);
+
+export const PikalinkitPaper = styled(Paper)({
   backgroundColor: colors.white,
   borderRadius: 0,
   padding: '20px 0',
@@ -105,12 +114,9 @@ export const Pikalinkit = ({
   return size(pikalinkit?.osiot) > 0 ? (
     <PikalinkitPaper elevation={0}>
       <ContentSection heading={pikalinkit?.name}>
-        <Grid spacing={3} container>
-          {pikalinkit?.osiot?.map((osio) => {
-            const linkkiOsio = content[osio?.id];
-            return <PikalinkkiGroup key={linkkiOsio?.name} {...linkkiOsio} />;
-          })}
-        </Grid>
+        <PikalinkkiGroups
+          osiot={(pikalinkit?.osiot ?? []).map((osio) => content[osio?.id])}
+        />
       </ContentSection>
     </PikalinkitPaper>
   ) : null;

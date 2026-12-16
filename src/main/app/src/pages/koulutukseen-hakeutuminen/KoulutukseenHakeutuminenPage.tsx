@@ -5,12 +5,13 @@ import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { EtusivuHaku } from '#/src/pages/opintopolku-etusivu/EtusivuHaku';
 import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
 
+import { Oikopolut } from './Oikopolut';
 import { useKoulutukseenHakeutuminenData } from './useKoulutukseenHakeutuminenData';
 import { Hero } from '../common/Hero';
 
 // Koulutukseen hakeutumisen laskeutumissivu, joka korvaa vanhan Konfon etusivun (KonfoEtusivu)
 export const KoulutukseenHakeutuminenPage = () => {
-  const { isLoading, heroKuvaDesktop, heroKuvaMobiili, ylatasonNostot } =
+  const { isLoading, heroKuvaDesktop, heroKuvaMobiili, ylatasonNostot, oikopolut } =
     useKoulutukseenHakeutuminenData();
 
   return (
@@ -27,6 +28,7 @@ export const KoulutukseenHakeutuminenPage = () => {
           <WithSideMargins>
             <EtusivuHaku />
             <Koulutustieto osio={ylatasonNostot} firstFullWidth={false} />
+            <Oikopolut otsikko={oikopolut.otsikko} sisallot={oikopolut.sisallot} />
           </WithSideMargins>
         </>
       )}
