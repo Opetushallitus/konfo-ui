@@ -14,6 +14,7 @@ export const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) =>
   resolveLinkit(nosto, data)?.map((linkki) => ({
     id: linkki.id,
     href: linkki.href,
+    teksti: linkki.teksti,
     variant: linkki.variant,
   }));
 
@@ -49,12 +50,7 @@ export const toCompleteNosto =
     tyyppi: nosto.tyyppi,
     asiasanat: parseArrayField(nosto.asiasanat),
     julkaisuaika: nosto.julkaisuaika,
-    linkit: resolveLinkit(nosto, data)?.map((linkki) => ({
-      id: linkki.id,
-      teksti: linkki.teksti,
-      href: linkki.href,
-      variant: linkki.variant,
-    })),
+    linkit: toLinkit(nosto, data),
   });
 
 // Muodostaa osion otsikosta ja nostoviittauksista. Käytetään myös muilla contentful-sivuilla,

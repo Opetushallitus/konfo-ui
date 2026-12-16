@@ -12,7 +12,6 @@ export const LINK_PAPER_SX = {
   flexDirection: 'column',
   gap: 2,
   [`& .${PAPER_LINK_CLASS}`]: {
-    color: 'inherit',
     textDecoration: 'none',
     outline: 'none',
     '&::after': {

@@ -45,7 +45,7 @@ test.describe('Tutkintojen tunnustamisen laskeutumissivu', () => {
     ).toBeVisible();
     await expect(section.getByText('Selvitä, tarvitsetko päätöksen.')).toBeVisible();
 
-    // Laatikon ainoa linkki on "Aloita selvitys"
+    // Laatikon ainoa linkki on painike, jonka teksti tulee contentfulin linkki-entryn teksti-kentästä
     await expect(section.getByRole('link')).toHaveCount(1);
     const link = section.getByRole('link', { name: 'Aloita selvitys' });
     await expect(link).toHaveAttribute(

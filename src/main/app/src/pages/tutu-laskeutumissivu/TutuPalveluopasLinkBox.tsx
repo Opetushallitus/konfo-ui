@@ -6,7 +6,6 @@ import { LandingpageSection } from '../common/LandingpageSection';
 import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
 import Markdown from 'markdown-to-jsx/react';
 import { styled, theme } from '#/src/theme';
-import { useTranslation } from 'react-i18next';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { LINK_PAPER_SX, PAPER_LINK_CLASS } from '../common/utils';
 
@@ -29,9 +28,10 @@ const StyledMarkdown = styled(Markdown)({
   },
 });
 
-const StyledButtonLikeBox = styled(Box)({
-  display: 'flex',
+const StyledLinkButton = styled(SmartLink)({
+  display: 'inline-flex',
   alignItems: 'center',
+  gap: theme.spacing(1),
   color: ophColors.cyan1,
   backgroundColor: ophColors.white,
   padding: '6px 16px',
@@ -79,11 +79,11 @@ const NostoOtsikko = styled(OphTypography)({
 });
 
 export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) => {
-  const { t } = useTranslation();
   const { nosto } = osio;
-  const href = nosto?.linkit?.[0]?.href;
 
-  return nosto && href ? (
+  const nostoLinkki = nosto?.linkit?.[0];
+
+  return nosto && nostoLinkki ? (
     <LandingpageSection otsikko={osio.otsikko}>
       <Nosto>
         {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
@@ -95,19 +95,17 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
             </NostoOtsikko>
           )}
           {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
-          {/* Painikkeen teksti on laatikon ainoa linkki. Linkin ::after-elementti venytetään koko
-            laatikon kokoiseksi (LINK_PAPER_SX), jolloin koko laatikko on klikattava. */}
-          <StyledButtonLikeBox>
-            <OphTypography variant="body1" color="inherit">
-              <SmartLink className={PAPER_LINK_CLASS} href={href}>
-                {t('tutu-laskeutumissivu.aloita-selvitys')}
-              </SmartLink>
+          {/* Linkin ::after-elementti venytetään koko laatikon kokoiseksi (LINK_PAPER_SX),
+            jolloin koko laatikko on klikattava. */}
+          <StyledLinkButton
+            sx={{ color: ophColors.cyan1 }}
+            className={PAPER_LINK_CLASS}
+            href={nostoLinkki.href}>
+            <OphTypography component="span" variant="body1" color="inherit">
+              {nostoLinkki.teksti}
             </OphTypography>
-            <ArrowForward
-              aria-hidden
-              sx={{ marginLeft: theme.spacing(1), fontSize: 18 }}
-            />
-          </StyledButtonLikeBox>
+            <ArrowForward aria-hidden sx={{ fontSize: 20, paddingTop: '3px' }} />
+          </StyledLinkButton>
         </NostoTextContainer>
       </Nosto>
     </LandingpageSection>
