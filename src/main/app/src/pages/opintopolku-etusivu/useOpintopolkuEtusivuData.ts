@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
-import { ContentfulData } from '#/src/types/ContentfulTypes';
 import { NostoRef } from '../common/types';
 import { toCompleteNosto, toNostoOsio } from '../common/contentfulDataUtils';
 
@@ -37,7 +36,3 @@ export const useOpintopolkuEtusivuData = () => {
 
   return { ...etusivu, isLoading };
 };
-
-// Ohitetaan viittaukset, joita vastaavaa nostoa ei löydy (esim. julkaisematon nosto)
-export const resolveNostot = (data: ContentfulData, nostoRefs: Array<NostoRef>) =>
-  nostoRefs.flatMap((ref) => data.nosto[ref?.id ?? ''] ?? []);
