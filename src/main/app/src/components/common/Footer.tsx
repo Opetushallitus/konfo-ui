@@ -18,6 +18,12 @@ import { NostoType } from '#/src/pages/common/types';
 import { resolveNostot, toCompleteNosto } from '#/src/pages/common/contentfulDataUtils';
 import React from 'react';
 
+type Linkki = {
+  id: string;
+  href?: string;
+  teksti?: string;
+};
+
 const toLinkit = (
   data: ContentfulData,
   linkit?: Array<ContentfulLink>
@@ -172,12 +178,6 @@ const OpintopolkuFooterLogo = () => {
 
 const OPHFooterLogo = () => (getLanguage() === 'en' ? OPHIconEN : OPHIcon);
 
-type Linkki = {
-  id: string;
-  href?: string;
-  teksti?: string;
-};
-
 const FooterLink = ({ linkki }: { linkki: Linkki }) => {
   return (
     <OphLink
@@ -214,68 +214,69 @@ export const Footer = () => {
         <StyledOphIcon alt="" src={OpintopolkuFooterLogo()} />
       </LineWithLogo>
       <WithSideMargins>
-        <Stack
-          aria-label={t('footer.valikko')}
-          sx={{
-            [theme.breakpoints.down('md')]: {
-              padding: '0 48px',
-            },
-          }}>
-          <Grid container marginTop={3}>
-            <Grid container size={{ xs: 12, md: 7 }}>
-              <Stack>
-                <StyledMarkdown>{kuvaus.teksti ?? ''}</StyledMarkdown>
-                {kuvaus?.linkit?.map((linkki: Linkki) => (
-                  <FooterLink key={linkki.id} linkki={linkki} />
-                ))}
-              </Stack>
-            </Grid>
-            <Grid
-              size={{ xs: 12, md: 3 }}
-              sx={{
-                paddingLeft: 6,
-                [theme.breakpoints.down('md')]: {
-                  paddingLeft: 0,
-                },
-              }}>
-              {konfoLinkit?.map((linkki: Linkki) => (
-                <FooterLink key={linkki.id} linkki={linkki} />
-              ))}
-            </Grid>
-          </Grid>
-          <Grid container spacing={3} marginTop={6} marginBottom={6}>
-            {ulkoisetPalvelut.map((nosto) => (
-              <Stack key={nosto.id} sx={{ width: '300px' }}>
-                <Box
-                  component="img"
-                  src={nosto.kuvaUrl}
-                  sx={{
-                    height: '100px',
-                    objectFit: 'contain',
-                    objectPosition: 'left',
-                  }}
-                />
-                <Stack marginTop={1} fontSize={'14px'}>
-                  {nosto.teksti && (
-                    <StyledMarkdown fontSize="14px" underline="always">
-                      {nosto.teksti ?? ''}
-                    </StyledMarkdown>
-                  )}
-                  {nosto.linkit?.map((linkki: Linkki) => (
-                    <OphLink
-                      sx={{ fontSize: '14px' }}
-                      key={linkki.id}
-                      iconVisible={false}
-                      href={linkki.href}
-                      underline="always">
-                      {linkki.teksti}
-                    </OphLink>
+        <nav aria-label={t('footer.valikko')}>
+          <Stack
+            sx={{
+              [theme.breakpoints.down('md')]: {
+                padding: '0 48px',
+              },
+            }}>
+            <Grid container marginTop={3}>
+              <Grid container size={{ xs: 12, md: 7 }}>
+                <Stack>
+                  <StyledMarkdown>{kuvaus.teksti ?? ''}</StyledMarkdown>
+                  {kuvaus?.linkit?.map((linkki: Linkki) => (
+                    <FooterLink key={linkki.id} linkki={linkki} />
                   ))}
                 </Stack>
-              </Stack>
-            ))}
-          </Grid>
-        </Stack>
+              </Grid>
+              <Grid
+                size={{ xs: 12, md: 3 }}
+                sx={{
+                  paddingLeft: 6,
+                  [theme.breakpoints.down('md')]: {
+                    paddingLeft: 0,
+                  },
+                }}>
+                {konfoLinkit?.map((linkki: Linkki) => (
+                  <FooterLink key={linkki.id} linkki={linkki} />
+                ))}
+              </Grid>
+            </Grid>
+            <Grid container spacing={3} marginTop={6} marginBottom={6}>
+              {ulkoisetPalvelut.map((nosto) => (
+                <Stack key={nosto.id} sx={{ width: '300px' }}>
+                  <Box
+                    component="img"
+                    src={nosto.kuvaUrl}
+                    sx={{
+                      height: '100px',
+                      objectFit: 'contain',
+                      objectPosition: 'left',
+                    }}
+                  />
+                  <Stack marginTop={1} fontSize={'14px'}>
+                    {nosto.teksti && (
+                      <StyledMarkdown fontSize="14px" underline="always">
+                        {nosto.teksti ?? ''}
+                      </StyledMarkdown>
+                    )}
+                    {nosto.linkit?.map((linkki: Linkki) => (
+                      <OphLink
+                        sx={{ fontSize: '14px' }}
+                        key={linkki.id}
+                        iconVisible={false}
+                        href={linkki.href}
+                        underline="always">
+                        {linkki.teksti}
+                      </OphLink>
+                    ))}
+                  </Stack>
+                </Stack>
+              ))}
+            </Grid>
+          </Stack>
+        </nav>
       </WithSideMargins>
       <LineWithLogo>
         <StyledIcon alt="" src={OPHFooterLogo()} />

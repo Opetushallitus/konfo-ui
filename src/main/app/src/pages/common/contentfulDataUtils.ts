@@ -16,7 +16,6 @@ export const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) =>
     href: linkki.href,
     teksti: linkki.teksti,
     variant: linkki.variant,
-    teksti: linkki.teksti,
   }));
 
 export const toNostoBase = (data: ContentfulData, nosto: ContentfulNosto) => ({
