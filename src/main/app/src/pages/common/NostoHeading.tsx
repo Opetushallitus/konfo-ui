@@ -5,6 +5,7 @@ import { PAPER_LINK_CLASS } from './utils';
 export type NostoHeadingLinkProps = {
   className?: string;
   href: string;
+  title?: string;
   children: React.ReactNode;
 };
 
@@ -16,12 +17,15 @@ export const NostoHeading = ({
   color = 'inherit',
   size = 'small',
   to,
+  title,
   otsikko,
   linkComponent: LinkComponent = SmartLink,
 }: {
   color?: string;
   size?: 'medium' | 'small';
   to?: string;
+  // Linkin title-attribuutti
+  title?: string;
   otsikko?: string;
   linkComponent?: React.ComponentType<NostoHeadingLinkProps>;
 }) => (
@@ -32,7 +36,7 @@ export const NostoHeading = ({
       color,
     }}>
     {to ? (
-      <LinkComponent className={PAPER_LINK_CLASS} href={to}>
+      <LinkComponent className={PAPER_LINK_CLASS} href={to} title={title}>
         {otsikko}
       </LinkComponent>
     ) : (

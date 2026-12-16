@@ -13,6 +13,7 @@ export type NostoType = {
     id: string;
     teksti?: string;
     href?: string;
+    title?: string;
     variant?: ContentfulLinkki['variant'];
   }>;
 };

@@ -103,7 +103,7 @@ const LinkkiItem = ({
   onClick: () => void;
 }) => (
   <BorderedItem>
-    <MenuSmartLink href={linkki.href} onClick={onClick}>
+    <MenuSmartLink href={linkki.href} title={linkki.title} onClick={onClick}>
       {linkki.ikoni && (
         <IconBox aria-hidden="true" sx={{ color: ophColors.green2 }}>
           <MaterialIcon icon={linkki.ikoni as MaterialIconName} variant="outlined" />

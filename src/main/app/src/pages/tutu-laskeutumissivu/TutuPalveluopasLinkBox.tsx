@@ -97,7 +97,8 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
           <StyledLinkButton
             sx={{ color: ophColors.cyan1 }}
             className={PAPER_LINK_CLASS}
-            href={nostoLinkki.href}>
+            href={nostoLinkki.href}
+            title={nostoLinkki.title}>
             <OphTypography component="span" variant="body1" color="inherit">
               {nostoLinkki.teksti}
             </OphTypography>

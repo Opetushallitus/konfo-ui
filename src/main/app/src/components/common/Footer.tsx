@@ -27,6 +27,7 @@ type Linkki = {
   id: string;
   href?: string;
   teksti?: string;
+  title?: string;
 };
 
 // Ohitetaan viittaukset, joiden linkkiä ei löydy (esim. julkaisematon tai puuttuu kieleltä)
@@ -34,7 +35,14 @@ const toLinkit = (data: ContentfulData, linkit?: Array<ContentfulLink>): Array<L
   linkit?.flatMap((linkkiRef: ContentfulLink) => {
     const linkkiData = data.linkki[linkkiRef.id ?? ''];
     return linkkiData
-      ? [{ id: linkkiRef.id, href: linkkiData.href, teksti: linkkiData.teksti }]
+      ? [
+          {
+            id: linkkiRef.id,
+            href: linkkiData.href,
+            teksti: linkkiData.teksti,
+            title: linkkiData.title,
+          },
+        ]
       : [];
   }) ?? [];
 
@@ -145,6 +153,7 @@ const FooterLink = ({ linkki }: { linkki: Linkki }) => {
     <OphLink
       component={SmartLink}
       href={linkki?.href}
+      title={linkki?.title}
       variant="body1"
       underline="hover"
       sx={{ display: 'flex' }}>
@@ -247,6 +256,7 @@ export const Footer = () => {
                           key={linkki.id}
                           iconVisible={false}
                           href={linkki.href}
+                          title={linkki.title}
                           underline="always">
                           {linkki.teksti}
                         </OphLink>

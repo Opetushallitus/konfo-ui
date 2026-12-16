@@ -19,6 +19,7 @@ export const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) =>
     id: linkki.id,
     href: linkki.href,
     teksti: linkki.teksti,
+    title: linkki.title,
     variant: linkki.variant,
   }));
 

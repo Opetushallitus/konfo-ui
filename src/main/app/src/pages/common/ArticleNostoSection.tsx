@@ -107,6 +107,7 @@ export const ArticleNostoSection = ({
                   color={ophColors.green2}
                   size="small"
                   to={nosto.linkit?.[0]?.href}
+                  title={nosto.linkit?.[0]?.title}
                   otsikko={nosto.otsikko}
                   linkComponent={NostoHeadingDomainLink}
                 />
