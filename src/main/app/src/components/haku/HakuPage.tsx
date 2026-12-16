@@ -274,7 +274,7 @@ export const HakuPage = () => {
           {isContentMdUp ? <Suodatinpalkki /> : <MobileFiltersOnTopMenu />}
           <Grid container direction="column" wrap="nowrap" size="grow">
             {isAnyRajainSelected && (
-              <Box sx={{ display: { xs: 'none', lg: 'block' } }}>
+              <Box sx={{ display: { xs: 'none', md: 'block' } }}>
                 <RajainValinnat />
               </Box>
             )}
