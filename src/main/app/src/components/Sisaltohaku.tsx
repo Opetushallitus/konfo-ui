@@ -21,13 +21,13 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Murupolku } from '#/src/components/common/Murupolku';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { MuiFlatPagination } from '#/src/components/MuiFlatPagination';
+import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { useContentful } from '#/src/hooks/useContentful';
 import { styled } from '#/src/theme';
 import { useUrlParams } from '#/src/tools/useUrlParams';
 import { ContentfulAsset, ContentfulSivu } from '#/src/types/ContentfulTypes';
 
 import { Preview } from './Preview';
-import { ReactiveBorder } from './ReactiveBorder';
 
 const PREFIX = 'Sisaltohaku';
 
@@ -162,7 +162,7 @@ export const Sisaltohaku = () => {
     pagination ? results.slice(offset, PAGESIZE + offset) : results;
 
   return (
-    <ReactiveBorder>
+    <WithSideMargins>
       <StyledGrid
         container
         direction="row"
@@ -253,6 +253,6 @@ export const Sisaltohaku = () => {
           </>
         )}
       </StyledGrid>
-    </ReactiveBorder>
+    </WithSideMargins>
   );
 };
