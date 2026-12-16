@@ -2,10 +2,10 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import { EtusivuOsio } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from '../common/SivuSection';
 import { PaperHeading } from '../common/PaperHeading';
+import { LINK_PAPER_SX } from '../common/utils';
 
 // Muut palvelut -osio: kuusi valkoista laatikkoa, isoilla näytöillä kolme rivissä. Kuvake otsikon
 // vasemmalla puolella ja sisältö tasattu vasemmalle.

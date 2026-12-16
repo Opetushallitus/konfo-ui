@@ -2,13 +2,13 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import {
   EtusivuOsio,
   EtusivuNosto,
 } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { SivuSection } from './SivuSection';
 import { PaperHeading } from './PaperHeading';
+import { LINK_PAPER_SX } from './utils';
 
 const Nosto = ({ nosto }: { nosto: EtusivuNosto }) => {
   return (

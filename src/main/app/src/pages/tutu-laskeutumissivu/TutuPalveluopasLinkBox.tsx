@@ -2,7 +2,6 @@ import { Box, Paper } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
-import { LINK_PAPER_SX } from '#/src/pages/opintopolku-etusivu/linkPaperStyles';
 import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
 import { useId } from 'react';
@@ -10,6 +9,7 @@ import Markdown from 'markdown-to-jsx/react';
 import { styled, theme } from '#/src/theme';
 import { useTranslation } from 'react-i18next';
 import { SmartLink } from '#/src/components/common/SmartLink';
+import { LINK_PAPER_SX } from '../common/utils';
 
 const StyledMarkdown = styled(Markdown)({
   marginTop: theme.spacing(1),
