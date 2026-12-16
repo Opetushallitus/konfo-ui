@@ -4,6 +4,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SivuSection } from './SivuSection';
 import { PaperHeading } from './PaperHeading';
+import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
 import { LINK_PAPER_SX } from './utils';
 import { NostoType, SivuOsio } from './types';
 
@@ -55,6 +56,7 @@ const Nosto = ({
           fontWeight={400}
           to={nosto.linkit?.[0]?.href}
           otsikko={nosto.otsikko}
+          linkComponent={NostoHeadingDomainLink}
         />
         <OphTypography
           variant="body2"
