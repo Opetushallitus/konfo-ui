@@ -10,6 +10,7 @@ import {
   Autocomplete,
   useMediaQuery,
 } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import { OphInput } from '@opetushallitus/oph-design-system';
 import { TFunction } from 'i18next';
 import { identity, isString, omit, size } from 'lodash-es';
@@ -246,6 +247,7 @@ export const SearchBox = ({
   const navigate = useNavigate();
 
   const hintId = 'searchbox-autocomplete-hint';
+  const minLengthHintId = 'searchbox-min-length-hint';
 
   return (
     <Paper
@@ -258,41 +260,21 @@ export const SearchBox = ({
       }}
       sx={SEARCH_FORM_SX}
       elevation={4}>
-      <span
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        style={{
-          border: 0,
-          clip: 'rect(0 0 0 0)',
-          height: 1,
-          margin: -1,
-          overflow: 'hidden',
-          padding: 0,
-          position: 'absolute',
-          width: 1,
-          whiteSpace: 'nowrap',
-        }}>
+      <span role="status" aria-live="polite" aria-atomic="true" style={visuallyHidden}>
         {highlightedLabel}
       </span>
-      <span
-        id={hintId}
-        style={{
-          border: 0,
-          clip: 'rect(0 0 0 0)',
-          height: 1,
-          margin: -1,
-          overflow: 'hidden',
-          padding: 0,
-          position: 'absolute',
-          width: 1,
-          whiteSpace: 'nowrap',
-        }}>
+      <span id={hintId} style={visuallyHidden}>
         {t('haku.ehdotus-navigoi-sivulle')}
+      </span>
+      {/* Liian lyhyen hakusanan ohje ruudunlukijalle: luetaan sen ilmestyessä (status) ja
+          kentän kuvauksena. Näkyvä ohje on tooltipissa, joka ei nimeä kenttää (describeChild). */}
+      <span id={minLengthHintId} role="status" style={visuallyHidden}>
+        {isKeywordValid ? '' : t('haku.syota-ainakin-kolme-merkkia')}
       </span>
       <Tooltip
         placement="bottom-start"
         open={!isKeywordValid}
+        describeChild
         title={t('haku.syota-ainakin-kolme-merkkia') || ''}>
         <Autocomplete
           id="searchbox-input"
@@ -337,7 +319,7 @@ export const SearchBox = ({
           renderOption={createRenderOption(t, highlightedLink)}
           renderInput={createRenderInput(
             t,
-            hintId,
+            isKeywordValid ? hintId : `${minLengthHintId} ${hintId}`,
             searchButtonInInput ? (
               <>
                 {inputEndAdornment}

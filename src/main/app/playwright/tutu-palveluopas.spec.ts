@@ -84,6 +84,10 @@ test.describe('Tutkintojen tunnustamisen palveluopas', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Mitä haluat tehdä Suomessa?' })
     ).toBeFocused();
+    // Vastausryhmä on nimetty kysymyksellä
+    await expect(
+      page.getByRole('group', { name: 'Mitä haluat tehdä Suomessa? Valitse yksi' })
+    ).toBeVisible();
 
     await page.getByRole('button', { name: 'Haluan opiskella' }).click();
     await expect(

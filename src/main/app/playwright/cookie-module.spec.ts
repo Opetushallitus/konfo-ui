@@ -31,7 +31,13 @@ test.describe('Cookie consent button clicking and cookie saving into browser mem
     await clearAndCheckNoCookies(context);
     await page.goto('/konfo/fi/');
     await page.getByRole('button', { name: 'Evästeasetukset' }).click();
-    await page.getByRole('button', { name: 'Salli vain pakolliset evästeet' }).click();
+    // Modaali on otsikollaan nimetty dialogi
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await expect(dialog).toHaveAccessibleName(
+      (await dialog.getByRole('heading', { level: 2 }).textContent()) ?? ''
+    );
+    await dialog.getByRole('button', { name: 'Salli vain pakolliset evästeet' }).click();
     await checkCookiesPresence(context, true, false);
   });
 

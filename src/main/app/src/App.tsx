@@ -136,6 +136,11 @@ export const App = () => {
 
   const focusRef = useRef<HTMLSpanElement>(null);
   const previousPathnameRef = useRef<string>(null);
+  // Sivunvaihdon ilmoitus ruudunlukijalle. Fokus siirretään sivunvaihdossa nimettömään
+  // elementtiin (jotta Tab-järjestys alkaa sivun alusta), joten uuden sivun otsikko luetaan
+  // erillisestä live-alueesta. Sivun ensimmäisellä latauksella ei ilmoiteta mitään.
+  const hasNavigatedRef = useRef(false);
+  const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
   useLayoutEffect(() => {
     const previousPathname = previousPathnameRef.current;
@@ -144,6 +149,9 @@ export const App = () => {
     // joten fokus pidetään hakukentässä.
     if (!isOnlyHakuKeywordChange(previousPathname, pathname)) {
       focusRef?.current?.focus();
+      if (previousPathname !== null) {
+        hasNavigatedRef.current = true;
+      }
     }
   }, [pathname]);
 
@@ -159,6 +167,9 @@ export const App = () => {
       const lockTitleOnThisPath = isDefaultTitle || pathname !== path;
       if (lockTitleOnThisPath) {
         document.title = newTitle;
+        if (hasNavigatedRef.current) {
+          setRouteAnnouncement(newTitle);
+        }
         const titleState = {
           title: newTitle,
           path: pathname,
@@ -175,6 +186,9 @@ export const App = () => {
   return (
     <div>
       <span style={visuallyHidden} id="focus-reset-target" tabIndex={-1} ref={focusRef} />
+      <span style={visuallyHidden} role="status" aria-live="polite" aria-atomic="true">
+        {routeAnnouncement}
+      </span>
       <SkipToContent inert={isMenuOverlayOpen} />
       <CssBaseline />
       <Draft />

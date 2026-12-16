@@ -46,7 +46,8 @@ test.describe('Haku', () => {
       await expect(option).toHaveAttribute('aria-selected', 'false');
     }
 
-    const liveRegion = page.locator('[role="status"][aria-atomic="true"]');
+    // Hakulomakkeen live-alue (sivulla on myös sivunvaihdon ilmoittava live-alue)
+    const liveRegion = page.locator('form [role="status"][aria-atomic="true"]');
     await expect(liveRegion).toBeEmpty();
 
     // Nuoli alas korostaa ensimmäisen option — aria-live-alue päivittyy sen labelilla

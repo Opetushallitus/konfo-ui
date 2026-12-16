@@ -210,7 +210,22 @@ test.describe('Opintopolun etusivu', () => {
     await page.goto(ETUSIVU_URL);
     await getSearchInput(page).fill('au');
     await expect(getSearchButton(page)).toBeDisabled();
-    await expect(page.getByText('Syötä ainakin kolme merkkiä')).toBeVisible();
+    await expect(page.getByRole('tooltip')).toHaveText('Syötä ainakin kolme merkkiä');
+    // Ohje on myös hakukentän kuvaus, eikä tooltip nimeä Autocompleten kääre-elementtiä
+    await expect(getSearchInput(page)).toHaveAccessibleDescription(
+      /^Syötä ainakin kolme merkkiä/
+    );
+    await expect(page.locator('.MuiAutocomplete-root')).not.toHaveAttribute('aria-label');
+  });
+
+  test('Should announce the new page title after navigation', async ({ page }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opintopolku');
+    const announcer = page.getByRole('status').filter({ hasText: /Opintopolku$/ });
+    // Ensimmäisellä latauksella ei ilmoiteta
+    await expect(announcer).toHaveCount(0);
+    await page.getByRole('link', { name: 'Kielitutkinnot' }).first().click();
+    await expect(announcer).toHaveText('Kielitutkinnot - Opintopolku');
   });
 
   test('Should navigate to haku page with "Näytä kaikki" link', async ({ page }) => {

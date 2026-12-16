@@ -7,11 +7,13 @@ import { OphTypography } from '@opetushallitus/oph-design-system';
 // otsikkoon, jotta painettu painike ei katoa fokuksen alta ja ruudunlukija lukee uuden näkymän
 // otsikon. Vieritys hoidetaan erikseen (window.scrollTo), joten fokusoinnissa ei vieritetä.
 export const StepHeading = ({
+  id,
   focusKey,
   focusOnChange = true,
   sx,
   children,
 }: {
+  id?: string;
   focusKey?: string | number;
   focusOnChange?: boolean;
   sx?: SxProps<Theme>;
@@ -28,6 +30,7 @@ export const StepHeading = ({
   return (
     <OphTypography
       ref={ref}
+      id={id}
       variant="h1"
       tabIndex={-1}
       sx={[{ '&:focus': { outline: 'none' } }, ...(Array.isArray(sx) ? sx : [sx])]}>

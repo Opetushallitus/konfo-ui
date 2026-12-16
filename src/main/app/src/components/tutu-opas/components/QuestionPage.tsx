@@ -81,10 +81,14 @@ export const QuestionPage = ({
     return <ErrorMessage onRetry={goBackToStart} />;
   }
 
+  const headingId = 'tutu-opas-kysymys';
   const optionsLabelId = 'valitse-yksi-label';
   return (
     <>
-      <StepHeading focusKey={currentObject?.id} sx={{ marginBottom: theme.spacing(3) }}>
+      <StepHeading
+        id={headingId}
+        focusKey={currentObject?.id}
+        sx={{ marginBottom: theme.spacing(3) }}>
         {translation?.question}
       </StepHeading>
 
@@ -108,7 +112,8 @@ export const QuestionPage = ({
             answerOptions={answerOptions}
             setCurrentObject={setCurrentObject}
             tutuConfigObjects={tutuConfigObjects}
-            labelId={optionsLabelId}
+            // Vastausryhmän nimenä kysymys ja "Valitse yksi"
+            labelId={`${headingId} ${optionsLabelId}`}
           />
           <OphButton onClick={goBackToStart}>{t('tutu.aloita-alusta')}</OphButton>
         </>
