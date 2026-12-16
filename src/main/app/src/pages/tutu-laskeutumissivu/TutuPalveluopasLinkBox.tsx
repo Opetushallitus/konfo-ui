@@ -1,15 +1,14 @@
 import { Box, Paper } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
-import { ophColors, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
+import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { LandingpageSection } from '../common/LandingpageSection';
 import { OsioWithSingleNosto } from './useTutuLaskeutumissivuData';
-import { useId } from 'react';
 import Markdown from 'markdown-to-jsx/react';
 import { styled, theme } from '#/src/theme';
 import { useTranslation } from 'react-i18next';
 import { SmartLink } from '#/src/components/common/SmartLink';
-import { LINK_PAPER_SX } from '../common/utils';
+import { LINK_PAPER_SX, PAPER_LINK_CLASS } from '../common/utils';
 
 const StyledMarkdown = styled(Markdown)({
   marginTop: theme.spacing(1),
@@ -79,47 +78,38 @@ const NostoOtsikko = styled(OphTypography)({
   color: 'inherit',
 });
 
-const StyledOphLink = styled(OphLink)({
-  display: 'block',
-  '&:hover': {
-    textDecoration: 'none',
-  },
-  '&:focus-visible': {
-    textDecoration: 'none',
-    outlineOffset: 2,
-    outline: `2px solid ${ophColors.black}`,
-  },
-});
-
 export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) => {
   const { t } = useTranslation();
   const { nosto } = osio;
-  const headingId = useId();
   const href = nosto?.linkit?.[0]?.href;
 
   return nosto && href ? (
-    <LandingpageSection otsikko={osio.otsikko} headingId={headingId}>
-      {/* Koko laatikko toimii linkkinä ja klikattavana elementtinä, ei pelkästään StyledButton */}
-      <StyledOphLink component={SmartLink} href={href} aria-labelledby={headingId}>
-        <Nosto>
-          {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
-          <NostoTextContainer>
-            {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
-            {nosto.otsikko && (
-              <NostoOtsikko component="h3" variant="h3">
-                {nosto.otsikko}
-              </NostoOtsikko>
-            )}
-            {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
-            <StyledButtonLikeBox>
-              <OphTypography variant="body1" color="inherit">
+    <LandingpageSection otsikko={osio.otsikko}>
+      <Nosto>
+        {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
+        <NostoTextContainer>
+          {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
+          {nosto.otsikko && (
+            <NostoOtsikko component="h3" variant="h3">
+              {nosto.otsikko}
+            </NostoOtsikko>
+          )}
+          {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
+          {/* Painikkeen teksti on laatikon ainoa linkki. Linkin ::after-elementti venytetään koko
+            laatikon kokoiseksi (LINK_PAPER_SX), jolloin koko laatikko on klikattava. */}
+          <StyledButtonLikeBox>
+            <OphTypography variant="body1" color="inherit">
+              <SmartLink className={PAPER_LINK_CLASS} href={href}>
                 {t('tutu-laskeutumissivu.aloita-selvitys')}
-              </OphTypography>
-              <ArrowForward sx={{ marginLeft: theme.spacing(1), fontSize: 18 }} />
-            </StyledButtonLikeBox>
-          </NostoTextContainer>
-        </Nosto>
-      </StyledOphLink>
+              </SmartLink>
+            </OphTypography>
+            <ArrowForward
+              aria-hidden
+              sx={{ marginLeft: theme.spacing(1), fontSize: 18 }}
+            />
+          </StyledButtonLikeBox>
+        </NostoTextContainer>
+      </Nosto>
     </LandingpageSection>
   ) : null;
 };
