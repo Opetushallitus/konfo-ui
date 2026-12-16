@@ -5,12 +5,13 @@ import {
   AccordionSummary,
   Box,
   SxProps,
+  Typography,
 } from '@mui/material';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Sisalto } from '#/src/components/sivu/Sisalto';
 import { colors } from '#/src/colors';
-import { Heading } from '#/src/components/Heading';
+import { useHeadingLevel } from '#/src/components/useHeadingLevel';
 
 export type UseinKysyttyKysymys = {
   id: string;
@@ -20,13 +21,27 @@ export type UseinKysyttyKysymys = {
 
 // Usein kysytyt kysymykset -osio: kysymykset allekkain harmaina haitareina. Kysymys on haitarin
 // otsikko ja vastaus (markdown, voi sisältää muotoiltua tekstiä ja linkkejä) sen sisältö.
+// Haitarin otsikkotaso määräytyy HeadingBoundaryjen mukaan. Kun disableHeadings on päällä
+// (esim. markdowniin upotettuna, jossa ympäröivää otsikkotasoa ei tunneta), kysymykset
+// renderöidään otsikoiden sijaan div-elementteinä, jotta otsikkohierarkia ei rikkoudu.
 export const UseinKysytytKysymykset = ({
   kysymykset,
   sx,
+  disableHeadings = false,
 }: {
   kysymykset: Array<UseinKysyttyKysymys>;
   sx?: SxProps;
+  disableHeadings?: boolean;
 }) => {
+  const { level, component } = useHeadingLevel();
+  if (!disableHeadings && level === 0) {
+    throw new Error('UseinKysytytKysymykset used outside HeadingBoundary!');
+  }
+  // MUI:n Accordion käärii AccordionSummaryn oletuksena h3-elementtiin, joten otsikkotaso
+  // asetetaan sille eikä haitarin sisälle lisätä erillistä otsikkoa.
+  const headingSlotProps: { component: React.ElementType; 'aria-level'?: number } =
+    disableHeadings ? { component: 'div' } : { component, 'aria-level': level };
+
   return (
     <Box
       sx={{
@@ -41,6 +56,7 @@ export const UseinKysytytKysymykset = ({
           key={faq.id}
           disableGutters
           elevation={0}
+          slotProps={{ heading: headingSlotProps }}
           sx={{
             backgroundColor: colors.backgroundGrey,
             color: ophColors.grey900,
@@ -50,12 +66,13 @@ export const UseinKysytytKysymykset = ({
           <AccordionSummary
             expandIcon={<MaterialIcon icon="expand_more" />}
             sx={{ paddingX: 2.5, paddingY: 0.5 }}>
-            <Heading
+            <Typography
               variant="body1"
+              component="span"
               /**NOTE: ODS:n green2 ei tässä tarjoaisi saavutettavuuden kannalta tarpeeksi kontrastia harmaan taustan kanssa */
               sx={{ color: colors.green700 }}>
               {faq.kysymys}
-            </Heading>
+            </Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{

@@ -25,6 +25,7 @@ export const EmbeddedUseinKysytytKysymykset = ({
   return useinKysytytKysymykset.length > 0 ? (
     <UseinKysytytKysymykset
       kysymykset={useinKysytytKysymykset}
+      disableHeadings
       sx={{ marginBottom: 4, marginTop: 2 }}
     />
   ) : null;
