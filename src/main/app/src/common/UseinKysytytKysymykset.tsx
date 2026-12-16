@@ -19,7 +19,9 @@ export type UseinKysyttyKysymys = {
   vastaus?: string;
 };
 
-export const Kysymykset = ({
+// Usein kysytyt kysymykset -osio: kysymykset allekkain harmaina haitareina. Kysymys on haitarin
+// otsikko ja vastaus (markdown, voi sisältää muotoiltua tekstiä ja linkkejä) sen sisältö.
+export const UseinKysytytKysymykset = ({
   kysymykset,
   sx,
 }: {
@@ -70,19 +72,17 @@ export const Kysymykset = ({
   );
 };
 
-// Usein kysytyt kysymykset -osio: kysymykset allekkain harmaina haitareina. Kysymys on haitarin
-// otsikko ja vastaus (markdown, voi sisältää muotoiltua tekstiä ja linkkejä) sen sisältö.
-// Osiota ei näytetä, jos siinä ei ole kysymyksiä.
-export const UseinKysytytKysymykset = ({
+export const UseinKysytytKysymyksetWithHeading = ({
   otsikko,
   kysymykset,
 }: {
   otsikko?: string;
   kysymykset: Array<UseinKysyttyKysymys>;
 }) => {
+  // Osiota ei näytetä, jos siinä ei ole kysymyksiä.
   return kysymykset.length > 0 ? (
     <LandingpageSection otsikko={otsikko}>
-      <Kysymykset kysymykset={kysymykset} />
+      <UseinKysytytKysymykset kysymykset={kysymykset} />
     </LandingpageSection>
   ) : null;
 };
