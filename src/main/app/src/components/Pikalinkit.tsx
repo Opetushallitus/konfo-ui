@@ -1,20 +1,14 @@
 import React from 'react';
 
 import { Box, Grid, Link, Paper, useMediaQuery, useTheme } from '@mui/material';
-import { size } from 'lodash-es';
 import Markdown from 'markdown-to-jsx/react';
 
 import { colors } from '#/src/colors';
 import { styled } from '#/src/theme';
-import {
-  CfRecord,
-  ContentfulContent,
-  ContentfulPikalinkit,
-} from '#/src/types/ContentfulTypes';
+import { ContentfulContent } from '#/src/types/ContentfulTypes';
 
 import { InlineSvgIcon } from './common/InlineSvgIcon';
 import { MaterialIcon } from './common/MaterialIcon';
-import { ContentSection } from './ContentSection';
 import { Heading } from './Heading';
 
 const StyledList = styled('ul')({
@@ -84,7 +78,7 @@ const PikalinkkiGroup = (group: ContentfulContent) => {
   );
 };
 
-// Linkkiryhmät ruudukossa. Käytetään myös koulutukseen hakeutumisen laskeutumissivun oikopoluissa.
+// Linkkiryhmät ruudukossa. Käytetään koulutukseen hakeutumisen laskeutumissivun oikopoluissa.
 export const PikalinkkiGroups = ({ osiot }: { osiot: Array<ContentfulContent> }) => (
   <Grid spacing={3} container>
     {osiot.map((linkkiOsio) => (
@@ -103,21 +97,3 @@ export const PikalinkitPaper = styled(Paper)({
     outlineOffset: '2px',
   },
 });
-
-export const Pikalinkit = ({
-  pikalinkit,
-  content,
-}: {
-  pikalinkit?: ContentfulPikalinkit;
-  content: CfRecord<ContentfulContent>;
-}) => {
-  return size(pikalinkit?.osiot) > 0 ? (
-    <PikalinkitPaper elevation={0}>
-      <ContentSection heading={pikalinkit?.name}>
-        <PikalinkkiGroups
-          osiot={(pikalinkit?.osiot ?? []).map((osio) => content[osio?.id])}
-        />
-      </ContentSection>
-    </PikalinkitPaper>
-  ) : null;
-};

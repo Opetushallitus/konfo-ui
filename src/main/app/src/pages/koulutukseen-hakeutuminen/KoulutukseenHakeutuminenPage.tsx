@@ -11,7 +11,7 @@ import { Oikopolut } from './Oikopolut';
 import { useKoulutukseenHakeutuminenData } from './useKoulutukseenHakeutuminenData';
 import { Hero } from '../common/Hero';
 
-// Koulutukseen hakeutumisen laskeutumissivu, joka korvaa vanhan Konfon etusivun (KonfoEtusivu)
+// Koulutukseen hakeutumisen laskeutumissivu (Konfon etusivu)
 export const KoulutukseenHakeutuminenPage = () => {
   const {
     isLoading,
