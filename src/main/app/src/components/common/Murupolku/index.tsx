@@ -31,6 +31,8 @@ const BreadcrumbList = styled('ol')({
   listStyle: 'none',
 });
 
+const FOCUS_RING_SPACE = '4px';
+
 const BreadcrumbListItem = styled('li')({
   display: 'block',
   flex: '0 0 auto',
@@ -38,6 +40,10 @@ const BreadcrumbListItem = styled('li')({
   overflow: 'hidden',
   whiteSpace: 'nowrap',
   minWidth: 0,
+  // overflow: hidden (tekstin ellipsistä varten) leikkaisi painikkeiden ulkopuolisen
+  // fokusrenkaan (4px). Varataan sille tila paddingilla ja kumotaan se negatiivisella marginilla.
+  padding: FOCUS_RING_SPACE,
+  margin: `-${FOCUS_RING_SPACE}`,
   '&:last-child': {
     flex: '1 1 0%',
   },
