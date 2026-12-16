@@ -72,7 +72,13 @@ export const Nostot = ({ osio }: { osio: SivuOsio }) => {
 // sekä Tutu-laskeutumissivun päätöksen hakeminen ja usein kysytyt kysymykset):
 // laatikoissa kuva ylhäällä (jos nostolla on kuva), sen alla vihreä otsikko, pieni teksti ja nuoli.
 // Isoilla näytöillä neljä laatikkoa rinnakkain.
-export const NostoOsio = ({ osio }: { osio: SivuOsio }) => (
+export const NostoOsio = ({
+  osio,
+  maxNumOfColumns = 4,
+}: {
+  osio: SivuOsio;
+  maxNumOfColumns?: number;
+}) => (
   <SivuSection osio={osio}>
     <Box
       sx={{
@@ -80,9 +86,9 @@ export const NostoOsio = ({ osio }: { osio: SivuOsio }) => (
         gridTemplateColumns: {
           xs: '1fr',
           sm: 'repeat(2, 1fr)',
-          lg: 'repeat(4, 1fr)',
+          lg: `repeat(${maxNumOfColumns}, 1fr)`,
         },
-        gap: 4,
+        gap: 2,
       }}>
       <Nostot osio={osio} />
     </Box>

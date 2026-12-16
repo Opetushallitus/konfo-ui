@@ -5,7 +5,6 @@ import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
 import { Yhteystiedot } from '../common/Yhteystiedot';
-import { VideotOsio } from './VideotOsio';
 import { useMediaQuery } from '@mui/system';
 import { theme } from '#/src/theme';
 import { Hero } from '../common/Hero';
@@ -38,7 +37,7 @@ export const TutuLaskeutumissivu = () => {
             <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
             <NostoOsio osio={paatoksenHakeminen} />
             <NostoOsio osio={tutuUKK} />
-            <VideotOsio osio={videot} />
+            <NostoOsio osio={videot} maxNumOfColumns={3} />
             <Yhteystiedot yhteystiedot={yhteystiedot} />
           </WithSideMargins>
         </>
