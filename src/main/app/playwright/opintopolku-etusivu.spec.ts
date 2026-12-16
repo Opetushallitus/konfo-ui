@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { Page } from '@playwright/test';
 import { expect, test } from './test-fixtures';
 
@@ -242,6 +243,59 @@ test.describe('Opintopolun etusivu', () => {
       page,
       '/konfo/fi/haku/auto?koulutustyyppi=lk&order=desc&size=20&sort=score'
     );
+  });
+
+  test('Filter popovers should be named dialogs with accessible filter buttons', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    const rajaaButton = getRajaaButton(page);
+    await expect(rajaaButton).toHaveAttribute('aria-haspopup', 'dialog');
+    await rajaaButton.click();
+
+    const rajaaDialog = page.getByRole('dialog', { name: 'Rajaa etsimääsi' });
+    await expect(rajaaDialog).toBeVisible();
+    // Valitse-painikkeen nimessä on rajaimen nimi, eikä rajaimen nimi ole otsikko
+    const koulutustyyppiButton = rajaaDialog.getByRole('button', {
+      name: 'Valitse Koulutustyyppi',
+    });
+    await expect(koulutustyyppiButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(rajaaDialog.getByRole('heading')).toHaveCount(0);
+
+    await koulutustyyppiButton.click();
+    // Modaalinen popover piilottaa taustan saavutettavuuspuusta, joten painike haetaan testId:llä
+    await expect(page.getByTestId('valitse_koulutustyyppi')).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+    const koulutustyyppiDialog = page.getByRole('dialog', { name: 'Koulutustyyppi' });
+    // Rivi on ainoa checkbox: sisällä ei ole toista checkboxia eikä muita painikkeita
+    const amkCheckbox = koulutustyyppiDialog.getByRole('checkbox', {
+      name: 'Ammattikorkeakoulujen koulutukset',
+      exact: true,
+    });
+    await expect(amkCheckbox).toHaveCount(1);
+    await expect(amkCheckbox.getByRole('button')).toHaveCount(0);
+    await expect(amkCheckbox.getByRole('checkbox')).toHaveCount(0);
+
+    const results = await new AxeBuilder({ page })
+      .withRules([
+        'nested-interactive',
+        'region',
+        'duplicate-id-aria',
+        'aria-valid-attr-value',
+      ])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    expect(results.incomplete.filter((r) => r.id === 'duplicate-id-aria')).toEqual([]);
+  });
+
+  test('Language selection should not be a heading and should have unique ids', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(page.getByRole('heading', { name: 'Suomi' })).toHaveCount(0);
+    await expect(page.locator('#language-accordion-content')).toHaveCount(1);
   });
 
   test('Should reset search keyword when returning to etusivu', async ({ page }) => {

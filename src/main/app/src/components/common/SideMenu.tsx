@@ -25,8 +25,10 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { MobileLanguageSelection } from '#/src/components/common/MobileLanguageSelection';
 import { WithOphTheme } from '#/src/components/common/WithOphTheme';
 import {
+  BACK_BUTTON_ATTR,
   SidebarBackButton,
   SidebarValikko,
+  VALIKKO_ID_ATTR,
 } from '#/src/components/common/SidebarValikko';
 import { SIDEMENU_WIDTH } from '#/src/constants';
 import { useContentful } from '#/src/hooks/useContentful';
@@ -167,10 +169,37 @@ export const SideMenu = (props: {
   const [selected, setSelected] = useState<Array<string>>([]);
   const [search, setSearch] = useState('');
 
+  // Valikkotason vaihtuessa painettu painike poistuu, joten fokus siirretään valikon
+  // renderöinnin jälkeen: alivalikkoon siirryttäessä paluupainikkeeseen ja takaisin
+  // palattaessa painikkeeseen, josta alivalikko avattiin.
+  const valikotRef = useRef<HTMLDivElement>(null);
+  const focusSelectorRef = useRef<string | null>(null);
+  useEffect(() => {
+    const selector = focusSelectorRef.current;
+    if (selector) {
+      focusSelectorRef.current = null;
+      const container = valikotRef.current;
+      // Jos kohdetta ei löydy (esim. alivalikko näytetään osiona eikä painikkeena), fokus
+      // valikon ensimmäiseen painikkeeseen tai linkkiin, ettei se katoa
+      (
+        container?.querySelector<HTMLElement>(selector) ??
+        container?.querySelector<HTMLElement>('button, a[href]')
+      )?.focus();
+    }
+  }, [selected]);
+
   const { paavalikko, valikko } = data;
-  const selectValikko = (newValikkoId: string) =>
+  const selectValikko = (newValikkoId: string) => {
+    focusSelectorRef.current = `[${BACK_BUTTON_ATTR}]`;
     setSelected([...selected, newValikkoId]);
-  const popSelected = () => setSelected(selected.slice(0, -1));
+  };
+  const popSelected = () => {
+    const poppedId = last(selected);
+    focusSelectorRef.current = poppedId
+      ? `[${VALIKKO_ID_ATTR}="${CSS.escape(poppedId)}"]`
+      : null;
+    setSelected(selected.slice(0, -1));
+  };
   const lastSelected = last(selected);
   const selectedValikko = lastSelected ? valikko?.[lastSelected] : undefined;
 
@@ -265,7 +294,7 @@ export const SideMenu = (props: {
             <MobileLanguageSelection />
           </Box>
         </Stack>
-        <Box>
+        <Box ref={valikotRef}>
           {isLoading ? (
             <LoadingCircle />
           ) : (

@@ -86,6 +86,22 @@ test.describe('Sisällön päälle avautuva sivuvalikko', () => {
     await expect.poll(() => isContentInert(page)).toBe(false);
   });
 
+  test('Focus moves to the back button when opening a submenu and back when returning', async ({
+    page,
+  }) => {
+    await openMenu(page);
+    const submenuButton = page.locator('#side-menu [data-valikko-id]').first();
+    const valikkoId = await submenuButton.getAttribute('data-valikko-id');
+
+    await submenuButton.click();
+    await expect(page.locator('#side-menu [data-valikko-back]')).toBeFocused();
+
+    await page.locator('#side-menu [data-valikko-back]').click();
+    await expect(
+      page.locator(`#side-menu [data-valikko-id="${valikkoId}"]`)
+    ).toBeFocused();
+  });
+
   test('Should pass accessibility checks with the menu open', async ({ page }) => {
     await openMenu(page);
     await expectPageAccessibilityOk(page);

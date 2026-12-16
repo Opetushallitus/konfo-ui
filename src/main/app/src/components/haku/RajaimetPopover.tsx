@@ -69,7 +69,8 @@ export const RajaaPopoverButton = ({
     <Box sx={{ display: 'flex', alignItems: 'center' }}>
       <Divider orientation="vertical" flexItem />
       <Button
-        aria-describedby={POPOVER_ID}
+        aria-controls={isPopoverOpen ? POPOVER_ID : undefined}
+        aria-haspopup="dialog"
         aria-expanded={isPopoverOpen}
         endIcon={
           isLoading ? (
@@ -96,6 +97,7 @@ export const RajaimetPopover = ({
   anchorEl: HTMLButtonElement | null;
   setAnchorEl: (el: HTMLButtonElement | null) => void;
 }) => {
+  const { t } = useTranslation();
   const isPopoverOpen = Boolean(anchorEl);
 
   const handleClose = () => {
@@ -117,7 +119,9 @@ export const RajaimetPopover = ({
         vertical: 'top',
         horizontal: 'center',
       }}
-      sx={{ display: { xs: 'none', md: 'block' } }}>
+      sx={{ display: { xs: 'none', md: 'block' } }}
+      // Popover on modaalinen, joten se merkitään nimetyksi dialogiksi
+      slotProps={{ paper: { role: 'dialog', 'aria-label': t('haku.rajaa') } }}>
       <ArrowBox>
         <HakupalkkiFilters />
       </ArrowBox>

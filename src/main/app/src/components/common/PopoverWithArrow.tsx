@@ -35,6 +35,8 @@ type Props = {
   marginTop: string | number;
   onClose: PopoverProps['onClose'];
   open: boolean;
+  // Popoverin sisällön nimeävän elementin id. Popover on modaalinen, joten se merkitään dialogiksi.
+  labelledBy?: string;
 };
 
 export const PopoverWithArrow = ({
@@ -43,6 +45,7 @@ export const PopoverWithArrow = ({
   marginTop,
   onClose,
   open,
+  labelledBy,
 }: Props) => {
   return (
     <StyledPopover
@@ -58,7 +61,10 @@ export const PopoverWithArrow = ({
         vertical: 'top',
         horizontal: 'left',
       }}
-      marginTop={marginTop}>
+      marginTop={marginTop}
+      slotProps={{
+        paper: { role: 'dialog', 'aria-labelledby': labelledBy },
+      }}>
       <ArrowBox>{content}</ArrowBox>
     </StyledPopover>
   );

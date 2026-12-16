@@ -22,7 +22,7 @@ const truncateStyles = {
   minWidth: 0,
 } as const;
 
-const classes = {
+export const classes = {
   home: `${PREFIX}-home`,
   arrow: `${PREFIX}-arrow`,
   link: `${PREFIX}Link`,

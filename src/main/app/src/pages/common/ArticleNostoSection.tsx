@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Box, Paper, useMediaQuery } from '@mui/material';
 import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-system';
@@ -31,6 +31,10 @@ export const ArticleNostoSection = ({
 }) => {
   const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
+  // Ensimmäisen esiin tulevan laatikon indeksi, johon fokus siirretään "Näytä kaikki"
+  // -painikkeen jälkeen (painike poistuu, joten fokus katoaisi muuten)
+  const focusIndexRef = useRef<number | null>(null);
 
   const isLgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
 
@@ -39,9 +43,19 @@ export const ArticleNostoSection = ({
     expandable && !showAll ? osio.nostot.slice(0, firstRowCount) : osio.nostot;
   const hasHidden = nostot.length < osio.nostot.length;
 
+  useEffect(() => {
+    const focusIndex = focusIndexRef.current;
+    if (showAll && focusIndex !== null) {
+      focusIndexRef.current = null;
+      const card = gridRef.current?.children[focusIndex];
+      card?.querySelector<HTMLElement>('a[href]')?.focus();
+    }
+  }, [showAll]);
+
   return osio.nostot.length > 0 ? (
     <LandingpageSection otsikko={osio.otsikko}>
       <Box
+        ref={gridRef}
         sx={{
           display: 'grid',
           gridTemplateColumns: {
@@ -136,7 +150,12 @@ export const ArticleNostoSection = ({
       </Box>
       {hasHidden && (
         <Box sx={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
-          <OphButton variant="contained" onClick={() => setShowAll(true)}>
+          <OphButton
+            variant="contained"
+            onClick={() => {
+              focusIndexRef.current = nostot.length;
+              setShowAll(true);
+            }}>
             {t('näytä-kaikki')}
           </OphButton>
         </Box>

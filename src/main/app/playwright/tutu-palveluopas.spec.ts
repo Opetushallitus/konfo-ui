@@ -99,13 +99,28 @@ test.describe('Tutkintojen tunnustamisen palveluopas', () => {
     await expect(startHeading).toBeFocused();
   });
 
-  test('Breadcrumb drawer should have a named close button', async ({ page }) => {
+  test('Breadcrumb drawer should be a named dialog with the full path as a list', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page
       .getByRole('navigation', { name: 'Murupolku' })
       .getByRole('button', { name: '...' })
       .click();
-    const closeButton = page.getByRole('button', { name: 'Sulje', exact: true });
+    const drawer = page.getByRole('dialog', { name: 'Murupolku' });
+    await expect(drawer.getByRole('listitem')).toHaveText([
+      'Etusivu',
+      'Tutkintojen tunnustaminen',
+      'Tutkintojen tunnustamisen palveluopas',
+    ]);
+    // Nimiä ei katkaista ellipsiksella
+    const lastItemText = drawer.locator('[aria-current="page"]');
+    expect(
+      await lastItemText.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)
+    ).toBe(true);
+    await expect(lastItemText).toHaveCSS('white-space', 'normal');
+
+    const closeButton = drawer.getByRole('button', { name: 'Sulje', exact: true });
     await expect(closeButton).toBeVisible();
     await closeButton.click();
     await expect(closeButton).toBeHidden();
