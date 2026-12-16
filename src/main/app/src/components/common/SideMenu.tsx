@@ -246,7 +246,7 @@ export const SideMenu = (props: {
               {selectedValikko && (
                 <SidebarBackButton valikko={selectedValikko} deselect={popSelected} />
               )}
-              {osiot.map((osio, index) => (
+              {osiot.map((osio) => (
                 <Fragment key={osio.id}>
                   <SidebarValikko
                     name={osio.name}
@@ -254,21 +254,6 @@ export const SideMenu = (props: {
                     links={osio.links}
                     closeMenu={closeOverlayMenu}
                   />
-                  {/* Tutkintojen tunnustaminen näytetään toisena olevan ("Hae koulutukseen") valikon jälkeen */}
-                  {!selectedValikko && index === 1 && (
-                    <SidebarValikko
-                      name={t('tutu.tutu')}
-                      select={selectValikko}
-                      links={[]}
-                      internalLinks={[
-                        {
-                          name: t('tutu.tutu-opas.tutu-opas'),
-                          href: '/tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
-                        },
-                      ]}
-                      closeMenu={closeOverlayMenu}
-                    />
-                  )}
                 </Fragment>
               ))}
             </>
