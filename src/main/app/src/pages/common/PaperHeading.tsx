@@ -20,7 +20,12 @@ const PaperHeadingContent = ({
           component={SmartLink}
           className={PAPER_LINK_CLASS}
           href={to}
-          target={target}>
+          target={target}
+          sx={{
+            '&:focus-visible': {
+              outline: 'none',
+            },
+          }}>
           {children}
         </OphLink>
       ) : (
@@ -77,7 +82,12 @@ export const PaperHeading = ({
   return (
     <OphTypography
       component="h3"
-      sx={{ fontSize, color, fontWeight, wordBreak: 'break-word' }}>
+      sx={{
+        fontSize,
+        color,
+        fontWeight,
+        wordBreak: 'break-word',
+      }}>
       <PaperHeadingContent to={to} linkShouldOpenInNewTab={!isKonfoLink}>
         {otsikkoWithExternalDomain(!isKonfoLink, otsikko, to)}
       </PaperHeadingContent>
