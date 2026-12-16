@@ -7,22 +7,25 @@ import { PageSectionHeading } from '#/src/components/PageSectionHeading';
 // ja sisällön välillä. Käyttäjä päättää, näytetäänkö osio (esim. ei näytetä, jos se on tyhjä).
 // Otsikko nimeää osion, jolloin se on ruudunlukijalle nimetty alue (region-maamerkki).
 // headingId:n avulla otsikkoon voi viitata myös osion sisältä (esim. aria-labelledby).
+// Ilman otsikkoa osiota ei nimetä, jolloin se ei ole maamerkki.
 export const LandingpageSection = ({
   otsikko,
-  headingId,
   children,
 }: {
   otsikko?: string;
-  headingId?: string;
   children: React.ReactNode;
 }) => {
-  const generatedHeadingId = useId();
-  const id = headingId ?? generatedHeadingId;
+  const headingId = useId();
   return (
-    <Box component="section" aria-labelledby={id} sx={{ marginTop: { xs: 6, md: 8 } }}>
-      <PageSectionHeading component="h2" id={id}>
-        {otsikko}
-      </PageSectionHeading>
+    <Box
+      component={otsikko ? 'section' : 'div'}
+      aria-labelledby={otsikko ? headingId : undefined}
+      sx={{ marginTop: { xs: 6, md: 8 } }}>
+      {otsikko ? (
+        <PageSectionHeading component="h2" id={headingId}>
+          {otsikko}
+        </PageSectionHeading>
+      ) : null}
       {children}
     </Box>
   );
