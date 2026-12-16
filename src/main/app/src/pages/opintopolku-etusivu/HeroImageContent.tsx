@@ -14,25 +14,25 @@ const HERO_DESKTOP_CONTENT_OVERLAP = '7%';
 // Tekstin yläetäisyys: täysi arvo heron täydellä leveydellä ja pienenee kapeammalla nopeammin kuin
 // kuvan korkeus, niin että se on 0 jo TEXT_TOP_ZERO_WIDTH-levyisellä herolla. (Aito eksponenttikäyrä
 // ei onnistu CSS:llä, koska pituutta ei voi muuttaa luvuksi pow()/exp()-funktioille.)
-const TEXT_TOP_MAX_PX = 180;
-const TEXT_TOP_ZERO_WIDTH = 700;
+const TEXT_TOP_MAX_PX = 120;
+const TEXT_TOP_ZERO_WIDTH = 900;
 const TEXT_TOP_SLOPE =
   TEXT_TOP_MAX_PX / (OPINTOPOLKU_ETUSIVU_MAX_WIDTH - TEXT_TOP_ZERO_WIDTH);
 const TEXT_TOP_MARGIN = `clamp(0px, calc((100cqw - ${TEXT_TOP_ZERO_WIDTH}px) * ${TEXT_TOP_SLOPE.toFixed(4)}), ${TEXT_TOP_MAX_PX}px)`;
 
-const TITLE_LINE_HEIGHT = 1.4;
-
-// Mobiilissa otsikko pienenee näkymän leveyden mukana (n. 29px Galaxy S9+:n 412px leveydellä)
-const MOBILE_TITLE_FONT_SIZE = 'clamp(26px, 7vw, 30px)';
+// Teeman (OphThemeRoute) h1Frontpage-variantin mobiilikoko ja riviväli, joiden avulla
+// mobiilissa lasketaan, kuinka paljon otsikkoa nostetaan kuvan päälle
+const TITLE_LINE_HEIGHT = 1.1;
+const MOBILE_TITLE_FONT_SIZE = '36px';
 
 // Mobiilissa otsikon ja sen alaviivan alareuna on näin paljon kuvan alareunan yläpuolella.
 // Skaalautuu näkymän leveyden mukana kuten kuvan korkeuskin.
-const MOBILE_TEXT_LIFT = '3vw';
+const MOBILE_TEXT_LIFT = '6vw';
 
 const HeroWrapper = styled(Box)(({ theme }) => {
   // Mobiilin alaviivan korkeus ja pystymarginaalit
   const mobileHrHeight = 2;
-  const mobileHrMargin = theme.spacing(1);
+  const mobileHrMargin = theme.spacing(1.5);
   return {
     position: 'relative',
     maxWidth: `${OPINTOPOLKU_ETUSIVU_MAX_WIDTH}px`,
@@ -45,12 +45,14 @@ const HeroWrapper = styled(Box)(({ theme }) => {
       color: 'inherit',
     },
     '& h1': {
-      fontSize: `clamp(30px, ${((64 / OPINTOPOLKU_ETUSIVU_MAX_WIDTH) * 100).toFixed(2)}vw, 64px)`,
-      margin: 0,
-      lineHeight: TITLE_LINE_HEIGHT,
-      [theme.breakpoints.down('sm')]: {
-        fontSize: MOBILE_TITLE_FONT_SIZE,
+      // Mobiilissa teeman tyyli, isoilla näytöillä otsikko pienenee kuvan mukana
+      ...theme.typography.h1Frontpage,
+      [theme.breakpoints.up('sm')]: {
+        fontSize: `clamp(34px, ${((64 / OPINTOPOLKU_ETUSIVU_MAX_WIDTH) * 100).toFixed(2)}vw, 64px)`,
+        lineHeight: 1.4,
+        letterSpacing: 'normal',
       },
+      margin: 0,
     },
     '& hr': {
       border: 'none',
@@ -58,7 +60,7 @@ const HeroWrapper = styled(Box)(({ theme }) => {
       display: 'inline-block',
       height: '4px',
       backgroundColor: 'white',
-      margin: theme.spacing(2, 0),
+      margin: theme.spacing(3, 0, 2, 0),
       [theme.breakpoints.down('md')]: {
         margin: `${mobileHrMargin} 0`,
         height: `${mobileHrHeight}px`,
@@ -68,14 +70,18 @@ const HeroWrapper = styled(Box)(({ theme }) => {
       },
     },
     '& p': {
+      // Mobiilissa teeman tyyli
+      ...theme.typography.ingress,
+      [theme.breakpoints.between('md', 'lg')]: {
+        fontSize: '20px',
+      },
+      [theme.breakpoints.between('sm', 'md')]: {
+        fontSize: '17px',
+        fontWeight: 600,
+        lineHeight: 1.2,
+      },
       margin: 0,
       padding: 0,
-      fontSize: '18px',
-      [theme.breakpoints.down('md')]: {
-        fontSize: '16px',
-        lineHeight: 1.4,
-      },
-      fontWeight: 600,
     },
     '& .hero-image': {
       display: 'block',

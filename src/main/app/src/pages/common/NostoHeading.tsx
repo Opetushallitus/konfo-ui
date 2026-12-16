@@ -14,20 +14,23 @@ export type NostoHeadingLinkProps = {
 // linkin nimeksi vain otsikon. Linkkikomponentin voi vaihtaa linkComponent-propilla.
 export const NostoHeading = ({
   color = 'inherit',
-  fontWeight = 400,
-  fontSize = '18px',
+  size = 'small',
   to,
   otsikko,
   linkComponent: LinkComponent = SmartLink,
 }: {
   color?: string;
-  fontWeight?: number;
-  fontSize?: string;
+  size?: 'medium' | 'small';
   to?: string;
   otsikko?: string;
   linkComponent?: React.ComponentType<NostoHeadingLinkProps>;
 }) => (
-  <OphTypography component="h3" sx={{ fontSize, color, fontWeight }}>
+  <OphTypography
+    component="h3"
+    sx={{
+      typography: size === 'medium' ? 'cardHeadingMedium' : 'cardHeadingSmall',
+      color,
+    }}>
     {to ? (
       <LinkComponent className={PAPER_LINK_CLASS} href={to}>
         {otsikko}

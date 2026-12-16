@@ -104,7 +104,7 @@ export const Koulutustieto = ({ osio }: { osio: SivuOsio }) => (
               <InlineSvgIcon src={nosto.kuvaUrl} aria-hidden sx={{ fontSize: '64px' }} />
             )}
             <NostoHeading
-              fontSize="20px"
+              size="medium"
               to={singleNostoLink?.href}
               otsikko={nosto.otsikko}
             />

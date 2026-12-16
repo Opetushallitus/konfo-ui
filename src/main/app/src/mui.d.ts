@@ -20,6 +20,18 @@ declare module '@mui/material/styles' {
 
   interface Palette extends CustomPalette {}
   interface PaletteOptions extends CustomPaletteOptions {}
+
+  // Uusien laskeutumissivujen typografiavariantit, jotka määritellään vain OphThemeRoutessa.
+  // OphTypographyn variant-prop ei hyväksy näitä, joten niitä käytetään sx={{ typography: 'ingress' }}.
+  interface CustomTypographyVariants {
+    h1Frontpage: React.CSSProperties;
+    ingress: React.CSSProperties;
+    cardHeadingMedium: React.CSSProperties;
+    cardHeadingSmall: React.CSSProperties;
+  }
+
+  interface TypographyVariants extends CustomTypographyVariants {}
+  interface TypographyVariantsOptions extends Partial<CustomTypographyVariants> {}
 }
 
 declare module '@mui/material/Button' {

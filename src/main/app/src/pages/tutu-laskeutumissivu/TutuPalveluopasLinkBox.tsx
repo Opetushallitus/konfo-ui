@@ -13,7 +13,7 @@ import { LINK_PAPER_SX } from '../common/utils';
 
 const StyledMarkdown = styled(Markdown)({
   marginTop: theme.spacing(1),
-  lineHeight: 1.5,
+  lineHeight: 1.4,
   fontSize: 16,
   '& p': {
     margin: 0,
@@ -76,9 +76,7 @@ const NostoTyyppi = styled(OphTypography)({
 });
 
 const NostoOtsikko = styled(OphTypography)({
-  fontSize: 20,
   color: 'inherit',
-  fontWeight: 600,
 });
 
 const StyledOphLink = styled(OphLink)({
@@ -112,7 +110,9 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
             <NostoTextContainer>
               {nosto.tyyppi && <NostoTyyppi>{nosto.tyyppi}</NostoTyyppi>}
               {nosto.otsikko && (
-                <NostoOtsikko component="h3">{nosto.otsikko}</NostoOtsikko>
+                <NostoOtsikko component="h3" variant="h3">
+                  {nosto.otsikko}
+                </NostoOtsikko>
               )}
               {nosto.teksti && <StyledMarkdown>{nosto.teksti}</StyledMarkdown>}
               <StyledButtonLikeBox>

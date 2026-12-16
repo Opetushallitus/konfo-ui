@@ -10,13 +10,15 @@ import { NostoType, SivuOsio } from './types';
 
 type BasicNostoProps = {
   withArrowIcon?: boolean;
-  bodyFontSize?: string;
+  bodyFontSize?: 'small' | 'medium';
+  headingSize?: 'small' | 'medium';
 };
 
 const BasicNosto = ({
   nosto,
   withArrowIcon = true,
-  bodyFontSize = '14px',
+  bodyFontSize = 'small',
+  headingSize = 'medium',
 }: {
   nosto: NostoType;
 } & BasicNostoProps) => {
@@ -47,15 +49,17 @@ const BasicNosto = ({
         }}>
         <NostoHeading
           color={ophColors.green2}
-          fontSize="20px"
-          fontWeight={400}
+          size={headingSize}
           to={nosto.linkit?.[0]?.href}
           otsikko={nosto.otsikko}
           linkComponent={NostoHeadingDomainLink}
         />
         <OphTypography
-          variant="body2"
-          sx={{ color: 'inherit', flexGrow: 1, fontSize: bodyFontSize }}>
+          variant={bodyFontSize === 'medium' ? 'body1' : 'body2'}
+          sx={{
+            color: 'inherit',
+            flexGrow: 1,
+          }}>
           {nosto.teksti}
         </OphTypography>
         {withArrowIcon && (
@@ -75,6 +79,7 @@ export const BasicNostot = ({
   osio,
   withArrowIcon,
   bodyFontSize,
+  headingSize,
 }: {
   osio: SivuOsio;
 } & BasicNostoProps) => {
@@ -87,6 +92,7 @@ export const BasicNostot = ({
             key={nosto.id}
             withArrowIcon={withArrowIcon}
             bodyFontSize={bodyFontSize}
+            headingSize={headingSize}
           />
         );
       })}
@@ -103,6 +109,7 @@ export const BasicNostoSection = ({
   maxNumOfColumns = 4,
   withArrowIcon,
   bodyFontSize,
+  headingSize,
 }: {
   osio: SivuOsio;
   maxNumOfColumns?: number;
@@ -122,6 +129,7 @@ export const BasicNostoSection = ({
         osio={osio}
         withArrowIcon={withArrowIcon}
         bodyFontSize={bodyFontSize}
+        headingSize={headingSize}
       />
     </Box>
   </SivuSection>

@@ -48,7 +48,6 @@ export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) => (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingRight: 4 }}>
             <Box component="img" src={nosto.kuvaUrl} alt="" sx={{ height: '40px' }} />
             <NostoHeading
-              fontWeight={400}
               color={ophColors.green2}
               to={nosto.linkit?.[0]?.href}
               otsikko={nosto.otsikko}
