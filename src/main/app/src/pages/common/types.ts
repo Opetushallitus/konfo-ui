@@ -22,9 +22,4 @@ export type SivuOsio = {
   nostot: Array<NostoType>;
 };
 
-export type YhteystiedotType = {
-  otsikko?: string;
-  sisalto?: string;
-};
-
 export type NostoRef = { id: string } | undefined;

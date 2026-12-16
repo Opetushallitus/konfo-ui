@@ -1,10 +1,11 @@
 import { Box } from '@mui/material';
-import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
+import { OphTypography } from '@opetushallitus/oph-design-system';
 import { preload } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { styled } from '#/src/theme';
+import { HorizontalLine } from './HorizontalLine';
 
 const HERO_MAX_WIDTH = 1440;
 
@@ -50,16 +51,6 @@ export const HeroWrapper = styled(Box, {
       paddingLeft: theme.spacing(3),
     },
   },
-  '& hr': {
-    border: 'none',
-    width: '65px',
-    height: '4px',
-    backgroundColor: ophColors.green2,
-    margin: theme.spacing(1, 0),
-    [theme.breakpoints.down('md')]: {
-      height: '2px',
-    },
-  },
 }));
 
 export const Hero = ({
@@ -99,7 +90,7 @@ export const HeroContent = ({
   return (
     <>
       <OphTypography variant="h1">{t(`${translationKey}.otsikko`)}</OphTypography>
-      <hr />
+      <HorizontalLine />
       <OphTypography component="p" sx={{ fontSize: '20px', marginBottom: 2 }}>
         {t(`${translationKey}.ingressi`)}
       </OphTypography>
