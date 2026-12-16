@@ -8,7 +8,7 @@ import { Yhteystiedot } from '../common/Yhteystiedot';
 import { useMediaQuery } from '@mui/system';
 import { theme } from '#/src/theme';
 import { Hero } from '../common/Hero';
-import { NostoOsio } from '../common/NostoOsio';
+import { BasicNostoSection } from '../common/BasicNostoSection';
 
 export const TutuLaskeutumissivu = () => {
   const {
@@ -35,9 +35,9 @@ export const TutuLaskeutumissivu = () => {
           <Hero kuvaDesktop={backgroundImage} translationKey="tutu-laskeutumissivu" />
           <WithSideMargins>
             <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
-            <NostoOsio osio={paatoksenHakeminen} />
-            <NostoOsio osio={tutuUKK} />
-            <NostoOsio osio={videot} maxNumOfColumns={3} withArrowIcon={false} />
+            <BasicNostoSection osio={paatoksenHakeminen} />
+            <BasicNostoSection osio={tutuUKK} />
+            <BasicNostoSection osio={videot} maxNumOfColumns={3} withArrowIcon={false} />
             <Yhteystiedot yhteystiedot={yhteystiedot} />
           </WithSideMargins>
         </>
