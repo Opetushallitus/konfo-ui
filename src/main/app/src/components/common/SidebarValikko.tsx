@@ -1,7 +1,4 @@
-import React, { useId } from 'react';
-
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useId } from 'react';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
@@ -55,8 +52,6 @@ const menuItemStyles = {
   },
 } as const;
 
-const MenuLink = styled('a')(menuItemStyles);
-
 // Valikon avaaminen tai sulkeminen ei ole navigointia, joten niihin käytetään painiketta.
 const MenuButton = styled('button')({
   ...menuItemStyles,
@@ -81,6 +76,9 @@ const IconBox = styled('span')({
   minWidth: '48px',
 });
 
+// SmartLink (RouterLink) lisää linkkiin sovelluksen basenamen (/konfo), joten linkki toimii myös avattaessa uuteen välilehteen
+const MenuSmartLink = styled(SmartLink)(menuItemStyles);
+
 const SivuItem = ({
   name,
   href,
@@ -88,16 +86,14 @@ const SivuItem = ({
 }: {
   name: string;
   href: string;
-  onClick: (e: React.MouseEvent, href: string) => void;
+  onClick: () => void;
 }) => (
   <BorderedItem>
-    <MenuLink href={href} onClick={(e) => onClick(e, href)}>
+    <MenuSmartLink href={href} onClick={onClick}>
       <MenuText>{name}</MenuText>
-    </MenuLink>
+    </MenuSmartLink>
   </BorderedItem>
 );
-
-const MenuSmartLink = styled(SmartLink)(menuItemStyles);
 
 const LinkkiItem = ({
   linkki,
@@ -174,17 +170,9 @@ export const SidebarValikko = (props: {
   name: string;
   links: Array<ContentfulLink>;
 }) => {
-  const navigate = useNavigate();
-  const { i18n } = useTranslation();
   const { forwardTo, data } = useContentful();
   const { select, closeMenu, name, links } = props;
   const headingId = useId();
-
-  const forwardToPage = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    navigate(href);
-    closeMenu();
-  };
 
   return (
     <nav aria-labelledby={headingId}>
@@ -197,8 +185,8 @@ export const SidebarValikko = (props: {
                 <SivuItem
                   key={`sivu-item-${i.id}`}
                   name={i.name}
-                  href={`/${i18n.language}${forwardTo(i.id)}`}
-                  onClick={forwardToPage}
+                  href={forwardTo(i.id)}
+                  onClick={closeMenu}
                 />
               );
             case 'linkki': {
