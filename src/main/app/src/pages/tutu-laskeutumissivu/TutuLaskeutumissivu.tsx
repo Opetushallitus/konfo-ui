@@ -1,13 +1,15 @@
 import { Box } from '@mui/material';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 
-import { HeroImageContent } from '#/src/pages/tutu-laskeutumissivu/HeroImageContent';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
 import { Yhteystiedot } from './Yhteystiedot';
 import { VideotOsio } from './VideotOsio';
 import { KielitutkinnotNostoOsio } from '../kielitutkinnot/KielitutkinnotNostoOsio';
+import { useMediaQuery } from '@mui/system';
+import { theme } from '#/src/theme';
+import { Hero } from '../common/Hero';
 
 export const TutuLaskeutumissivu = () => {
   const {
@@ -21,16 +23,17 @@ export const TutuLaskeutumissivu = () => {
     yhteystiedot,
   } = useTutuLaskeutumissivuData();
 
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
+  const backgroundImage = isSmallScreen ? heroKuvaMobiili : heroKuvaDesktop;
+
   return (
     <Box sx={{ width: '100%', minHeight: 0 }}>
       {isLoading ? (
         <LoadingCircle />
       ) : (
         <>
-          <HeroImageContent
-            heroImageDesktop={heroKuvaDesktop}
-            heroImageMobile={heroKuvaMobiili}
-          />
+          <Hero kuvaDesktop={backgroundImage} translationKey="tutu-laskeutumissivu" />
           <WithSideMargins>
             <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
             <KielitutkinnotNostoOsio osio={paatoksenHakeminen} />
