@@ -1,10 +1,10 @@
 import { Box } from '@mui/material';
 
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
+import { ColoredNostoSection } from '#/src/pages/common/ColoredNostoSection';
 import { LandingpageSearch } from '#/src/pages/common/LandingpageSearch';
 import { HeroImageContent } from '#/src/pages/opintopolku-etusivu/HeroImageContent';
 import { KirjautuneenPalvelut } from '#/src/pages/opintopolku-etusivu/KirjautuneenPalvelut';
-import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
 import { MuutPalvelut } from '#/src/pages/opintopolku-etusivu/MuutPalvelut';
 import { useOpintopolkuEtusivuData } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
@@ -32,7 +32,7 @@ export const OpintopolkuEtusivu = () => {
           <Box sx={{ position: 'relative', marginTop: 4, backgroundColor: 'white' }}>
             <WithSideMargins>
               <LandingpageSearch />
-              <Koulutustieto osio={koulutustieto} />
+              <ColoredNostoSection osio={koulutustieto} firstFullWidth={true} />
               <KirjautuneenPalvelut osio={kirjautuneenPalvelut} />
               <MuutPalvelut osio={muutPalvelut} />
             </WithSideMargins>

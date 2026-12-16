@@ -3,8 +3,8 @@ import { Box } from '@mui/material';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { WithSideMargins } from '#/src/components/WithSideMargins';
 import { Ajankohtaista } from '#/src/pages/kielitutkinnot/Ajankohtaista';
+import { ColoredNostoSection } from '#/src/pages/common/ColoredNostoSection';
 import { LandingpageSearch } from '#/src/pages/common/LandingpageSearch';
-import { Koulutustieto } from '#/src/pages/opintopolku-etusivu/Koulutustieto';
 
 import { OhjeetJaTuki } from './OhjeetJaTuki';
 import { Oikopolut } from './Oikopolut';
@@ -36,7 +36,7 @@ export const KoulutukseenHakeutuminenPage = () => {
           />
           <WithSideMargins>
             <LandingpageSearch />
-            <Koulutustieto osio={ylatasonNostot} firstFullWidth={false} />
+            <ColoredNostoSection osio={ylatasonNostot} firstFullWidth={false} />
             <Oikopolut otsikko={oikopolut.otsikko} sisallot={oikopolut.sisallot} />
             <Ajankohtaista osio={ajankohtaista} expandable={true} />
             <OhjeetJaTuki osio={ohjeetJaTuki} />
