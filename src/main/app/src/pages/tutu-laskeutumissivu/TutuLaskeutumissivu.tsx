@@ -37,7 +37,7 @@ export const TutuLaskeutumissivu = () => {
             <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
             <NostoOsio osio={paatoksenHakeminen} />
             <NostoOsio osio={tutuUKK} />
-            <NostoOsio osio={videot} maxNumOfColumns={3} />
+            <NostoOsio osio={videot} maxNumOfColumns={3} withArrowIcon={false} />
             <Yhteystiedot yhteystiedot={yhteystiedot} />
           </WithSideMargins>
         </>
