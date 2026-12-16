@@ -8,6 +8,7 @@ import {
   getSearchButton,
   getSearchInput,
   getSection,
+  koulutuksetWithKestoRajain,
   setupCommonTest,
 } from './test-tools';
 
@@ -164,6 +165,48 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
       page,
       '/konfo/fi/haku/auto?koulutustyyppi=lk&order=desc&size=20&sort=score'
     );
+  });
+
+  test('Rajain expand button should have visible keyboard focus indicator', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    await page.getByRole('button', { name: /^Rajaa etsimääsi/ }).click();
+    await page.getByTestId('valitse_koulutustyyppi').click();
+    const expandButton = page.getByTestId('show-more-amk').filter({ visible: true });
+    const checkboxRow = page
+      .getByRole('checkbox', { name: 'Ammattikorkeakoulujen koulutukset', exact: true })
+      .filter({ visible: true });
+
+    await checkboxRow.focus();
+    await page.keyboard.press('Tab');
+    await expect(expandButton).toBeFocused();
+    // Sivu käyttää oph-design-systemin teemaa, joten fokusrengas ei saa olla Konfon teeman varassa
+    await expect(expandButton).not.toHaveCSS('box-shadow', 'none');
+  });
+
+  test('Koulutuksen kesto slider should keep focus and announce values with units', async ({
+    page,
+  }) => {
+    await page.route('/konfo-backend/search/koulutukset**', koulutuksetWithKestoRajain);
+    await page.goto(ETUSIVU_URL);
+    await page.getByRole('button', { name: /^Rajaa etsimääsi/ }).click();
+    await page.getByTestId('valitse_koulutuksenkesto').click();
+
+    const minThumb = page.getByRole('slider', { name: 'Koulutuksen kesto vähintään' });
+    const maxThumb = page.getByRole('slider', { name: 'Koulutuksen kesto enintään' });
+    await expect(minThumb).toHaveAttribute('aria-valuetext', '0 kuukautta');
+    await expect(maxThumb).toHaveAttribute('aria-valuetext', '6 vuotta');
+
+    await minThumb.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(minThumb).toHaveAttribute('aria-valuetext', '1 kuukausi');
+    await expect(minThumb).toBeFocused();
+
+    await maxThumb.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(maxThumb).toHaveAttribute('aria-valuetext', '5 vuotta 11 kuukautta');
+    await expect(maxThumb).toBeFocused();
   });
 
   test('Search keyword stays in the search field after searching from front page', async ({

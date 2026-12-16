@@ -58,6 +58,22 @@ const rangeText = (val: number, t: TFunction) => {
   }
 };
 
+// Ruudunlukijalle kesto yksiköineen kirjoitettuna auki, esim. "1 vuosi 6 kuukautta"
+// (visuaalisesti lyhenteinä "1 v 6 kk")
+export const kestoAriaValueText = (val: number, t: TFunction) => {
+  const years = Math.floor(val / 12);
+  const months = val % 12;
+  // i18next valitsee monikkomuodon count-parametrin perusteella (ks. i18n.js)
+  const parts = [];
+  if (years > 0) {
+    parts.push(t('koulutus.kesto-vuosi', { count: years }));
+  }
+  if (months > 0 || years === 0) {
+    parts.push(t('koulutus.kesto-kuukausi', { count: months }));
+  }
+  return parts.join(' ');
+};
+
 const marks = (upperLimit: number, t: TFunction) => {
   const unitOfMeasure =
     upperLimit >= MIN_MONTHS_TO_USE_HALFYEARS
@@ -169,16 +185,19 @@ export const KoulutuksenKestoSlider = ({
   undefinedRajainValues,
   handleSliderValueCommit,
   sliderLabel,
-  ariaValueText,
 }: {
   rangeValues: Array<number>;
   undefinedRajainValues: Array<number>;
   handleSliderValueCommit: (val: Array<number>) => void;
   sliderLabel?: string;
-  ariaValueText?: (value: number) => string;
 }) => {
   const { t } = useTranslation();
   const labelFormatter = (val: number) => rangeText(val, t);
+  const ariaValueText = (val: number) => kestoAriaValueText(val, t);
+  const getAriaLabel = (thumbIndex: number) =>
+    thumbIndex === 0
+      ? t('haku.koulutuksenkesto-vahintaan')
+      : t('haku.koulutuksenkesto-enintaan');
   return (
     <Grid sx={{ mx: 1 }}>
       <NumberRangeSlider
@@ -189,6 +208,7 @@ export const KoulutuksenKestoSlider = ({
         labelFormatter={labelFormatter}
         onRangeCommit={handleSliderValueCommit}
         sliderLabel={sliderLabel}
+        getAriaLabel={getAriaLabel}
         ariaValueText={ariaValueText}
       />
     </Grid>
