@@ -7,6 +7,7 @@ import {
   fixtureFromFile,
   getSearchButton,
   getSearchInput,
+  getSection,
   setupCommonTest,
 } from './test-tools';
 
@@ -14,9 +15,6 @@ const ETUSIVU_URL = '/konfo/fi/etusivu';
 
 const getRajaaButton = (page: Page) =>
   page.getByRole('button', { name: /^Rajaa etsimääsi/ });
-
-const getSection = (page: Page, name: string) =>
-  page.getByRole('region', { name, exact: true });
 
 test.describe('Opintopolun etusivu', () => {
   test.beforeEach(async ({ page, context, baseURL }) => {

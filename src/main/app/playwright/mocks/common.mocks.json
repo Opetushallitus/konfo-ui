@@ -75,6 +75,18 @@
         "linkki": {
           "fi": "1763280000000/fi/linkki.json",
           "sv": "1763280000000/fi/linkki.json"
+        },
+        "faq": {
+          "fi": "1763280000000/fi/faq.json",
+          "sv": "1763280000000/fi/faq.json"
+        },
+        "kielitutkinnotLaskeutumissivu": {
+          "fi": "1763280000000/fi/kielitutkinnotLaskeutumissivu.json",
+          "sv": "1763280000000/fi/kielitutkinnotLaskeutumissivu.json"
+        },
+        "tutkintojenTunnustaminenLaskeutumissivu": {
+          "fi": "1763280000000/fi/tutkintojenTunnustaminenLaskeutumissivu.json",
+          "sv": "1763280000000/fi/tutkintojenTunnustaminenLaskeutumissivu.json"
         }
       },
       "status": 200
@@ -3924,6 +3936,78 @@
             "url": "bjsyfobsxzam/1w7rtuwqWaPlLPzNB0GyKR/2e0735e53e214719ee459665b85ae9e6/ehoks.fdeaa517.svg"
           },
           "linkit": [{ "id": "linkki-osaamispolku", "name": "Osaamispolku", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-yki-ilmoittautuminen",
+          "name": "Ilmoittautuminen",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Ilmoittautuminen",
+          "teksti": "Ilmoittaudu YKI-testiin.",
+          "linkit": [{ "id": "linkki-yki-ilmoittautuminen", "name": "Ilmoittautuminen", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-yki-tutkintopaivat",
+          "name": "Tutkintopäivät",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Tutkintopäivät",
+          "teksti": "Tulevat tutkintopäivät.",
+          "linkit": [{ "id": "linkki-yki-tutkintopaivat", "name": "Tutkintopäivät", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-yki-taitotasot",
+          "name": "Taitotasot",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Taitotasot",
+          "teksti": "Tietoa taitotasoista.",
+          "linkit": [{ "id": "linkki-yki-taitotasot", "name": "Taitotasot", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-yki-uutinen",
+          "name": "Uusi tutkintokieli",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Uusi tutkintokieli",
+          "tyyppi": "Uutinen",
+          "asiasanat": "[\"YKI\",\"Kielet\"]",
+          "julkaisuaika": "2026-11-15T10:00:00.000Z",
+          "linkit": [{ "id": "linkki-yki-uutinen", "name": "Uusi tutkintokieli", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-tutu-palveluopas",
+          "name": "Tutkintojen tunnustamisen palveluopas",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Tutkintojen tunnustamisen palveluopas",
+          "tyyppi": "Palveluopas",
+          "teksti": "Selvitä, tarvitsetko päätöksen.",
+          "linkit": [{ "id": "linkki-tutu-palveluopas", "name": "Tutkintojen tunnustamisen palveluopas", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-tutu-hakeminen",
+          "name": "Hae päätöstä",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Hae päätöstä",
+          "teksti": "Ohjeet päätöksen hakemiseen.",
+          "linkit": [{ "id": "linkki-tutu-hakeminen", "name": "Hae päätöstä", "type": "linkki" }]
+        },
+        {
+          "id": "nosto-tutu-ukk",
+          "name": "Kysymyksiä tunnustamisesta",
+          "type": "nosto",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "otsikko": "Kysymyksiä tunnustamisesta",
+          "linkit": [{ "id": "linkki-tutu-ukk", "name": "Kysymyksiä tunnustamisesta", "type": "linkki" }]
         }
       ],
       "status": 200
@@ -4016,6 +4100,158 @@
           "updated": "2026-11-01T10:00:00.000Z",
           "teksti": "Osaamispolku",
           "href": "https://osaamispolku.fi/"
+        },
+        {
+          "id": "linkki-yki-ilmoittautuminen",
+          "name": "Ilmoittautuminen",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Ilmoittautuminen",
+          "href": "https://yki.opintopolku.fi/"
+        },
+        {
+          "id": "linkki-yki-tutkintopaivat",
+          "name": "Tutkintopäivät",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Tutkintopäivät",
+          "href": "/konfo/sisaltohaku"
+        },
+        {
+          "id": "linkki-yki-taitotasot",
+          "name": "Taitotasot",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Taitotasot",
+          "href": "https://www.oph.fi/fi/taitotasot"
+        },
+        {
+          "id": "linkki-yki-uutinen",
+          "name": "Uusi tutkintokieli",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Uusi tutkintokieli",
+          "href": "/konfo/haku"
+        },
+        {
+          "id": "linkki-tutu-palveluopas",
+          "name": "Tutkintojen tunnustamisen palveluopas",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Tutkintojen tunnustamisen palveluopas",
+          "href": "/konfo/tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas"
+        },
+        {
+          "id": "linkki-tutu-hakeminen",
+          "name": "Hae päätöstä",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Hae päätöstä",
+          "href": "https://www.oph.fi/fi/tunnustaminen"
+        },
+        {
+          "id": "linkki-tutu-ukk",
+          "name": "Kysymyksiä tunnustamisesta",
+          "type": "linkki",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "teksti": "Kysymyksiä tunnustamisesta",
+          "href": "/konfo/sisaltohaku"
+        }
+      ],
+      "status": 200
+    }
+  },
+  {
+    "url": "https://konfo-content.untuvaopintopolku.fi/1763280000000/fi/faq.json",
+    "response": {
+      "body": [
+        {
+          "id": "faq-yki-hinta",
+          "name": "Paljonko YKI-testi maksaa?",
+          "type": "faq",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "question": "Paljonko YKI-testi maksaa?",
+          "answer": "Tutkintomaksu riippuu tutkinnon tasosta."
+        }
+      ],
+      "status": 200
+    }
+  },
+  {
+    "url": "https://konfo-content.untuvaopintopolku.fi/1763280000000/fi/kielitutkinnotLaskeutumissivu.json",
+    "response": {
+      "body": [
+        {
+          "id": "kielitutkinnot-1",
+          "name": "Kielitutkinnot",
+          "type": "kielitutkinnotLaskeutumissivu",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "nimi": "Kielitutkinnot",
+          "ykiTestiinOsallistuminenOtsikko": "YKI-testiin osallistuminen",
+          "ykiTestiinOsallistuminenNostot": [
+            { "id": "nosto-yki-ilmoittautuminen", "name": "Ilmoittautuminen", "type": "nosto" },
+            { "id": "nosto-yki-tutkintopaivat", "name": "Tutkintopäivät", "type": "nosto" }
+          ],
+          "ykiLisatietoaOtsikko": "Lisätietoa YKI:stä",
+          "ykiLisatietoaNostot": [
+            { "id": "nosto-yki-taitotasot", "name": "Taitotasot", "type": "nosto" }
+          ],
+          "useinKysytytKysymyksetOtsikko": "Usein kysytyt kysymykset",
+          "useinKysytytKysymyksetLista": [
+            { "id": "faq-yki-hinta", "name": "Paljonko YKI-testi maksaa?", "type": "faq" },
+            { "id": "faq-julkaisematon", "name": "Julkaisematon kysymys", "type": "faq" }
+          ],
+          "ajankohtaistaOtsikko": "Ajankohtaista",
+          "ajankohtaistaNostot": [
+            { "id": "nosto-yki-uutinen", "name": "Uusi tutkintokieli", "type": "nosto" }
+          ],
+          "julkaisutOtsikko": "Julkaisut",
+          "julkaisutNostot": [],
+          "yhteystiedotOtsikko": "Yhteystiedot",
+          "yhteystiedotSisalto": "yki@oph.fi"
+        }
+      ],
+      "status": 200
+    }
+  },
+  {
+    "url": "https://konfo-content.untuvaopintopolku.fi/1763280000000/fi/tutkintojenTunnustaminenLaskeutumissivu.json",
+    "response": {
+      "body": [
+        {
+          "id": "tutu-1",
+          "name": "Tutkintojen tunnustaminen",
+          "type": "tutkintojenTunnustaminenLaskeutumissivu",
+          "created": "2026-11-01T10:00:00.000Z",
+          "updated": "2026-11-01T10:00:00.000Z",
+          "nimi": "Tutkintojen tunnustaminen",
+          "paatoksenTarveOtsikko": "Tarvitsetko päätöksen?",
+          "paatoksenTarveNosto": {
+            "id": "nosto-tutu-palveluopas",
+            "name": "Tutkintojen tunnustamisen palveluopas",
+            "type": "nosto"
+          },
+          "paatoksenHakeminenOtsikko": "Päätöksen hakeminen",
+          "paatoksenHakeminenKortit": [
+            { "id": "nosto-tutu-hakeminen", "name": "Hae päätöstä", "type": "nosto" }
+          ],
+          "useinKysytytKysymyksetOtsikko": "Usein kysytyt kysymykset",
+          "useinKysytytKysymyksetLista": [
+            { "id": "nosto-tutu-ukk", "name": "Kysymyksiä tunnustamisesta", "type": "nosto" }
+          ],
+          "videotOtsikko": "Videot",
+          "videot": [],
+          "yhteystiedotOtsikko": "Yhteystiedot",
+          "yhteystiedotSisalto": "recognition@oph.fi"
         }
       ],
       "status": 200

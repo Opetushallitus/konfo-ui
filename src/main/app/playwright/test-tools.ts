@@ -74,6 +74,10 @@ export const getSearchInput = (page: Page) =>
 
 export const getSearchButton = (page: Page) => page.getByRole('button', { name: /Etsi/ });
 
+// Otsikollaan nimetty sivun osio (region-maamerkki), esim. laskeutumissivujen osiot
+export const getSection = (page: Page, name: string) =>
+  page.getByRole('region', { name, exact: true });
+
 export const expectURLEndsWith = (page: Page, urlEnd: string) =>
   expect(page).toHaveURL(new RegExp(escapeRegExp(urlEnd) + '$'));
 
