@@ -6,10 +6,10 @@ import { TutuPalveluopasLinkBox } from './TutuPalveluopasLinkBox';
 import { useTutuLaskeutumissivuData } from './useTutuLaskeutumissivuData';
 import { Yhteystiedot } from './Yhteystiedot';
 import { VideotOsio } from './VideotOsio';
-import { KielitutkinnotNostoOsio } from '../kielitutkinnot/KielitutkinnotNostoOsio';
 import { useMediaQuery } from '@mui/system';
 import { theme } from '#/src/theme';
 import { Hero } from '../common/Hero';
+import { NostoOsio } from '../common/NostoOsio';
 
 export const TutuLaskeutumissivu = () => {
   const {
@@ -36,8 +36,8 @@ export const TutuLaskeutumissivu = () => {
           <Hero kuvaDesktop={backgroundImage} translationKey="tutu-laskeutumissivu" />
           <WithSideMargins>
             <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
-            <KielitutkinnotNostoOsio osio={paatoksenHakeminen} />
-            <KielitutkinnotNostoOsio osio={tutuUKK} />
+            <NostoOsio osio={paatoksenHakeminen} />
+            <NostoOsio osio={tutuUKK} />
             <VideotOsio osio={videot} />
             <Yhteystiedot yhteystiedot={yhteystiedot} />
           </WithSideMargins>
