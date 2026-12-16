@@ -16,14 +16,12 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Murupolku } from '#/src/components/common/Murupolku';
 import { Pagination } from '#/src/components/common/Pagination';
 import { PAGE_SIZE_OPTIONS, PAGE_SORT_OPTIONS } from '#/src/constants';
-import { useHakutulosWidth } from '#/src/store/reducers/appSlice';
 import { styled } from '#/src/theme';
 import { safeParseNumber } from '#/src/tools/utils';
 
 import { BackendErrorMessage } from './hakutulos/BackendErrorMessage';
 import { HakutulosResults } from './hakutulos/HakutulosResults';
 import { HakutulosTabs } from './hakutulos/HakutulosTabs';
-import { useSyncHakutulosWidth } from './hakutulos/hooks';
 import { Suodatinpalkki } from './hakutulos/Suodatinpalkki';
 import { useAllSelectedFilters, useSearch, useSearchSortOrder } from './hakutulosHooks';
 import { MobileFiltersOnTopMenu } from './MobileFiltersOnTopMenu';
@@ -176,9 +174,8 @@ export const HakuPage = () => {
 
   const scrollTargetId = 'hakutulos-content';
 
-  const hakutulosRef = useSyncHakutulosWidth();
-  const [hakutulosWidth] = useHakutulosWidth();
-  const isHakutulosSmUp = hakutulosWidth >= theme.breakpoints.values['sm'];
+  // Suodatinpalkki ja MobileFiltersOnTopMenu renderöivät samat rajainkomponentit,
+  // joten niitä ei voi piilottaa pelkällä CSS:llä (päällekkäiset id:t)
   const isContentMdUp = useMediaQuery(theme.breakpoints.up('md'));
 
   return (
@@ -197,28 +194,28 @@ export const HakuPage = () => {
           alignItems="flex-end"
           spacing={2}
           style={{ marginBottom: theme.spacing(2) }}>
-          {isContentMdUp && (
-            <Grid size={{ lg: 3, md: 4, sm: 12 }}>
-              <Typography sx={{ pt: '10px' }} variant="h5" component="h2">
-                {t('haku.rajaa-tuloksia')}
-              </Typography>
-              <Box
-                component="p"
-                sx={{
-                  border: 0,
-                  clip: 'rect(0 0 0 0)',
-                  height: 1,
-                  margin: 0,
-                  overflow: 'hidden',
-                  padding: 0,
-                  position: 'absolute',
-                  width: 1,
-                  whiteSpace: 'nowrap',
-                }}>
-                {t('haku.rajaa-ohjeteksti')}
-              </Box>
-            </Grid>
-          )}
+          <Grid
+            size={{ lg: 3, md: 4, sm: 12 }}
+            sx={{ display: { xs: 'none', md: 'block' } }}>
+            <Typography sx={{ pt: '10px' }} variant="h5" component="h2">
+              {t('haku.rajaa-tuloksia')}
+            </Typography>
+            <Box
+              component="p"
+              sx={{
+                border: 0,
+                clip: 'rect(0 0 0 0)',
+                height: 1,
+                margin: 0,
+                overflow: 'hidden',
+                padding: 0,
+                position: 'absolute',
+                width: 1,
+                whiteSpace: 'nowrap',
+              }}>
+              {t('haku.rajaa-ohjeteksti')}
+            </Box>
+          </Grid>
           <Grid
             container
             size={{ lg: 9, md: 8, sm: 12 }}
@@ -227,69 +224,71 @@ export const HakuPage = () => {
             <Grid size={{ lg: 6, md: 7, xs: 12 }} className={classes.toggleWrapper}>
               <HakutulosTabs />
             </Grid>
-            {isContentMdUp && (
-              <Grid style={{ paddingTop: 6 }}>
-                <Box
-                  id="label-results-per-page"
-                  component="span"
-                  className={classes.boxRoot}>
-                  {t('haku.tulokset-per-sivu')}
-                </Box>
-                <StyledSelect
-                  aria-labelledby="label-results-per-page"
-                  IconComponent={ExpandMore}
-                  className={classes.select}
-                  style={{ marginRight: 4 }}
-                  classes={{
-                    icon: classes.selectIcon,
-                    select: classes.selectMenu,
-                  }}
-                  variant="standard"
-                  value={pagination.size}
-                  onChange={(e) =>
-                    setPagination({ size: safeParseNumber(e.target.value as number) })
-                  }>
-                  {PAGE_SIZE_OPTIONS.map((size) => (
-                    <StyledMenuItem
-                      key={size}
-                      classes={{ root: classes.menuItemRoot }}
-                      value={size}>
-                      {size}
-                    </StyledMenuItem>
-                  ))}
-                </StyledSelect>
-                <Box id="label-sort-order" component="span" className={classes.boxRoot}>
-                  {t('haku.jarjesta')}
-                </Box>
-                <StyledSelect
-                  aria-labelledby="label-sort-order"
-                  IconComponent={ExpandMore}
-                  className={classes.select}
-                  style={{ marginRight: 4 }}
-                  classes={{
-                    icon: classes.selectIcon,
-                    select: classes.selectMenu,
-                  }}
-                  variant="standard"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value)}>
-                  {PAGE_SORT_OPTIONS.map((sort) => (
-                    <StyledMenuItem
-                      key={sort}
-                      classes={{ root: classes.menuItemRoot }}
-                      value={sort}>
-                      {t(getPageSortTranslationKey(sort))}
-                    </StyledMenuItem>
-                  ))}
-                </StyledSelect>
-              </Grid>
-            )}
+            <Grid sx={{ display: { xs: 'none', md: 'block' } }} style={{ paddingTop: 6 }}>
+              <Box
+                id="label-results-per-page"
+                component="span"
+                className={classes.boxRoot}>
+                {t('haku.tulokset-per-sivu')}
+              </Box>
+              <StyledSelect
+                aria-labelledby="label-results-per-page"
+                IconComponent={ExpandMore}
+                className={classes.select}
+                style={{ marginRight: 4 }}
+                classes={{
+                  icon: classes.selectIcon,
+                  select: classes.selectMenu,
+                }}
+                variant="standard"
+                value={pagination.size}
+                onChange={(e) =>
+                  setPagination({ size: safeParseNumber(e.target.value as number) })
+                }>
+                {PAGE_SIZE_OPTIONS.map((size) => (
+                  <StyledMenuItem
+                    key={size}
+                    classes={{ root: classes.menuItemRoot }}
+                    value={size}>
+                    {size}
+                  </StyledMenuItem>
+                ))}
+              </StyledSelect>
+              <Box id="label-sort-order" component="span" className={classes.boxRoot}>
+                {t('haku.jarjesta')}
+              </Box>
+              <StyledSelect
+                aria-labelledby="label-sort-order"
+                IconComponent={ExpandMore}
+                className={classes.select}
+                style={{ marginRight: 4 }}
+                classes={{
+                  icon: classes.selectIcon,
+                  select: classes.selectMenu,
+                }}
+                variant="standard"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}>
+                {PAGE_SORT_OPTIONS.map((sort) => (
+                  <StyledMenuItem
+                    key={sort}
+                    classes={{ root: classes.menuItemRoot }}
+                    value={sort}>
+                    {t(getPageSortTranslationKey(sort))}
+                  </StyledMenuItem>
+                ))}
+              </StyledSelect>
+            </Grid>
           </Grid>
         </Grid>
         <Grid container spacing={2} wrap="nowrap">
           {isContentMdUp ? <Suodatinpalkki /> : <MobileFiltersOnTopMenu />}
-          <Grid container direction="column" size="grow" ref={hakutulosRef as any}>
-            {isHakutulosSmUp && isAnyRajainSelected && <RajainValinnat />}
+          <Grid container direction="column" wrap="nowrap" size="grow">
+            {isAnyRajainSelected && (
+              <Box sx={{ display: { xs: 'none', lg: 'block' } }}>
+                <RajainValinnat />
+              </Box>
+            )}
             {isFetching && <LoadingCircle />}
             {!isFetching && status === 'error' && <BackendErrorMessage />}
             {!isFetching && status === 'success' && (

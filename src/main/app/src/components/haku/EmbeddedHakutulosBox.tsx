@@ -7,7 +7,6 @@ import { NavigateFunction, useNavigate } from 'react-router-dom';
 
 import { searchKoulutukset } from '#/src/api/konfoApi';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
-import { useHakutulosWidth } from '#/src/store/reducers/appSlice';
 import { getLanguage } from '#/src/tools/localization';
 
 import { BackendErrorMessage } from './hakutulos/BackendErrorMessage';
@@ -15,7 +14,6 @@ import {
   Koulutus,
   KoulutusKorttiTiivistetty,
 } from './hakutulos/hakutulosKortit/KoulutusKortti';
-import { useSyncHakutulosWidth } from './hakutulos/hooks';
 
 const MAX_SIZE_FOR_INITIAL_QUERY = 5;
 
@@ -72,29 +70,19 @@ export const EmbeddedHakutulosBox = (props: Props) => {
     size: MAX_SIZE_FOR_INITIAL_QUERY,
   });
 
-  const hakutulosRef = useSyncHakutulosWidth();
-  const [hakutulosWidth] = useHakutulosWidth();
-
   const theme = useTheme();
-  const isSmall = hakutulosWidth < theme.breakpoints.values['sm'];
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const showMoreButton = (data?.total || 0) > MAX_SIZE_FOR_INITIAL_QUERY;
   return (
-    <Box
-      sx={{ marginTop: `${theme.spacing(2)}`, marginBottom: `${theme.spacing(2)}` }}
-      ref={hakutulosRef}>
+    <Box sx={{ marginTop: `${theme.spacing(2)}`, marginBottom: `${theme.spacing(2)}` }}>
       {isLoading && <LoadingCircle />}
       {!isLoading && status === 'error' && <BackendErrorMessage />}
       {!isLoading && status === 'success' && (
         <Box>
           {data?.hits.map((koulutus) => (
-            <KoulutusKorttiTiivistetty
-              key={koulutus.oid}
-              koulutus={koulutus}
-              isSmall={isSmall}
-            />
+            <KoulutusKorttiTiivistetty key={koulutus.oid} koulutus={koulutus} />
           ))}
           {data?.total === 0 && (
             <Box display="flex" justifyContent="center">

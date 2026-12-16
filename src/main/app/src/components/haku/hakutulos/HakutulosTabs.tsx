@@ -1,9 +1,8 @@
-import { Tabs, Tab, useTheme } from '@mui/material';
+import { Tabs, Tab, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { useHakutulosWidth } from '#/src/store/reducers/appSlice';
 import { styled } from '#/src/theme';
 
 import { useSearch } from '../hakutulosHooks';
@@ -59,12 +58,11 @@ export const HakutulosTabs = () => {
 
   const theme = useTheme();
 
-  const [hakutulosWidth] = useHakutulosWidth();
-  const isHakutulosMinMd = hakutulosWidth <= theme.breakpoints.values['md'];
+  const isLgUp = useMediaQuery(theme.breakpoints.up('lg'));
 
   return (
     <StyledTabs
-      variant={isHakutulosMinMd ? 'standard' : 'fullWidth'}
+      variant={isLgUp ? 'fullWidth' : 'standard'}
       value={selectedTab}
       indicatorColor="primary"
       textColor="primary"
