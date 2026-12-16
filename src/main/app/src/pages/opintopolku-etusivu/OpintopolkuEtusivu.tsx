@@ -3,7 +3,7 @@ import { Box } from '@mui/material';
 import { LoadingCircle } from '#/src/components/common/LoadingCircle';
 import { ColoredNostoSection } from '#/src/pages/common/ColoredNostoSection';
 import { LandingpageSearch } from '#/src/pages/common/LandingpageSearch';
-import { HeroImageContent } from '#/src/pages/opintopolku-etusivu/HeroImageContent';
+import { EtusivuHeroImageContent } from '#/src/pages/opintopolku-etusivu/EtusivuHeroImageContent';
 import { KirjautuneenPalvelut } from '#/src/pages/opintopolku-etusivu/KirjautuneenPalvelut';
 import { MuutPalvelut } from '#/src/pages/opintopolku-etusivu/MuutPalvelut';
 import { useOpintopolkuEtusivuData } from '#/src/pages/opintopolku-etusivu/useOpintopolkuEtusivuData';
@@ -25,7 +25,10 @@ export const OpintopolkuEtusivu = () => {
         <LoadingCircle />
       ) : (
         <>
-          <HeroImageContent kuvaDesktop={heroKuvaDesktop} kuvaMobiili={heroKuvaMobiili} />
+          <EtusivuHeroImageContent
+            kuvaDesktop={heroKuvaDesktop}
+            kuvaMobiili={heroKuvaMobiili}
+          />
           {/* Sivun sisältö: sivumarginaalit samoin kuin footerissa ja palveluissa.
           position: relative on välttämätön: isolla näytöllä sisältö nousee hero-kuvan alaosan
           päälle, ja koska hero on sijoitettu (relative), se piirrettäisiin muuten sisällön päälle. */}
