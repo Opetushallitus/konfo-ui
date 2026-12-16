@@ -1,5 +1,6 @@
 import { OphLink } from '@opetushallitus/oph-design-system';
 
+import { isAbsoluteKonfoUrl } from '#/src/components/common/localizeHref';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { NostoHeadingLinkProps } from './NostoHeading';
 
@@ -14,14 +15,16 @@ const getDomain = (url: string): string | undefined => {
 };
 
 // Laskeutumissivujen (Kielitutkinnot, tutkintojen tunnustaminen) laatikoiden otsikkolinkki
-// PaperHeadingille. Konfon ulkopuoliset linkit avautuvat uuteen ikkunaan OphLinkin
+// NostoHeadingille. Konfon ulkopuoliset linkit avautuvat uuteen ikkunaan OphLinkin
 // open_in_new-ikonilla, ja absoluuttisen linkin domain näytetään linkkitekstin perässä.
 export const NostoHeadingDomainLink = ({
   className,
   href,
   children,
 }: NostoHeadingLinkProps) => {
-  const opensInNewTab = !href.includes('/konfo');
+  // Ulkoinen on absoluuttinen linkki, jota SmartLink (localizeHref) ei muuta Konfon sisäiseksi.
+  // Suhteelliset linkit ja absoluuttiset Konfo-osoitteet avautuvat samaan ikkunaan.
+  const opensInNewTab = href.includes('://') && !isAbsoluteKonfoUrl(href);
   const domain = opensInNewTab ? getDomain(href) : undefined;
 
   return (
