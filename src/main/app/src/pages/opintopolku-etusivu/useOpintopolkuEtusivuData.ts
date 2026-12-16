@@ -2,40 +2,13 @@ import { useMemo } from 'react';
 
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
-import {
-  ContentfulData,
-  ContentfulLinkki,
-  ContentfulNosto,
-} from '#/src/types/ContentfulTypes';
+import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
 import { parseArrayField } from '#/src/tools/utils';
-
-export type EtusivuNosto = {
-  id: string;
-  otsikko: string;
-  teksti?: string;
-  kuvaUrl?: string;
-  color?: ContentfulNosto['color'];
-  tyyppi?: string;
-  asiasanat?: Array<string>;
-  julkaisuaika?: string;
-  linkit?: Array<{
-    id: string;
-    teksti?: string;
-    href?: string;
-    variant?: ContentfulLinkki['variant'];
-  }>;
-};
-
-export type EtusivuOsio = {
-  otsikko?: string;
-  nostot: Array<EtusivuNosto>;
-};
-
-export type NostoRef = { id: string } | undefined;
+import { NostoType, SivuOsio, NostoRef } from '../common/types';
 
 const toEtusivuNosto =
   (data: ContentfulData, assetUrl: (url?: string) => string | undefined) =>
-  (nosto: ContentfulNosto): EtusivuNosto => ({
+  (nosto: ContentfulNosto): NostoType => ({
     id: nosto.id,
     otsikko: nosto.otsikko,
     teksti: nosto.teksti,
@@ -62,7 +35,7 @@ export const toNostoOsio = (
   assetUrl: (url?: string) => string | undefined,
   otsikko?: string,
   nostoRefs: Array<NostoRef> = []
-): EtusivuOsio => ({
+): SivuOsio => ({
   otsikko,
   nostot: resolveNostot(data, nostoRefs).map(toEtusivuNosto(data, assetUrl)),
 });

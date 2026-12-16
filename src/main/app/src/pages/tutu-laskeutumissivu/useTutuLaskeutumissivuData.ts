@@ -3,30 +3,16 @@ import { useMemo } from 'react';
 import { useContentful } from '#/src/hooks/useContentful';
 import { getOne } from '#/src/tools/getOne';
 import { ContentfulData, ContentfulNosto } from '#/src/types/ContentfulTypes';
-import {
-  EtusivuNosto,
-  EtusivuOsio,
-  NostoRef,
-  resolveNostot,
-} from '../opintopolku-etusivu/useOpintopolkuEtusivuData';
+import { NostoType, SivuOsio, NostoRef } from '../common/types';
+import { resolveNostot } from '../opintopolku-etusivu/useOpintopolkuEtusivuData';
 
 export type OsioWithSingleNosto = {
   otsikko?: string;
-  nosto: Nosto;
-};
-
-type Nosto = Omit<EtusivuNosto, 'linkit'> & {
-  href?: string;
-  tyyppi?: string;
-};
-
-export type YhteystiedotType = {
-  otsikko?: string;
-  sisalto?: string;
+  nosto: NostoType;
 };
 
 const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) => {
-  return nosto.linkit?.map((linkRef) => {
+  return nosto?.linkit?.map((linkRef) => {
     const linkki = data.linkki[linkRef.id ?? ''];
     return {
       id: linkki.id,
@@ -38,7 +24,7 @@ const toLinkit = (nosto: ContentfulNosto, data: ContentfulData) => {
 
 const toKuvaLinkNosto =
   (data: ContentfulData, assetUrl: (url?: string) => string | undefined) =>
-  (nosto: ContentfulNosto): EtusivuNosto => ({
+  (nosto: ContentfulNosto): NostoType => ({
     id: nosto.id,
     otsikko: nosto.otsikko,
     kuvaUrl: assetUrl(nosto.kuva?.url),
@@ -47,7 +33,7 @@ const toKuvaLinkNosto =
 
 const toTextLinkNosto =
   (data: ContentfulData, _: (url?: string) => string | undefined) =>
-  (nosto: ContentfulNosto): EtusivuNosto => ({
+  (nosto: ContentfulNosto): NostoType => ({
     id: nosto.id,
     otsikko: nosto.otsikko,
     linkit: toLinkit(nosto, data),
@@ -59,10 +45,10 @@ export const toTutuNostoOsio = (
   toNosto: (
     data: ContentfulData,
     assetUrl: (url?: string) => string | undefined
-  ) => (nosto: ContentfulNosto) => EtusivuNosto,
+  ) => (nosto: ContentfulNosto) => NostoType,
   otsikko?: string,
   nostoRefs: Array<NostoRef> = []
-): EtusivuOsio => ({
+): SivuOsio => ({
   otsikko,
   nostot: resolveNostot(data, nostoRefs).map(toNosto(data, assetUrl)),
 });
@@ -75,13 +61,13 @@ export const useTutuLaskeutumissivuData = () => {
   const etusivu = useMemo(() => {
     const tutuLaskeutumissivuData = getOne(data.tutkintojenTunnustaminenLaskeutumissivu);
 
-    const toSingleNosto = (nosto: ContentfulNosto): Nosto => ({
+    const toSingleNosto = (nosto: ContentfulNosto): NostoType => ({
       id: nosto?.id,
       otsikko: nosto?.otsikko,
       teksti: nosto?.teksti,
       kuvaUrl: assetUrl(nosto?.kuva?.url),
-      href: data.linkki[nosto?.linkit?.[0]?.id ?? '']?.href,
       tyyppi: nosto?.tyyppi,
+      linkit: toLinkit(nosto, data),
     });
 
     return {

@@ -92,15 +92,16 @@ export const TutuPalveluopasLinkBox = ({ osio }: { osio: OsioWithSingleNosto }) 
   const { t } = useTranslation();
   const { nosto } = osio;
   const headingId = useId();
+  const href = nosto?.linkit?.[0].href;
 
   return (
     <Box component="section" sx={{ marginTop: 6 }}>
       <PageSectionHeading component="h2" id={headingId}>
         {osio.otsikko}
       </PageSectionHeading>
-      {nosto?.href ? (
+      {nosto && href ? (
         // Koko laatikko toimii linkkinä ja klikattavana elementtinä, ei pelkästään StyledButton
-        <StyledSmartLink href={nosto.href} aria-labelledby={headingId}>
+        <StyledSmartLink href={href} aria-labelledby={headingId}>
           <Nosto>
             {nosto.kuvaUrl && <NostoKuva component="img" src={nosto.kuvaUrl} alt="" />}
             <NostoTextContainer>
