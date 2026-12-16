@@ -3,7 +3,7 @@ import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 import { format, isValid, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { SivuSection } from '../common/SivuSection';
+import { LandingpageSection } from '../common/LandingpageSection';
 import { NostoHeading } from '../common/NostoHeading';
 import { NostoHeadingDomainLink } from '../common/NostoHeadingDomainLink';
 import { LINK_PAPER_SX } from '../common/utils';
@@ -20,8 +20,8 @@ const formatJulkaisuaika = (julkaisuaika: string) => {
 export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
   const { t } = useTranslation();
 
-  return (
-    <SivuSection osio={osio}>
+  return osio.nostot.length > 0 ? (
+    <LandingpageSection otsikko={osio.otsikko}>
       <Box
         sx={{
           display: 'grid',
@@ -115,6 +115,6 @@ export const Ajankohtaista = ({ osio }: { osio: SivuOsio }) => {
           );
         })}
       </Box>
-    </SivuSection>
-  );
+    </LandingpageSection>
+  ) : null;
 };

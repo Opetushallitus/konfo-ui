@@ -4,7 +4,7 @@ import { OphButton, ophColors, OphTypography } from '@opetushallitus/oph-design-
 import { InlineSvgIcon } from '#/src/components/common/InlineSvgIcon';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { Stack } from '@mui/system';
-import { SivuSection } from '../common/SivuSection';
+import { LandingpageSection } from '../common/LandingpageSection';
 import { NostoHeading } from '../common/NostoHeading';
 import { LINK_PAPER_SX } from '../common/utils';
 import { SivuOsio } from '../common/types';
@@ -68,74 +68,80 @@ const LinkButton = ({
   );
 };
 
-export const Koulutustieto = ({ osio }: { osio: SivuOsio }) => (
-  <SivuSection osio={osio}>
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-        gap: 4,
-      }}>
-      {osio.nostot.map((nosto, index) => {
-        const singleNostoLink = nosto?.linkit?.length === 1 ? nosto.linkit[0] : undefined;
-        const nostoColor = nosto.color ?? 'green2';
+export const Koulutustieto = ({ osio }: { osio: SivuOsio }) =>
+  osio.nostot.length > 0 ? (
+    <LandingpageSection otsikko={osio.otsikko}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+          gap: 4,
+        }}>
+        {osio.nostot.map((nosto, index) => {
+          const singleNostoLink =
+            nosto?.linkit?.length === 1 ? nosto.linkit[0] : undefined;
+          const nostoColor = nosto.color ?? 'green2';
 
-        const isFirst = index === 0;
-        // Ensimmäisen jälkeen laatikot ovat kahdessa sarakkeessa, joten parittomalla indeksillä
-        // oleva viimeinen laatikko jäisi rivilleen yksin
-        const isLastAlone = index === osio.nostot.length - 1 && index % 2 === 1;
-        return (
-          <Paper
-            key={nosto.id}
-            sx={{
-              // Ensimmäinen ja rivilleen yksin jäävä viimeinen laatikko koko rivin levyisenä
-              gridColumn: isFirst || isLastAlone ? '1 / -1' : undefined,
-              backgroundColor: ophColors[nostoColor],
-              color: 'white',
-              padding: 4,
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              ...LINK_PAPER_SX,
-            }}>
-            {/* SVG upotetaan sivulle (kuten MaterialIcon), jolloin se saa tekstin värin (currentColor).
+          const isFirst = index === 0;
+          // Ensimmäisen jälkeen laatikot ovat kahdessa sarakkeessa, joten parittomalla indeksillä
+          // oleva viimeinen laatikko jäisi rivilleen yksin
+          const isLastAlone = index === osio.nostot.length - 1 && index % 2 === 1;
+          return (
+            <Paper
+              key={nosto.id}
+              sx={{
+                // Ensimmäinen ja rivilleen yksin jäävä viimeinen laatikko koko rivin levyisenä
+                gridColumn: isFirst || isLastAlone ? '1 / -1' : undefined,
+                backgroundColor: ophColors[nostoColor],
+                color: 'white',
+                padding: 4,
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                ...LINK_PAPER_SX,
+              }}>
+              {/* SVG upotetaan sivulle (kuten MaterialIcon), jolloin se saa tekstin värin (currentColor).
                 Koristekuva: otsikko kertoo jo sisällön. */}
-            {nosto.kuvaUrl && (
-              <InlineSvgIcon src={nosto.kuvaUrl} aria-hidden sx={{ fontSize: '64px' }} />
-            )}
-            <NostoHeading
-              size="medium"
-              to={singleNostoLink?.href}
-              otsikko={nosto.otsikko}
-            />
-            <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>
-            {!singleNostoLink && (
-              <Stack
-                direction="row"
-                gap={2}
-                sx={{
-                  flexWrap: 'wrap',
-                  justifyContent: 'center',
-                  '& > *': {
-                    flex: '1 1 0',
-                    minWidth: 'min-content',
-                    maxWidth: 'max-content',
-                  },
-                }}>
-                {nosto.linkit?.map((link) => (
-                  <LinkButton
-                    key={link.id}
-                    href={link.href}
-                    variant={link.variant}
-                    color={nostoColor}>
-                    {link.teksti}
-                  </LinkButton>
-                ))}
-              </Stack>
-            )}
-          </Paper>
-        );
-      })}
-    </Box>
-  </SivuSection>
-);
+              {nosto.kuvaUrl && (
+                <InlineSvgIcon
+                  src={nosto.kuvaUrl}
+                  aria-hidden
+                  sx={{ fontSize: '64px' }}
+                />
+              )}
+              <NostoHeading
+                size="medium"
+                to={singleNostoLink?.href}
+                otsikko={nosto.otsikko}
+              />
+              <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>
+              {!singleNostoLink && (
+                <Stack
+                  direction="row"
+                  gap={2}
+                  sx={{
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    '& > *': {
+                      flex: '1 1 0',
+                      minWidth: 'min-content',
+                      maxWidth: 'max-content',
+                    },
+                  }}>
+                  {nosto.linkit?.map((link) => (
+                    <LinkButton
+                      key={link.id}
+                      href={link.href}
+                      variant={link.variant}
+                      color={nostoColor}>
+                      {link.teksti}
+                    </LinkButton>
+                  ))}
+                </Stack>
+              )}
+            </Paper>
+          );
+        })}
+      </Box>
+    </LandingpageSection>
+  ) : null;

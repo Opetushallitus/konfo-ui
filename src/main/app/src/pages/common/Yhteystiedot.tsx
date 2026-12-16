@@ -15,8 +15,8 @@ export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType 
     <Box
       component="section"
       sx={{
-        marginTop: 8,
-        marginBottom: 10,
+        marginTop: { xs: 6, md: 8 },
+        marginBottom: 4,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -38,7 +38,7 @@ export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType 
         aria-labelledby={headingId}
         sx={{
           typography: 'cardHeadingSmall',
-          maxWidth: '75%',
+          maxWidth: '600px',
         }}>
         {yhteystiedot?.sisalto}
       </OphTypography>

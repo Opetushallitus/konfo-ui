@@ -2,7 +2,7 @@ import { Box, Paper } from '@mui/material';
 import { ophColors, OphTypography } from '@opetushallitus/oph-design-system';
 
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
-import { SivuSection } from './SivuSection';
+import { LandingpageSection } from './LandingpageSection';
 import { NostoHeading } from './NostoHeading';
 import { NostoHeadingDomainLink } from './NostoHeadingDomainLink';
 import { LINK_PAPER_ARROW_CLASS, LINK_PAPER_SX } from './utils';
@@ -113,24 +113,25 @@ export const BasicNostoSection = ({
 }: {
   osio: SivuOsio;
   maxNumOfColumns?: number;
-} & BasicNostoProps) => (
-  <SivuSection osio={osio}>
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: {
-          xs: '1fr',
-          sm: 'repeat(2, 1fr)',
-          lg: `repeat(${maxNumOfColumns}, 1fr)`,
-        },
-        gap: 2,
-      }}>
-      <BasicNostot
-        osio={osio}
-        withArrowIcon={withArrowIcon}
-        bodyFontSize={bodyFontSize}
-        headingSize={headingSize}
-      />
-    </Box>
-  </SivuSection>
-);
+} & BasicNostoProps) =>
+  osio.nostot.length > 0 ? (
+    <LandingpageSection otsikko={osio.otsikko}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: '1fr',
+            sm: 'repeat(2, 1fr)',
+            lg: `repeat(${maxNumOfColumns}, 1fr)`,
+          },
+          gap: 2,
+        }}>
+        <BasicNostot
+          osio={osio}
+          withArrowIcon={withArrowIcon}
+          bodyFontSize={bodyFontSize}
+          headingSize={headingSize}
+        />
+      </Box>
+    </LandingpageSection>
+  ) : null;

@@ -33,18 +33,20 @@ export const TutuLaskeutumissivu = () => {
       ) : (
         <>
           <Hero kuvaDesktop={backgroundImage} translationKey="tutu-laskeutumissivu" />
-          <WithSideMargins>
-            <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
-            <BasicNostoSection osio={paatoksenHakeminen} />
-            <BasicNostoSection osio={tutuUKK} />
-            <BasicNostoSection
-              osio={videot}
-              maxNumOfColumns={3}
-              withArrowIcon={false}
-              headingSize="small"
-            />
-            <Yhteystiedot yhteystiedot={yhteystiedot} />
-          </WithSideMargins>
+          <Box sx={{ position: 'relative', marginTop: 4 }}>
+            <WithSideMargins>
+              <TutuPalveluopasLinkBox osio={tutuPalveluopas} />
+              <BasicNostoSection osio={paatoksenHakeminen} />
+              <BasicNostoSection osio={tutuUKK} />
+              <BasicNostoSection
+                osio={videot}
+                maxNumOfColumns={3}
+                withArrowIcon={false}
+                headingSize="small"
+              />
+              <Yhteystiedot yhteystiedot={yhteystiedot} />
+            </WithSideMargins>
+          </Box>
         </>
       )}
     </Box>
