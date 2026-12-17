@@ -12,17 +12,20 @@ import { SivuOsio } from './types';
 const LinkButton = ({
   color,
   href,
+  title,
   variant,
   children,
 }: {
   color: keyof typeof ophColors;
   href?: string;
+  title?: string;
   variant?: 'text' | 'outlined' | 'contained';
   children: React.ReactNode;
 }) => {
   return (
     <OphButton
       href={href}
+      title={title}
       component={SmartLink}
       variant={variant}
       // Teeman painikkeet vaihtavat tekstin ja reunan väriä hover- ja active-tiloissa, joten
@@ -124,6 +127,7 @@ export const ColoredNostoSection = ({
               <NostoHeading
                 size="medium"
                 to={singleNostoLink?.href}
+                title={singleNostoLink?.title}
                 otsikko={nosto.otsikko}
               />
               <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>
@@ -144,6 +148,7 @@ export const ColoredNostoSection = ({
                     <LinkButton
                       key={link.id}
                       href={link.href}
+                      title={link.title}
                       variant={link.variant}
                       color={nostoColor}>
                       {link.teksti}

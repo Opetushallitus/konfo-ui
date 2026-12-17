@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { Page } from '@playwright/test';
 import { expect, test } from './test-fixtures';
 
@@ -209,7 +210,22 @@ test.describe('Opintopolun etusivu', () => {
     await page.goto(ETUSIVU_URL);
     await getSearchInput(page).fill('au');
     await expect(getSearchButton(page)).toBeDisabled();
-    await expect(page.getByText('Syötä ainakin kolme merkkiä')).toBeVisible();
+    await expect(page.getByRole('tooltip')).toHaveText('Syötä ainakin kolme merkkiä');
+    // Ohje on myös hakukentän kuvaus, eikä tooltip nimeä Autocompleten kääre-elementtiä
+    await expect(getSearchInput(page)).toHaveAccessibleDescription(
+      /^Syötä ainakin kolme merkkiä/
+    );
+    await expect(page.locator('.MuiAutocomplete-root')).not.toHaveAttribute('aria-label');
+  });
+
+  test('Should announce the new page title after navigation', async ({ page }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opintopolku');
+    const announcer = page.getByRole('status').filter({ hasText: /Opintopolku$/ });
+    // Ensimmäisellä latauksella ei ilmoiteta
+    await expect(announcer).toHaveCount(0);
+    await page.getByRole('link', { name: 'Kielitutkinnot' }).first().click();
+    await expect(announcer).toHaveText('Kielitutkinnot - Opintopolku');
   });
 
   test('Should navigate to haku page with "Näytä kaikki" link', async ({ page }) => {
@@ -244,6 +260,59 @@ test.describe('Opintopolun etusivu', () => {
     );
   });
 
+  test('Filter popovers should be named dialogs with accessible filter buttons', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    const rajaaButton = getRajaaButton(page);
+    await expect(rajaaButton).toHaveAttribute('aria-haspopup', 'dialog');
+    await rajaaButton.click();
+
+    const rajaaDialog = page.getByRole('dialog', { name: 'Rajaa etsimääsi' });
+    await expect(rajaaDialog).toBeVisible();
+    // Valitse-painikkeen nimessä on rajaimen nimi, eikä rajaimen nimi ole otsikko
+    const koulutustyyppiButton = rajaaDialog.getByRole('button', {
+      name: 'Valitse Koulutustyyppi',
+    });
+    await expect(koulutustyyppiButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(rajaaDialog.getByRole('heading')).toHaveCount(0);
+
+    await koulutustyyppiButton.click();
+    // Modaalinen popover piilottaa taustan saavutettavuuspuusta, joten painike haetaan testId:llä
+    await expect(page.getByTestId('valitse_koulutustyyppi')).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+    const koulutustyyppiDialog = page.getByRole('dialog', { name: 'Koulutustyyppi' });
+    // Rivi on ainoa checkbox: sisällä ei ole toista checkboxia eikä muita painikkeita
+    const amkCheckbox = koulutustyyppiDialog.getByRole('checkbox', {
+      name: 'Ammattikorkeakoulujen koulutukset',
+      exact: true,
+    });
+    await expect(amkCheckbox).toHaveCount(1);
+    await expect(amkCheckbox.getByRole('button')).toHaveCount(0);
+    await expect(amkCheckbox.getByRole('checkbox')).toHaveCount(0);
+
+    const results = await new AxeBuilder({ page })
+      .withRules([
+        'nested-interactive',
+        'region',
+        'duplicate-id-aria',
+        'aria-valid-attr-value',
+      ])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    expect(results.incomplete.filter((r) => r.id === 'duplicate-id-aria')).toEqual([]);
+  });
+
+  test('Language selection should not be a heading and should have unique ids', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(page.getByRole('heading', { name: 'Suomi' })).toHaveCount(0);
+    await expect(page.locator('#language-accordion-content')).toHaveCount(1);
+  });
+
   test('Should reset search keyword when returning to etusivu', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
     await getSearchInput(page).fill('auto');
@@ -259,6 +328,19 @@ test.describe('Opintopolun etusivu', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Opintopolku');
     await expect(page.getByRole('heading', { name: 'eHOKS', exact: true })).toBeHidden();
     await expect(page.getByRole('contentinfo')).toBeVisible();
+  });
+
+  test('Skip link should move keyboard focus to the main content', async ({ page }) => {
+    await page.goto(ETUSIVU_URL);
+    await expect(getSearchInput(page)).toBeVisible();
+    await page.keyboard.press('Tab');
+    const skipLink = page.getByRole('link', { name: 'Siirry sisältöön' });
+    await expect(skipLink).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    // Seuraava Tab vie pääsisällön ensimmäiseen interaktiiviseen elementtiin eikä headeriin
+    await page.keyboard.press('Tab');
+    await expect(getSearchInput(page)).toBeFocused();
   });
 
   test('Should pass accessibility checks', async ({ page }) => {

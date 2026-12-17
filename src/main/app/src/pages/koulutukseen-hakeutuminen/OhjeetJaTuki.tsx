@@ -46,6 +46,7 @@ export const OhjeetJaTuki = ({ osio }: { osio: SivuOsio }) =>
                 <NostoHeading
                   size="medium"
                   to={nosto.linkit?.[0]?.href}
+                  title={nosto.linkit?.[0]?.title}
                   otsikko={nosto.otsikko}
                 />
                 <MaterialIcon

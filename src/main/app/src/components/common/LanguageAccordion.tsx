@@ -72,7 +72,8 @@ export const LanguageAccordion = ({ sx }: { sx?: AccordionProps['sx'] }) => {
   };
 
   return (
-    <StyledAccordion disableGutters expanded={isOpen} sx={sx}>
+    // Kielivalinta ei ole sivun sisältöä, joten summarya ei kääritä MUI:n oletusotsikkoon (h3)
+    <StyledAccordion disableGutters expanded={isOpen} sx={sx} slots={{ heading: 'div' }}>
       <StyledAccordionSummary
         aria-label={t('kielivalinta.valitse-kieli-taman-sivun-kieli-on')}
         aria-expanded={isOpen}
@@ -87,7 +88,8 @@ export const LanguageAccordion = ({ sx }: { sx?: AccordionProps['sx'] }) => {
           </Typography>
         </Box>
       </StyledAccordionSummary>
-      <StyledAccordionDetails id={LANG_ACCORDION_CONTENT_ID}>
+      {/* MUI antaa sisältöalueelle (region) id:n summaryn aria-controls-arvosta */}
+      <StyledAccordionDetails>
         <List aria-label={t('kielivalinta.valitse-kieli-taman-sivun-kieli-on')}>
           {LANG_OPTIONS.filter(({ code }) => !isEqual(language, code)).map(
             (langOption) => (

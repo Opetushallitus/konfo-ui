@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { OphButton, OphLink, OphTypography } from '@opetushallitus/oph-design-system';
+import { OphButton, OphLink } from '@opetushallitus/oph-design-system';
 import { useTranslation } from 'react-i18next';
 
 import { Dispatch, useState } from 'react';
@@ -14,6 +14,7 @@ import { isAbsoluteKonfoUrl } from '#/src/components/common/localizeHref';
 import { SmartLink } from '#/src/components/common/SmartLink';
 import { NavigationButton } from '../components/NavigationButton';
 import { AnswerOptions } from '../components/AnswerOptions';
+import { StepHeading } from '../components/StepHeading';
 import { TutuObject } from '../types';
 import { getTutuTranslation } from '../utils';
 
@@ -80,12 +81,16 @@ export const QuestionPage = ({
     return <ErrorMessage onRetry={goBackToStart} />;
   }
 
+  const headingId = 'tutu-opas-kysymys';
   const optionsLabelId = 'valitse-yksi-label';
   return (
     <>
-      <OphTypography variant="h1" sx={{ marginBottom: theme.spacing(3) }}>
+      <StepHeading
+        id={headingId}
+        focusKey={currentObject?.id}
+        sx={{ marginBottom: theme.spacing(3) }}>
         {translation?.question}
-      </OphTypography>
+      </StepHeading>
 
       {isEmpty(answerOptions) ? (
         <>
@@ -107,7 +112,8 @@ export const QuestionPage = ({
             answerOptions={answerOptions}
             setCurrentObject={setCurrentObject}
             tutuConfigObjects={tutuConfigObjects}
-            labelId={optionsLabelId}
+            // Vastausryhmän nimenä kysymys ja "Valitse yksi"
+            labelId={`${headingId} ${optionsLabelId}`}
           />
           <OphButton onClick={goBackToStart}>{t('tutu.aloita-alusta')}</OphButton>
         </>

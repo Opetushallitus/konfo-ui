@@ -51,6 +51,7 @@ const BasicNosto = ({
           color={ophColors.green2}
           size={headingSize}
           to={nosto.linkit?.[0]?.href}
+          title={nosto.linkit?.[0]?.title}
           otsikko={nosto.otsikko}
           linkComponent={NostoHeadingDomainLink}
         />

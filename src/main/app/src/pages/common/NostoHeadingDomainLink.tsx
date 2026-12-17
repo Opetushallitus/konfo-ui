@@ -20,6 +20,7 @@ const getDomain = (url: string): string | undefined => {
 export const NostoHeadingDomainLink = ({
   className,
   href,
+  title,
   children,
 }: NostoHeadingLinkProps) => {
   // SmartLink avaa Konfon ulkopuoliset linkit uuteen välilehteen.
@@ -30,6 +31,7 @@ export const NostoHeadingDomainLink = ({
       component={SmartLink}
       className={className}
       href={href}
+      title={title}
       sx={{ '&:focus-visible': { outline: 'none' } }}>
       {children}
       {domain && ` (${domain})`}

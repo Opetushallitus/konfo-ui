@@ -76,7 +76,9 @@ test.describe('Tutkintojen tunnustamisen laskeutumissivu', () => {
     await expect(internal).toHaveAccessibleName('Kysymyksiä tunnustamisesta');
   });
 
-  test('Should hide contentful sections without nostot', async ({ page }) => {
+  test('Should hide contentful sections without nostot and Yhteystiedot section without sisalto', async ({
+    page,
+  }) => {
     await page.route(
       'https://konfo-content.untuvaopintopolku.fi/*/fi/tutkintojenTunnustaminenLaskeutumissivu.json',
       (route) =>
@@ -102,7 +104,9 @@ test.describe('Tutkintojen tunnustamisen laskeutumissivu', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Tutkintojen tunnustaminen'
     );
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Yhteystiedot']);
+    await expect(page.getByRole('heading', { level: 2 })).not.toHaveText([
+      'Yhteystiedot',
+    ]);
   });
 
   test('Should pass accessibility checks', async ({ page }) => {

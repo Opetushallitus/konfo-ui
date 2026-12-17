@@ -86,6 +86,17 @@ test.describe('Koulutukseen hakeutumisen laskeutumissivu', () => {
     await expect(naytaKaikki).toBeHidden();
   });
 
+  test('"Näytä kaikki" should move focus to the first newly shown nosto', async ({
+    page,
+  }) => {
+    await page.goto(ETUSIVU_URL);
+    const section = getSection(page, 'Ajankohtaista');
+    await section.getByRole('button', { name: 'Näytä kaikki' }).press('Enter');
+    await expect(
+      section.getByRole('link', { name: 'Kysymyksiä tunnustamisesta' })
+    ).toBeFocused();
+  });
+
   test('Should render ohjeet ja tuki nostot as links', async ({ page }) => {
     await page.goto(ETUSIVU_URL);
     const section = getSection(page, 'Ohjeet ja tuki');

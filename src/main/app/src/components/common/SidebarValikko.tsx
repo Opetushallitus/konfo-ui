@@ -103,7 +103,7 @@ const LinkkiItem = ({
   onClick: () => void;
 }) => (
   <BorderedItem>
-    <MenuSmartLink href={linkki.href} onClick={onClick}>
+    <MenuSmartLink href={linkki.href} title={linkki.title} onClick={onClick}>
       {linkki.ikoni && (
         <IconBox aria-hidden="true" sx={{ color: ophColors.green2 }}>
           <MaterialIcon icon={linkki.ikoni as MaterialIconName} variant="outlined" />
@@ -116,6 +116,11 @@ const LinkkiItem = ({
   </BorderedItem>
 );
 
+// Attribuutit, joiden avulla SideMenu siirtää fokuksen valikkotason vaihtuessa: alivalikkoon
+// siirryttäessä paluupainikkeeseen ja takaisin palattaessa alivalikon avanneeseen painikkeeseen
+export const VALIKKO_ID_ATTR = 'data-valikko-id';
+export const BACK_BUTTON_ATTR = 'data-valikko-back';
+
 const ValikkoItem = ({
   name,
   id,
@@ -126,7 +131,7 @@ const ValikkoItem = ({
   select: (id: string) => void;
 }) => (
   <BorderedItem>
-    <MenuButton type="button" onClick={() => select(id)}>
+    <MenuButton type="button" onClick={() => select(id)} {...{ [VALIKKO_ID_ATTR]: id }}>
       <MenuText>{name}</MenuText>
       <IconBox aria-hidden="true" sx={{ borderLeft: `1px solid ${ophColors.grey400}` }}>
         <MaterialIcon icon="chevron_right" sx={{ color: ophColors.green2 }} />
@@ -146,6 +151,7 @@ export const SidebarBackButton = ({
   <MenuButton
     type="button"
     onClick={deselect}
+    {...{ [BACK_BUTTON_ATTR]: true }}
     sx={{
       typography: 'body1',
       marginTop: 4,

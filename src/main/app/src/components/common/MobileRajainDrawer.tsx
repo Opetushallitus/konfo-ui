@@ -61,7 +61,7 @@ export const MobileRajainDrawer = ({
               flexWrap: 'nowrap',
             }}>
             <Grid size="auto">
-              <IconButton color="inherit" onClick={toggleOpen}>
+              <IconButton color="inherit" onClick={toggleOpen} aria-label={t('sulje')}>
                 <MaterialIcon icon="close" />
               </IconButton>
             </Grid>

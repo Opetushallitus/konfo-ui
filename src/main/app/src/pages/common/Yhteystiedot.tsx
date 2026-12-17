@@ -1,8 +1,9 @@
-import { PageSectionHeading } from '#/src/components/PageSectionHeading';
+import { useId } from 'react';
+
 import { Box } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
 import { HorizontalLine } from './HorizontalLine';
-import { theme } from '#/src/theme';
+import { Heading, HeadingBoundary } from '#/src/components/Heading';
 
 export type YhteystiedotType = {
   otsikko?: string;
@@ -10,38 +11,33 @@ export type YhteystiedotType = {
 };
 
 export const Yhteystiedot = ({ yhteystiedot }: { yhteystiedot: YhteystiedotType }) => {
-  const headingId = 'yhteystiedot-section';
-  return (
-    <Box
-      component="section"
-      sx={{
-        marginTop: { xs: 6, md: 8 },
-        marginBottom: 4,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-      }}>
-      <PageSectionHeading
-        component="h2"
-        id={headingId}
-        sx={{
-          marginBottom: 0,
-          [theme.breakpoints.down('md')]: {
-            marginBottom: 0,
-          },
-        }}>
-        {yhteystiedot?.otsikko}
-      </PageSectionHeading>
-      <HorizontalLine />
-      <OphTypography
+  const headingId = useId();
+  // Ei näytetä pelkkää otsikkoa jos ei ole yhteystietoja
+  return yhteystiedot?.sisalto ? (
+    <HeadingBoundary>
+      <Box
+        component="section"
         aria-labelledby={headingId}
         sx={{
-          typography: 'cardHeadingSmall',
-          maxWidth: '600px',
+          marginTop: { xs: 6, md: 8 },
+          marginBottom: 4,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          textAlign: 'center',
         }}>
-        {yhteystiedot?.sisalto}
-      </OphTypography>
-    </Box>
-  );
+        <Heading variant="h2" id={headingId} sx={{ marginBottom: 0 }}>
+          {yhteystiedot?.otsikko}
+        </Heading>
+        <HorizontalLine />
+        <OphTypography
+          sx={{
+            typography: 'cardHeadingSmall',
+            maxWidth: '600px',
+          }}>
+          {yhteystiedot?.sisalto}
+        </OphTypography>
+      </Box>
+    </HeadingBoundary>
+  ) : null;
 };

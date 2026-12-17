@@ -6,6 +6,7 @@ export interface TypeLinkkiFields {
     avautuuUuteenIkkunaan?: EntryFieldTypes.Boolean;
     variant?: EntryFieldTypes.Symbol<"contained" | "outlined" | "text">;
     ikoni?: EntryFieldTypes.Symbol;
+    title?: EntryFieldTypes.Text;
 }
 
 export type TypeLinkkiSkeleton = EntrySkeletonType<TypeLinkkiFields, "linkki">;

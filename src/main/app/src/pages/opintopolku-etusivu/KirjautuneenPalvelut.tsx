@@ -27,6 +27,7 @@ export const KirjautuneenPalvelut = ({ osio }: { osio: SivuOsio }) =>
               size="medium"
               color={ophColors.green2}
               to={nosto.linkit?.[0]?.href}
+              title={nosto.linkit?.[0]?.title}
               otsikko={nosto.otsikko}
             />
             <OphTypography sx={{ color: 'inherit' }}>{nosto.teksti}</OphTypography>

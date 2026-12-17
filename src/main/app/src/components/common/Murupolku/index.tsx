@@ -7,7 +7,12 @@ import { colors } from '#/src/colors';
 import { styled } from '#/src/theme';
 
 import { MurupolkuDrawer } from './MurupolkuDrawer';
-import { MurupolkuFragment } from './MurupolkuFragment';
+import {
+  BREADCRUMB_ARROW_SIZE,
+  BREADCRUMB_ICON_SPACING,
+  BREADCRUMB_LINK_PADDING_X,
+  MurupolkuFragment,
+} from './MurupolkuFragment';
 import type { MurupolkuItem, MurupolkuProps } from './types';
 
 const useCollapsingPath = (path: ReadonlyArray<MurupolkuItem>): Array<MurupolkuItem> => {
@@ -31,22 +36,56 @@ const BreadcrumbList = styled('ol')({
   listStyle: 'none',
 });
 
-const FOCUS_RING_SPACE = '4px';
+// Nimet, joita lyhyempiä ei kannata katkaista (merkkeinä)
+const SHRINKABLE_NAME_MIN_LENGTH = 15;
 
-const BreadcrumbListItem = styled('li')({
-  display: 'block',
-  flex: '0 0 auto',
-  textOverflow: 'ellipsis',
-  overflow: 'hidden',
-  whiteSpace: 'nowrap',
-  minWidth: 0,
-  // overflow: hidden (tekstin ellipsistä varten) leikkaisi painikkeiden ulkopuolisen
-  // fokusrenkaan (4px). Varataan sille tila paddingilla ja kumotaan se negatiivisella marginilla.
-  padding: FOCUS_RING_SPACE,
-  margin: `-${FOCUS_RING_SPACE}`,
-  '&:last-child': {
-    flex: '1 1 0%',
-  },
+type BreadcrumbListItemProps = {
+  isFixed: boolean;
+  isLast: boolean;
+  isShrinkable: boolean;
+};
+
+// Osan minimileveys: nuoli välistyksineen, linkin sisennykset, oikean reunan väli
+// sekä näkyviin jäävä tekstin alku ja ellipsi (textMinWidth).
+const getMinWidth = (textMinWidth: string) =>
+  `calc(${BREADCRUMB_ARROW_SIZE} + 2 * ${BREADCRUMB_ICON_SPACING} + 2 * ${BREADCRUMB_LINK_PADDING_X} + ${textMinWidth})`;
+
+// Kun murupolku ei mahdu riville, osat lyhenevät porrastetusti (flex-shrink-painotus):
+// 1. välissä olevat pitkät osat minimileveyteensä asti,
+// 2. sitten välissä olevat lyhyet osat,
+// 3. ja vasta lopuksi viimeinen osa.
+// Etusivu-osa ja kavennetun näkymän "..."-painike eivät lyhene.
+// Li on flex-rivi, jossa nuoli ei kutistu ja vain teksti katkeaa ellipsiksella.
+const BreadcrumbListItem = styled('li', {
+  shouldForwardProp: (propName) =>
+    !['isFixed', 'isLast', 'isShrinkable'].includes(propName as string),
+})<BreadcrumbListItemProps>(({ isFixed, isLast, isShrinkable }) => {
+  const getFlexStyles = () => {
+    if (isFixed) {
+      return { flex: '0 0 auto' };
+    }
+    if (isLast) {
+      return { flex: '0 1 auto', minWidth: getMinWidth('3em') };
+    }
+    if (isShrinkable) {
+      return { flex: '0 10000 auto', minWidth: getMinWidth('3em') };
+    }
+    return { flex: '0 100 auto', minWidth: getMinWidth('1.5em') };
+  };
+
+  return {
+    display: 'flex',
+    minWidth: 0,
+    whiteSpace: 'nowrap',
+    // Väli seuraavaan nuoleen
+    paddingRight: BREADCRUMB_ICON_SPACING,
+    '& > span': {
+      display: 'flex',
+      alignItems: 'baseline',
+      minWidth: 0,
+    },
+    ...getFlexStyles(),
+  };
 });
 
 const StyledNav = styled('nav')({
@@ -71,7 +110,11 @@ export const Murupolku = ({ path }: MurupolkuProps) => {
       <BreadcrumbList>
         {collapsingPath.map(({ name, link, isCollapsedPart, isHome }, index) => {
           return (
-            <BreadcrumbListItem key={`${name} ${link ?? ''}`}>
+            <BreadcrumbListItem
+              key={`${name} ${link ?? ''}`}
+              isFixed={index === 0 || Boolean(isCollapsedPart)}
+              isLast={collapsingPath.length - 1 === index}
+              isShrinkable={name.trim().length >= SHRINKABLE_NAME_MIN_LENGTH}>
               <MurupolkuFragment
                 name={name}
                 link={link}

@@ -129,9 +129,18 @@ export const App = () => {
   const isAtEtusivu = useIsAtEtusivu();
   const isFetching = useIsFetching();
   const [sideMenuKey, setSideMenuKey] = useState(1);
+  // Sisällön päällä olevan valikon ollessa auki valikon peittämä sisältö on inert: sitä ei voi
+  // fokusoida eikä klikata, ja se on piilotettu ruudunlukijoilta. Näppäimistöfokus kiertää siis
+  // vain headerin ja valikon välillä.
+  const isMenuOverlayOpen = isNotFullHD && menuVisible;
 
   const focusRef = useRef<HTMLSpanElement>(null);
   const previousPathnameRef = useRef<string>(null);
+  // Sivunvaihdon ilmoitus ruudunlukijalle. Fokus siirretään sivunvaihdossa nimettömään
+  // elementtiin (jotta Tab-järjestys alkaa sivun alusta), joten uuden sivun otsikko luetaan
+  // erillisestä live-alueesta. Sivun ensimmäisellä latauksella ei ilmoiteta mitään.
+  const hasNavigatedRef = useRef(false);
+  const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
   useLayoutEffect(() => {
     const previousPathname = previousPathnameRef.current;
@@ -140,6 +149,9 @@ export const App = () => {
     // joten fokus pidetään hakukentässä.
     if (!isOnlyHakuKeywordChange(previousPathname, pathname)) {
       focusRef?.current?.focus();
+      if (previousPathname !== null) {
+        hasNavigatedRef.current = true;
+      }
     }
   }, [pathname]);
 
@@ -155,6 +167,9 @@ export const App = () => {
       const lockTitleOnThisPath = isDefaultTitle || pathname !== path;
       if (lockTitleOnThisPath) {
         document.title = newTitle;
+        if (hasNavigatedRef.current) {
+          setRouteAnnouncement(newTitle);
+        }
         const titleState = {
           title: newTitle,
           path: pathname,
@@ -171,7 +186,10 @@ export const App = () => {
   return (
     <div>
       <span style={visuallyHidden} id="focus-reset-target" tabIndex={-1} ref={focusRef} />
-      <SkipToContent />
+      <span style={visuallyHidden} role="status" aria-live="polite" aria-atomic="true">
+        {routeAnnouncement}
+      </span>
+      <SkipToContent inert={isMenuOverlayOpen} />
       <CssBaseline />
       <Draft />
       <CookieModal />
@@ -186,7 +204,10 @@ export const App = () => {
           closeMenu={closeMenu}
           sideMenuKey={sideMenuKey}
         />
-        <ContentColumn isMenuOverlay={isNotFullHD} menuVisible={menuVisible}>
+        <ContentColumn
+          isMenuOverlay={isNotFullHD}
+          menuVisible={menuVisible}
+          inert={isMenuOverlayOpen}>
           <MatomoTracker />
           {/* Sivupohja (DefaultLayout tai Etusivu) renderöi pääsisällön (<main>) ja footerin */}
           <Outlet />

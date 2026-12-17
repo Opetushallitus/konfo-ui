@@ -46,7 +46,8 @@ test.describe('Haku', () => {
       await expect(option).toHaveAttribute('aria-selected', 'false');
     }
 
-    const liveRegion = page.locator('[role="status"][aria-atomic="true"]');
+    // Hakulomakkeen live-alue (sivulla on myös sivunvaihdon ilmoittava live-alue)
+    const liveRegion = page.locator('form [role="status"][aria-atomic="true"]');
     await expect(liveRegion).toBeEmpty();
 
     // Nuoli alas korostaa ensimmäisen option — aria-live-alue päivittyy sen labelilla
@@ -129,7 +130,7 @@ test.describe('Haku', () => {
     });
 
     const ylempiAmkCheckbox = koulutustyyppiFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-amk-ylempi"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-amk-ylempi"]'
     );
     const ylempiAmkLabel = page.locator('#filter-list-label-amk-ylempi');
 
@@ -149,7 +150,7 @@ test.describe('Haku', () => {
     await expect(alempiAmkCheckbox).not.toBeChecked();
 
     await alempiAmkCheckbox.check();
-    await expect(amkCheckbox).toHaveAttribute('data-indeterminate', 'true');
+    await expect(amkCheckbox).toHaveAttribute('aria-checked', 'mixed');
 
     await ylempiAmkCheckbox.check();
     await expect(amkCheckbox).toBeChecked();
@@ -183,11 +184,11 @@ test.describe('Haku', () => {
 
     const opetustapaFilter = page.getByTestId('opetustapa-filter');
     const etaopetusChk = opetustapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-opetuspaikkakk_2"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-opetuspaikkakk_2"]'
     );
     const etaopetusLabel = page.locator('#filter-list-label-opetuspaikkakk_2');
     const verkkoOpiskeluChk = opetustapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-opetuspaikkakk_3"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-opetuspaikkakk_3"]'
     );
     const verkkoOpiskeluLabel = page.locator('#filter-list-label-opetuspaikkakk_3');
 
@@ -215,10 +216,10 @@ test.describe('Haku', () => {
 
     const valintatapaFilter = page.getByTestId('valintatapa-filter');
     const koepisteetChk = valintatapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-valintatapajono_kp"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-valintatapajono_kp"]'
     );
     const yhteispisteetChk = valintatapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-valintatapajono_yp"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-valintatapajono_yp"]'
     );
     const koepisteetLabel = page.locator('#filter-list-label-valintatapajono_kp');
     const yhteispisteetLabel = page.locator('#filter-list-label-valintatapajono_yp');
@@ -248,7 +249,7 @@ test.describe('Haku', () => {
 
     const hakukaynnissaFilter = page.getByTestId('hakukaynnissa-filter');
     const hakuKaynnissaChk = hakukaynnissaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-hakukaynnissa"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-hakukaynnissa"]'
     );
     const hakuKaynnissaLabel = page.locator('#filter-list-label-hakukaynnissa');
 
@@ -299,7 +300,7 @@ test.describe('Haku', () => {
 
     const hakukaynnissaFilter = page.getByTestId('hakukaynnissa-filter');
     const hakuKaynnissaChk = hakukaynnissaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-hakukaynnissa"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-hakukaynnissa"]'
     );
     await hakuKaynnissaChk.click();
 
@@ -354,11 +355,11 @@ test.describe('Haku', () => {
 
     const hakutapaFilter = page.getByTestId('hakutapa-filter');
     const jatkuvaHakuChk = hakutapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-hakutapa_03"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-hakutapa_03"]'
     );
     const jatkuvaHakuLabel = page.locator('#filter-list-label-hakutapa_03');
     const yhteishakuChk = hakutapaFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-hakutapa_01"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-hakutapa_01"]'
     );
     const yhteisHakuLabel = page.locator('#filter-list-label-hakutapa_01');
 
@@ -385,13 +386,13 @@ test.describe('Haku', () => {
 
     const pohjakoulutusVaatimusFilter = page.getByTestId('pohjakoulutusvaatimus-filter');
     const ammatillinenPerustutkintoChk = pohjakoulutusVaatimusFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-pohjakoulutusvaatimuskonfo_am"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-pohjakoulutusvaatimuskonfo_am"]'
     );
     const ammatillinenPerustutkintoLabel = page.locator(
       '#filter-list-label-pohjakoulutusvaatimuskonfo_am'
     );
     const lukioChk = pohjakoulutusVaatimusFilter.locator(
-      'input[type="checkbox"][aria-labelledby="filter-list-label-pohjakoulutusvaatimuskonfo_002"]'
+      '[role="checkbox"][aria-labelledby="filter-list-label-pohjakoulutusvaatimuskonfo_002"]'
     );
     const lukioLabel = page.locator('#filter-list-label-pohjakoulutusvaatimuskonfo_002');
     const koulutustaustaButton = page.getByRole('button', { name: 'Koulutustausta' });

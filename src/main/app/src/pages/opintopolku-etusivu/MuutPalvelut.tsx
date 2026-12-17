@@ -51,6 +51,7 @@ export const MuutPalvelut = ({ osio }: { osio: SivuOsio }) =>
               <NostoHeading
                 color={ophColors.green2}
                 to={nosto.linkit?.[0]?.href}
+                title={nosto.linkit?.[0]?.title}
                 otsikko={nosto.otsikko}
               />
             </Box>
