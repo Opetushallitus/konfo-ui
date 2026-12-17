@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Divider, Popover } from '@mui/material';
+import { Badge, Box, Button, CircularProgress, Divider, Popover } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { colors } from '#/src/colors';
@@ -9,7 +9,8 @@ import { HakupalkkiFilters } from './HakupalkkiFilters';
 
 const StyledPopover = styled(Popover)(() => ({
   '& .MuiPopover-paper': {
-    paddingTop: '10px',
+    // Sivuilla ja alhaalla tilaa ArrowBoxin varjolle, ettei paperin overflow leikkaa sitä
+    padding: '10px 8px 8px',
     background: 'transparent',
   },
 }));
@@ -19,6 +20,7 @@ const ArrowBox = styled(Box)(() => ({
   background: colors.white,
   border: `4px solid ${colors.white}`,
   borderRadius: '4px',
+  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.2)',
   '&:after, &:before': {
     bottom: '100%',
     left: '50%',
@@ -30,48 +32,58 @@ const ArrowBox = styled(Box)(() => ({
 
 const POPOVER_ID = 'filters-popover';
 
+// Valittujen rajainten määrä ilman lapsielementtiä: badge normaalissa virrassa kuvakkeen tavoin
+// (ei kulmassa)
+const InlineBadge = ({ count }: { count: number }) =>
+  count > 0 ? (
+    <Badge
+      badgeContent={count}
+      color="error"
+      sx={{
+        alignItems: 'center',
+        '& .MuiBadge-badge': {
+          position: 'static',
+          transform: 'none',
+          marginRight: '2px',
+        },
+      }}
+    />
+  ) : null;
+
+// Rajaa-painike hakukentän sisällä. Valittujen rajainten määrä badgena ja ei pystysuuntaista
+// paddingia, jotta painike ei kasvata hakukentän korkeutta.
 export const RajaaPopoverButton = ({
   isPopoverOpen,
   isLoading,
   setAnchorEl,
+  selectedCount = 0,
 }: {
   isPopoverOpen: boolean;
   isLoading: boolean;
   setAnchorEl: (el: HTMLButtonElement) => void;
+  selectedCount?: number;
 }) => {
   const { t } = useTranslation();
 
-  const handleDesktopBtnClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-
   return (
-    <Box
-      component="div"
-      sx={{
-        borderLeft: `2px solid ${colors.grey500}`,
-        paddingLeft: '10px',
-        marginLeft: '10px',
-        display: { xs: 'none', md: 'block' },
-      }}>
-      <Divider orientation="vertical" />
+    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <Divider orientation="vertical" flexItem />
       <Button
-        aria-describedby={POPOVER_ID}
+        aria-controls={isPopoverOpen ? POPOVER_ID : undefined}
+        aria-haspopup="dialog"
+        aria-expanded={isPopoverOpen}
         endIcon={
           isLoading ? (
             <CircularProgress size={25} color="inherit" />
           ) : (
-            <MaterialIcon icon={isPopoverOpen ? 'expand_less' : 'expand_more'} />
+            <>
+              <InlineBadge count={selectedCount} />
+              <MaterialIcon icon={isPopoverOpen ? 'expand_less' : 'expand_more'} />
+            </>
           )
         }
-        onClick={handleDesktopBtnClick}
-        sx={{
-          height: '40px',
-          fontSize: '16px',
-          fontWeight: '600',
-          lineHeight: '16px',
-          textAlign: 'center',
-        }}>
+        onClick={(e) => setAnchorEl(e.currentTarget)}
+        sx={{ fontWeight: 600, paddingY: 0, marginY: 0 }}>
         {t('haku.rajaa')}
       </Button>
     </Box>
@@ -85,6 +97,7 @@ export const RajaimetPopover = ({
   anchorEl: HTMLButtonElement | null;
   setAnchorEl: (el: HTMLButtonElement | null) => void;
 }) => {
+  const { t } = useTranslation();
   const isPopoverOpen = Boolean(anchorEl);
 
   const handleClose = () => {
@@ -106,7 +119,9 @@ export const RajaimetPopover = ({
         vertical: 'top',
         horizontal: 'center',
       }}
-      sx={{ display: { xs: 'none', md: 'block' } }}>
+      sx={{ display: { xs: 'none', md: 'block' } }}
+      // Popover on modaalinen, joten se merkitään nimetyksi dialogiksi
+      slotProps={{ paper: { role: 'dialog', 'aria-label': t('haku.rajaa') } }}>
       <ArrowBox>
         <HakupalkkiFilters />
       </ArrowBox>

@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import {
   Box,
-  InputBase,
   AutocompleteRenderGroupParams,
   AutocompleteRenderInputParams,
   Typography,
   Paper,
   Tooltip,
   Autocomplete,
+  useMediaQuery,
 } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
+import { OphInput } from '@opetushallitus/oph-design-system';
 import { TFunction } from 'i18next';
 import { identity, isString, omit, size } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
@@ -19,11 +21,11 @@ import { match } from 'ts-pattern';
 import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { useAutocompleteOptions } from '#/src/hooks/useAutocompleteOptions';
-import { styled, theme } from '#/src/theme';
+import { styled } from '#/src/theme';
 import { AutocompleteOption } from '#/src/types/common';
 
 import { getToteutustenTarjoajat } from './hakutulos/hakutulosKortit/getToteutustenTarjoajat';
-import { useAutoComplete } from './hakutulosHooks';
+import { useAutoComplete, useSearch } from './hakutulosHooks';
 import { SearchButton } from './SearchButton';
 
 const checkIsKeywordValid = (word: string) => size(word) === 0 || size(word) > 2;
@@ -66,7 +68,48 @@ const createRenderOption = (t: TFunction, highlightedLink: string | null) => {
   };
 };
 
-const createRenderInput = (t: TFunction, descriptionId: string) => {
+// Hakukenttä oph-design-systemin oletustyyleillä. Rajaa-painike (ja kapeilla näytöillä
+// hakupainike) on kentän sisällä Autocompleten tyhjennyspainikkeen jälkeen.
+const SearchInput = styled(OphInput)(({ theme }) => ({
+  // Autocomplete lisää outlined-kentälle oman paddingin, varaa oikealle tilaa absoluuttisesti
+  // sijoitetulle tyhjennyspainikkeelle ja rivittää sisällön (monivalintojen chipeille).
+  // Palautetaan oph-design-systemin oletuspaddingit ja pidetään kaikki samalla rivillä.
+  // &&&& ohittaa Autocompleten omat, tarkemmat säännöt.
+  '&&&&': {
+    padding: 0,
+    paddingRight: theme.spacing(1),
+    flexWrap: 'nowrap',
+  },
+  '&&&& .MuiAutocomplete-input': {
+    padding: theme.spacing(1.5, 2),
+  },
+  // Tyhjennyspainike normaaliin virtaan, jotta järjestys on: teksti, tyhjennyspainike,
+  // rajaa-painike
+  '& .MuiAutocomplete-endAdornment': {
+    position: 'static',
+    transform: 'none',
+    marginRight: theme.spacing(1),
+  },
+}));
+
+// Kenttä ja hakupainike vierekkäin. stretch: hakupainike venyy hakukentän korkuiseksi.
+const SEARCH_FORM_SX = {
+  display: 'flex',
+  width: '100%',
+  alignItems: 'stretch',
+  gap: 2,
+  backgroundColor: 'transparent',
+  boxShadow: 'none',
+} as const;
+
+const createRenderInput = (
+  t: TFunction,
+  descriptionId: string,
+  // Kentän sisään Autocompleten tyhjennyspainikkeen jälkeen sijoitettava sisältö
+  endAdornment: React.ReactNode,
+  // Kentän nimeävän elementin id. Ilman sitä kenttä nimetään aria-labelilla.
+  labelledBy?: string
+) => {
   return function KonfoAutocompleteInput(params: AutocompleteRenderInputParams) {
     const { InputProps, inputProps: paramInputProps } = params;
     const rest = omit(params, ['InputProps', 'InputLabelProps', 'inputProps']);
@@ -77,46 +120,47 @@ const createRenderInput = (t: TFunction, descriptionId: string) => {
         ? omit(paramInputProps, 'aria-activedescendant')
         : paramInputProps;
     return (
-      <InputBase
-        sx={{
-          borderRadius: 0,
-          flex: 1,
-          width: '100%',
-          '& .MuiAutocomplete-input::placeholder': {
-            color: colors.grey700,
-            opacity: 0.85,
-          },
-        }}
+      <SearchInput
         type="text"
         name="keyword"
         placeholder={t('haku.hakusana')}
         {...InputProps}
         {...rest}
+        endAdornment={
+          endAdornment ? (
+            <>
+              {InputProps.endAdornment}
+              {endAdornment}
+            </>
+          ) : (
+            InputProps.endAdornment
+          )
+        }
         inputProps={{
           ...inputProps,
           'aria-describedby': descriptionId,
-          'aria-label': t('haku.kehoite'),
-          'aria-labelledby': 'searchbox-label',
-          id: 'searchbox-input',
+          ...(labelledBy
+            ? { 'aria-labelledby': labelledBy }
+            : { 'aria-label': t('haku.kehoite') }),
         }}
       />
     );
   };
 };
 
-const AutocompleteGroupList = styled('ul')`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  &[data-title]::before {
-    content: attr(data-title);
-    display: block;
-    font-weight: bold;
-    padding: ${theme.spacing(1)};
-    border-top: 1px solid ${colors.grey500};
-    border-bottom: 1px solid ${colors.grey500};
-  }
-`;
+const AutocompleteGroupList = styled('ul')(({ theme }) => ({
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  '&[data-title]::before': {
+    content: 'attr(data-title)',
+    display: 'block',
+    fontWeight: 'bold',
+    padding: theme.spacing(1),
+    borderTop: `1px solid ${colors.grey500}`,
+    borderBottom: `1px solid ${colors.grey500}`,
+  },
+}));
 
 const getTranslationKey = (entity: string) =>
   match(entity)
@@ -141,24 +185,46 @@ const createRenderAutocompleteGroup = (t: TFunction) => {
   };
 };
 
+// Hakukenttä automaattisine ehdotuksineen ja hakupainike. Haku tehdään hakusivulla.
 export const SearchBox = ({
-  draftKeyword,
-  doSearch,
-  setDraftKeyword,
-  rajaaButton,
+  inputEndAdornment = null,
+  searchButtonInInput = false,
+  labelledBy,
 }: {
-  draftKeyword: string;
-  doSearch: (keyword: string) => void;
-  setDraftKeyword: (keyword: string) => void;
-  rajaaButton?: React.JSX.Element | null;
+  // Kentän sisään Autocompleten tyhjennyspainikkeen jälkeen sijoitettava sisältö
+  inputEndAdornment?: React.ReactNode;
+  // Hakupainike kentän sisään (inputEndAdornmentin jälkeen) kentän perään sijoittamisen sijaan
+  searchButtonInInput?: boolean;
+  // Hakukentän nimeävän elementin (otsikon tai labelin) id
+  labelledBy?: string;
 }) => {
+  const { t } = useTranslation();
+
+  const { draftKeyword, goToSearchPage, setKeyword, setDraftKeyword } = useSearch();
+  const doSearch = useCallback(
+    (phrase: string) => {
+      setKeyword(phrase);
+      goToSearchPage();
+    },
+    [setKeyword, goToSearchPage]
+  );
+
   const { setSearchPhraseDebounced, isFetching, data } = useAutoComplete();
 
   const [highlightedLabel, setHighlightedLabel] = useState('');
   const [highlightedLink, setHighlightedLink] = useState<string | null>(null);
   const isKeywordValid = checkIsKeywordValid(draftKeyword);
 
-  const { t } = useTranslation();
+  // Isoilla näytöillä tekstillinen Etsi-painike, kapeilla pelkkä suurennuslasi
+  const mdUp = useMediaQuery((muiTheme) => muiTheme.breakpoints.up('md'));
+
+  const searchButton = (
+    <SearchButton
+      isKeywordValid={isKeywordValid}
+      mdUp={mdUp}
+      label={t('haku.hae-koulutuksia')}
+    />
+  );
 
   const koulutusOptions = useAutocompleteOptions(
     draftKeyword,
@@ -181,6 +247,7 @@ export const SearchBox = ({
   const navigate = useNavigate();
 
   const hintId = 'searchbox-autocomplete-hint';
+  const minLengthHintId = 'searchbox-min-length-hint';
 
   return (
     <Paper
@@ -191,59 +258,26 @@ export const SearchBox = ({
         const keywordValue = formData.get('keyword')?.toString() ?? '';
         doSearch(keywordValue);
       }}
-      sx={{
-        [theme.breakpoints.up('md')]: {
-          height: theme.spacing(9),
-        },
-        [theme.breakpoints.down('sm')]: {
-          height: theme.spacing(7),
-        },
-        paddingLeft: theme.spacing(2),
-        display: 'flex',
-        width: '100%',
-        alignItems: 'center',
-        boxSizing: 'border-box',
-        border: `1px solid ${colors.grey500}`,
-        borderRadius: '2px',
-      }}
+      sx={SEARCH_FORM_SX}
       elevation={4}>
-      <span
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        style={{
-          border: 0,
-          clip: 'rect(0 0 0 0)',
-          height: 1,
-          margin: -1,
-          overflow: 'hidden',
-          padding: 0,
-          position: 'absolute',
-          width: 1,
-          whiteSpace: 'nowrap',
-        }}>
+      <span role="status" aria-live="polite" aria-atomic="true" style={visuallyHidden}>
         {highlightedLabel}
       </span>
-      <span
-        id={hintId}
-        style={{
-          border: 0,
-          clip: 'rect(0 0 0 0)',
-          height: 1,
-          margin: -1,
-          overflow: 'hidden',
-          padding: 0,
-          position: 'absolute',
-          width: 1,
-          whiteSpace: 'nowrap',
-        }}>
+      <span id={hintId} style={visuallyHidden}>
         {t('haku.ehdotus-navigoi-sivulle')}
+      </span>
+      {/* Liian lyhyen hakusanan ohje ruudunlukijalle: luetaan sen ilmestyessä (status) ja
+          kentän kuvauksena. Näkyvä ohje on tooltipissa, joka ei nimeä kenttää (describeChild). */}
+      <span id={minLengthHintId} role="status" style={visuallyHidden}>
+        {isKeywordValid ? '' : t('haku.syota-ainakin-kolme-merkkia')}
       </span>
       <Tooltip
         placement="bottom-start"
         open={!isKeywordValid}
+        describeChild
         title={t('haku.syota-ainakin-kolme-merkkia') || ''}>
         <Autocomplete
+          id="searchbox-input"
           fullWidth={true}
           disablePortal={true}
           inputValue={draftKeyword}
@@ -283,11 +317,22 @@ export const SearchBox = ({
           }}
           renderGroup={createRenderAutocompleteGroup(t)}
           renderOption={createRenderOption(t, highlightedLink)}
-          renderInput={createRenderInput(t, hintId)}
+          renderInput={createRenderInput(
+            t,
+            isKeywordValid ? hintId : `${minLengthHintId} ${hintId}`,
+            searchButtonInInput ? (
+              <>
+                {inputEndAdornment}
+                {searchButton}
+              </>
+            ) : (
+              inputEndAdornment
+            ),
+            labelledBy
+          )}
         />
       </Tooltip>
-      {rajaaButton}
-      <SearchButton isKeywordValid={isKeywordValid} />
+      {!searchButtonInInput && searchButton}
     </Paper>
   );
 };

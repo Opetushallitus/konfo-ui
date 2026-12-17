@@ -40,8 +40,11 @@ export const RAJAIN_TYPES = {
 
 export const RAJAIN_TYPES_ARR = Object.values(RAJAIN_TYPES);
 
-export const SIDEMENU_WIDTH = 330;
-export const KEEP_VALIKKO_OPEN_WIDTH = 1366;
+export const SIDEMENU_WIDTH = 450;
+export const KEEP_VALIKKO_OPEN_WIDTH = 1920;
+
+export const DEFAULT_PAGE_MAX_WIDTH = 1440;
+export const DEFAULT_CONTENT_MAX_WIDTH = 1280;
 
 export const LANG_NAME_BY_CODE = {
   fi: 'suomi',

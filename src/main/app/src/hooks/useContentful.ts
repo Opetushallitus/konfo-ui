@@ -15,21 +15,19 @@ const initialContentfulData: ContentfulData = {
   content: {},
   cookieModalText: {},
   footer: {},
-  info: {},
-  infoYhteishaku: {},
-  kortit: {},
-  kortti: {},
-  ohjeetJaTuki: {},
-  palvelu: {},
-  palvelut: {},
-  pikalinkit: {},
   sivu: {},
-  uutinen: {},
-  uutiset: {},
   valikko: {},
-  valikot: {},
+  paavalikko: {},
   hairiotiedote: {},
   tutkintojenTunnustamisenPalveluopas: {},
+  opintopolkuEtusivu: {},
+  kielitutkinnotLaskeutumissivu: {},
+  tutkintojenTunnustaminenLaskeutumissivu: {},
+  koulutukseenHakeutuminenLaskeutumissivu: {},
+  nosto: {},
+  linkki: {},
+  faq: {},
+  useinKysytytKysymyksetOsio: {},
 };
 
 const assetUrl = (url?: string) =>
@@ -117,7 +115,11 @@ export const useContentful = ({ language }: UseContentfulOptions = {}) => {
       murupolku,
       assetUrl,
       slugsToIds,
-      data: contentfulData ?? initialContentfulData,
+      // Ladattu data sisältää vain ne sisältötyypit, joille manifestissa on sisältöä kyseisellä kielellä,
+      // joten täydennetään puuttuvat tyypit tyhjillä oletuksilla.
+      data: contentfulData
+        ? { ...initialContentfulData, ...contentfulData }
+        : initialContentfulData,
       isLoading: isLoadingContent || isEmpty(slugsToIds),
       isError: isManifestError || isContentError,
     }),

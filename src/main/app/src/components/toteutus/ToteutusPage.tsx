@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, Grid, Link, Typography } from '@mui/material';
 import { some, isEmpty, uniq } from 'lodash-es';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
@@ -17,11 +17,9 @@ import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { Murupolku } from '#/src/components/common/Murupolku';
 import { PageSection } from '#/src/components/common/PageSection';
 import { TeemakuvaImage } from '#/src/components/common/TeemakuvaImage';
-import { TextButtonLink } from '#/src/components/common/TextButtonLink';
 import { Heading } from '#/src/components/Heading';
 import { useOppilaitokset } from '#/src/components/oppilaitos/hooks';
 import { KOULUTUS_TYYPPI } from '#/src/constants';
-import { useSideMenu } from '#/src/hooks';
 import { NotFound } from '#/src/NotFound';
 import { getHakuParams, getHakuUrl } from '#/src/store/reducers/hakutulosSliceSelector';
 import { styled } from '#/src/theme';
@@ -61,12 +59,15 @@ const OppilaitosHeadingText = styled(Typography)(({ theme }) => ({
   textAlign: 'center',
 }));
 
-const OppilaitosHeadingLink = styled(TextButtonLink)({
-  display: 'flex',
+const OppilaitosHeadingLink = styled(Link)({
+  display: 'block',
+  padding: '6px 8px',
   fontSize: '1.25rem',
-  textDecoration: 'none',
   textAlign: 'center',
-  flexShrink: 0,
+  textDecoration: 'none',
+  '&:hover': {
+    textDecoration: 'underline',
+  },
 });
 
 const ToteutusHeading = styled(Heading)({
@@ -89,8 +90,6 @@ export const ToteutusPage = () => {
   const { oid } = useParams<{ oid: string }>();
   const { t } = useTranslation();
   const { isDraft } = useUrlParams();
-
-  const { state: menuVisible } = useSideMenu();
 
   const {
     data: toteutus,
@@ -341,13 +340,7 @@ export const ToteutusPage = () => {
                 justifyContent="flex-start"
                 alignItems="flex-start">
                 {yhteyshenkilot?.map((yhteyshenkilo: any, i: number) => (
-                  <Grid
-                    key={i}
-                    size={{
-                      xs: 12,
-                      lg: 6,
-                      ...(menuVisible ? { sm: 12, md: 12 } : { sm: 6, md: 6 }),
-                    }}>
+                  <Grid key={i} size={{ xs: 12, sm: 6 }}>
                     <Grid container direction="column">
                       <Grid>
                         <Typography variant="h5">

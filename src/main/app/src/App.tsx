@@ -1,27 +1,23 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 
-import { useMediaQuery, Box, CssBaseline } from '@mui/material';
+import { Box, CssBaseline } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { useIsFetching } from '@tanstack/react-query';
 import { matchPath, Outlet, useLocation } from 'react-router-dom';
 
 import { CookieDrawer } from '#/src/components/common/CookieDrawer';
 import { CookieModal } from '#/src/components/common/CookieModal';
-import { HeadingBoundary } from '#/src/components/Heading';
-import { useSideMenu } from '#/src/hooks';
 import { styled } from '#/src/theme';
 import { getLanguage } from '#/src/tools/localization';
 import { useChat } from '#/src/useChat';
 
 import { Draft } from './components/common/Draft';
-import { Footer } from './components/common/Footer';
 import { Header } from './components/common/Header';
-import { Notifications } from './components/common/Notifications';
 import { SkipToContent } from './components/common/SkipToContent';
-import { Palvelut } from './components/palvelu/Palvelut';
 import { SIDEMENU_WIDTH } from './constants';
 import { useIsAtEtusivu } from './store/reducers/appSlice';
-import { getHeaderHeight, theme } from './theme';
+import { theme } from './theme';
+import { useSideMenu } from './hooks/useSideMenu';
 
 declare global {
   interface Window {
@@ -44,19 +40,25 @@ const MatomoTracker: React.FC = () => {
 };
 
 const ContentColumn = styled('div')(
-  ({ isSmall, menuVisible }: { isSmall?: boolean; menuVisible?: boolean }) => ({
+  ({
+    isMenuOverlay,
+    menuVisible,
+  }: {
+    isMenuOverlay?: boolean;
+    menuVisible?: boolean;
+  }) => ({
     flexGrow: 1,
     minWidth: 0,
     display: 'flex',
     flexDirection: 'column',
-    ...(isSmall ? { overflowX: 'clip' } : {}),
+    ...(isMenuOverlay ? { overflowX: 'clip' } : {}),
     ...(menuVisible
       ? {
           transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.easeOut,
             duration: theme.transitions.duration.enteringScreen,
           }),
-          marginLeft: isSmall ? 0 : SIDEMENU_WIDTH,
+          marginLeft: isMenuOverlay ? 0 : SIDEMENU_WIDTH,
         }
       : {
           transition: theme.transitions.create('margin', {
@@ -65,25 +67,6 @@ const ContentColumn = styled('div')(
           }),
           marginLeft: 0,
         }),
-  })
-);
-
-const MainContent = styled('main')(
-  ({ isSmall, menuVisible }: { isSmall?: boolean; menuVisible?: boolean }) => ({
-    marginTop: getHeaderHeight(theme),
-    minWidth: 0,
-    flexGrow: 1,
-    padding: 0,
-    ...(isSmall && menuVisible
-      ? {
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          overflow: 'hidden',
-          top: 0,
-          bottom: 0,
-        }
-      : {}),
   })
 );
 
@@ -120,7 +103,7 @@ type TitleObject = {
   path?: string;
 };
 
-const HAKU_PATH_PATTERN = '/:lng/haku/:keyword?';
+const HAKU_PATH_PATTERN = '/konfo/:lng/haku/:keyword?';
 
 const isOnlyHakuKeywordChange = (previousPathname: string | null, pathname: string) => {
   if (previousPathname == null) {
@@ -134,17 +117,30 @@ const isOnlyHakuKeywordChange = (previousPathname: string | null, pathname: stri
 };
 
 export const App = () => {
-  const isSmall = useMediaQuery(theme.breakpoints.down('sm'));
   const [titleObj, setTitleObj] = useState<TitleObject>();
   const language = getLanguage();
   const { pathname } = useLocation();
-  const { state: menuVisible, toggleMenu, closeMenu } = useSideMenu();
+  const {
+    isMenuOpen: menuVisible,
+    isMenuOverlay: isNotFullHD,
+    toggleMenu,
+    closeMenu,
+  } = useSideMenu();
   const isAtEtusivu = useIsAtEtusivu();
   const isFetching = useIsFetching();
   const [sideMenuKey, setSideMenuKey] = useState(1);
+  // Sisällön päällä olevan valikon ollessa auki valikon peittämä sisältö on inert: sitä ei voi
+  // fokusoida eikä klikata, ja se on piilotettu ruudunlukijoilta. Näppäimistöfokus kiertää siis
+  // vain headerin ja valikon välillä.
+  const isMenuOverlayOpen = isNotFullHD && menuVisible;
 
   const focusRef = useRef<HTMLSpanElement>(null);
   const previousPathnameRef = useRef<string>(null);
+  // Sivunvaihdon ilmoitus ruudunlukijalle. Fokus siirretään sivunvaihdossa nimettömään
+  // elementtiin (jotta Tab-järjestys alkaa sivun alusta), joten uuden sivun otsikko luetaan
+  // erillisestä live-alueesta. Sivun ensimmäisellä latauksella ei ilmoiteta mitään.
+  const hasNavigatedRef = useRef(false);
+  const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
   useLayoutEffect(() => {
     const previousPathname = previousPathnameRef.current;
@@ -153,6 +149,9 @@ export const App = () => {
     // joten fokus pidetään hakukentässä.
     if (!isOnlyHakuKeywordChange(previousPathname, pathname)) {
       focusRef?.current?.focus();
+      if (previousPathname !== null) {
+        hasNavigatedRef.current = true;
+      }
     }
   }, [pathname]);
 
@@ -168,6 +167,9 @@ export const App = () => {
       const lockTitleOnThisPath = isDefaultTitle || pathname !== path;
       if (lockTitleOnThisPath) {
         document.title = newTitle;
+        if (hasNavigatedRef.current) {
+          setRouteAnnouncement(newTitle);
+        }
         const titleState = {
           title: newTitle,
           path: pathname,
@@ -178,21 +180,16 @@ export const App = () => {
     }
   }, [isFetching, isAtEtusivu, titleObj, language, pathname]);
 
-  useEffect(() => {
-    if (isSmall && menuVisible) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-  }, [isSmall, menuVisible]);
-
   // Tämä alustaa Elisan chatin käyttöön
   useChat();
 
   return (
     <div>
       <span style={visuallyHidden} id="focus-reset-target" tabIndex={-1} ref={focusRef} />
-      <SkipToContent />
+      <span style={visuallyHidden} role="status" aria-live="polite" aria-atomic="true">
+        {routeAnnouncement}
+      </span>
+      <SkipToContent inert={isMenuOverlayOpen} />
       <CssBaseline />
       <Draft />
       <CookieModal />
@@ -202,23 +199,18 @@ export const App = () => {
           toggleMenu={toggleMenu}
           isOpen={menuVisible}
           refreshSideMenu={() => setSideMenuKey(sideMenuKey + 1)}
-          isSmall={isSmall}
+          isMenuOverlay={isNotFullHD}
           menuVisible={menuVisible}
           closeMenu={closeMenu}
           sideMenuKey={sideMenuKey}
         />
-        <ContentColumn isSmall={isSmall} menuVisible={menuVisible}>
-          <MainContent id="app-main-content" isSmall={isSmall} menuVisible={menuVisible}>
-            <HeadingBoundary>
-              <MatomoTracker />
-              <Outlet />
-              <HeadingBoundary>
-                <Notifications />
-                <Palvelut />
-              </HeadingBoundary>
-            </HeadingBoundary>
-          </MainContent>
-          <Footer />
+        <ContentColumn
+          isMenuOverlay={isNotFullHD}
+          menuVisible={menuVisible}
+          inert={isMenuOverlayOpen}>
+          <MatomoTracker />
+          {/* Sivupohja (DefaultLayout tai Etusivu) renderöi pääsisällön (<main>) ja footerin */}
+          <Outlet />
         </ContentColumn>
       </Box>
     </div>

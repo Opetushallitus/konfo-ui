@@ -24,10 +24,18 @@ import {
   TypeUutinen,
   TypeUutiset,
   TypeValikko,
-  TypeValikot,
+  TypePaavalikko,
   TypeHairiotiedote,
   TypeTutkintojenTunnustamisenPalveluopas,
+  TypeOpintopolkuEtusivu,
+  TypeKielitutkinnotLaskeutumissivu,
+  TypeTutkintojenTunnustaminenLaskeutumissivu,
+  TypeKoulutukseenHakeutuminenLaskeutumissivu,
+  TypeNosto,
+  TypeLinkki,
+  TypeFaq,
 } from './contentful';
+import { TypeUseinKysytytKysymyksetOsio } from './contentful/TypeUseinKysytytKysymyksetOsio';
 
 export type CommonContentfulFields = {
   id: string;
@@ -103,10 +111,28 @@ export type ContentfulSivu = ContentfulItem<TypeSivu<Mod, ''>>;
 export type ContentfulUutinen = ContentfulItem<TypeUutinen<Mod, ''>>;
 export type ContentfulUutiset = ContentfulItem<TypeUutiset<Mod, ''>>;
 export type ContentfulValikko = ContentfulItem<TypeValikko<Mod, ''>>;
-export type ContentfulValikot = ContentfulItem<TypeValikot<Mod, ''>>;
+export type ContentfulPaavalikko = ContentfulItem<TypePaavalikko<Mod, ''>>;
 export type ContentfulHairiotiedote = ContentfulItem<TypeHairiotiedote<Mod, ''>>;
 export type ContentfulTutkintojenTunnustamisenPalveluopas = ContentfulItem<
   TypeTutkintojenTunnustamisenPalveluopas<Mod, ''>
+>;
+export type ContentfulOpintopolkuEtusivu = ContentfulItem<
+  TypeOpintopolkuEtusivu<Mod, ''>
+>;
+export type ContentfulKielitutkinnotLaskeutumissivu = ContentfulItem<
+  TypeKielitutkinnotLaskeutumissivu<Mod, ''>
+>;
+export type ContentfulTutkintojenTunnustaminenLaskeutumissivu = ContentfulItem<
+  TypeTutkintojenTunnustaminenLaskeutumissivu<Mod, ''>
+>;
+export type ContentfulKoulutukseenHakeutuminenLaskeutumissivu = ContentfulItem<
+  TypeKoulutukseenHakeutuminenLaskeutumissivu<Mod, ''>
+>;
+export type ContentfulNosto = ContentfulItem<TypeNosto<Mod, ''>>;
+export type ContentfulLinkki = ContentfulItem<TypeLinkki<Mod, ''>>;
+export type ContentfulFaq = ContentfulItem<TypeFaq<Mod, ''>>;
+export type ContentfulUseinKysytytKysymyksetOsio = ContentfulItem<
+  TypeUseinKysytytKysymyksetOsio<Mod, ''>
 >;
 
 export type CfRecord<T> = Record<string, T>;
@@ -116,21 +142,19 @@ export type ContentfulData = {
   content: CfRecord<ContentfulContent>;
   cookieModalText: CfRecord<ContentfulCookieModalTex>;
   footer: CfRecord<ContentfulFooter>;
-  info: CfRecord<ContentfulInfo>;
-  infoYhteishaku: CfRecord<ContentfulInfoYhteishaku>;
-  kortit: CfRecord<ContentfulKortit>;
-  kortti: CfRecord<ContentfulKortti>;
-  ohjeetJaTuki: CfRecord<ContentfulOhjeetJaTuki>;
-  palvelu: CfRecord<ContentfulPalvelu>;
-  palvelut: CfRecord<ContentfulPalvelut>;
-  pikalinkit: CfRecord<ContentfulPikalinkit>;
   sivu: CfRecord<ContentfulSivu>;
-  uutinen: CfRecord<ContentfulUutinen>;
-  uutiset: CfRecord<ContentfulUutiset>;
   valikko: CfRecord<ContentfulValikko>;
-  valikot: CfRecord<ContentfulValikot>;
+  paavalikko: CfRecord<ContentfulPaavalikko>;
   hairiotiedote: CfRecord<ContentfulHairiotiedote>;
   tutkintojenTunnustamisenPalveluopas: CfRecord<ContentfulTutkintojenTunnustamisenPalveluopas>;
+  opintopolkuEtusivu: CfRecord<ContentfulOpintopolkuEtusivu>;
+  kielitutkinnotLaskeutumissivu: CfRecord<ContentfulKielitutkinnotLaskeutumissivu>;
+  nosto: CfRecord<ContentfulNosto>;
+  linkki: CfRecord<ContentfulLinkki>;
+  faq: CfRecord<ContentfulFaq>;
+  tutkintojenTunnustaminenLaskeutumissivu: CfRecord<ContentfulTutkintojenTunnustaminenLaskeutumissivu>;
+  useinKysytytKysymyksetOsio: CfRecord<ContentfulUseinKysytytKysymyksetOsio>;
+  koulutukseenHakeutuminenLaskeutumissivu: CfRecord<ContentfulKoulutukseenHakeutuminenLaskeutumissivu>;
 };
 
 type ContentTypeId = keyof ContentfulData;

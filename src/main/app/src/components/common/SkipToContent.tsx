@@ -1,16 +1,19 @@
-import { Link } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { colors } from '#/src/colors';
 import { styled } from '#/src/theme';
 
-const SkipLink = styled(Link)({
+import { MAIN_CONTENT_ID } from './MainContent';
+
+// Tavallinen <a> eikä MUI:n Link, koska teema ohjaa Linkit SmartLinkin (react-routerin Linkin)
+// kautta, eikä router-navigointi siirrä näppäimistön fokusta ankkurikohteeseen.
+const SkipLink = styled('a')({
   position: 'absolute',
   left: '-9999px',
   zIndex: '999',
   opacity: '0',
 
-  '&.Mui-focusVisible': {
+  '&:focus': {
     color: colors.grey900,
     background: colors.green100,
     height: '30px',
@@ -23,7 +26,22 @@ const SkipLink = styled(Link)({
   },
 });
 
-export const SkipToContent = () => {
+export const SkipToContent = ({ inert }: { inert?: boolean }) => {
   const { t } = useTranslation();
-  return <SkipLink href="#app-main-content">{t('siirry-sisaltoon')}</SkipLink>;
+  return (
+    <SkipLink
+      href={`#${MAIN_CONTENT_ID}`}
+      inert={inert}
+      onClick={(e) => {
+        // Siirretään fokus suoraan pääsisältöön, jolloin seuraava Tab-painallus vie sisällön
+        // ensimmäiseen interaktiiviseen elementtiin. URL:n hashia ei muuteta.
+        const main = document.getElementById(MAIN_CONTENT_ID);
+        if (main) {
+          e.preventDefault();
+          main.focus();
+        }
+      }}>
+      {t('siirry-sisaltoon')}
+    </SkipLink>
+  );
 };

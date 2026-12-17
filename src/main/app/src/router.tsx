@@ -7,22 +7,22 @@ import {
 } from 'react-router-dom';
 
 import { App } from '#/src/App';
-import { Etusivu } from '#/src/components/Etusivu';
-import { Hairiotiedote } from '#/src/components/Hairiotiedote';
-import { HakuLabel } from '#/src/components/haku/HakuLabel';
+import { DefaultLayout } from '#/src/components/common/DefaultLayout';
+import { WithOphTheme } from '#/src/components/common/WithOphTheme';
+import { SubpageSearch } from '#/src/components/haku/SubpageSearch';
 import { HakuPage } from '#/src/components/haku/HakuPage';
-import { Hakupalkki } from '#/src/components/haku/Hakupalkki';
+import { KielitutkinnotPage } from '#/src/pages/kielitutkinnot/KielitutkinnotPage';
+import { KoulutukseenHakeutuminenPage } from '#/src/pages/koulutukseen-hakeutuminen/KoulutukseenHakeutuminenPage';
 import { KoulutusPage } from '#/src/components/koulutus/KoulutusPage';
-import { OhjaavaHakuLink } from '#/src/components/ohjaava-haku/OhjaavaHakuLink';
 import { OhjaavaHakuPage } from '#/src/components/ohjaava-haku/OhjaavaHakuPage';
 import { OppilaitosPage } from '#/src/components/oppilaitos/OppilaitosPage';
-import { ReactiveBorder } from '#/src/components/ReactiveBorder';
 import { Sisaltohaku } from '#/src/components/Sisaltohaku';
 import { SivuRouter } from '#/src/components/sivu/SivuRouter';
 import { SuosikitPage } from '#/src/components/SuosikitPage';
 import { SuosikitVertailuPage } from '#/src/components/SuosikitVertailuPage';
 import { ToteutusPage } from '#/src/components/toteutus/ToteutusPage';
 import { TranslatedRoute } from '#/src/components/TranslatedRoute';
+import { OpintopolkuEtusivu } from '#/src/pages/opintopolku-etusivu/OpintopolkuEtusivu';
 import {
   ValintaperustePage,
   ValintaperustePreviewPage,
@@ -36,9 +36,11 @@ import {
   setKeyword,
   urlParamsChanged,
 } from '#/src/store/reducers/hakutulosSlice';
-import { OphThemeRoute } from '#/src/components/common/OphThemeRoute';
+import { TutuLaskeutumissivu } from '#/src/pages/tutu-laskeutumissivu/TutuLaskeutumissivu';
 
+import { KONFO_BASE_PATH } from '#/src/tools/paths';
 import { TutuOpas } from './components/tutu-opas/TutuOpas';
+import { DEFAULT_PAGE_MAX_WIDTH } from './constants';
 
 // Ajetaan aina kun etusivulle navigoidaan (myös selaimen takaisin/eteenpäin-napeilla),
 // eli hakutulosvalinnat ovat tyhjät ennen kuin sivu renderöityy - ei vaadi erillistä efektiä.
@@ -56,6 +58,13 @@ const syncHakuParamsLoader = ({ request, params }: LoaderFunctionArgs) => {
   return null;
 };
 
+// Uutta teemaa käyttävien sivujen yhteinen ulkoasu
+const ophThemeLayout = (
+  <WithOphTheme>
+    <DefaultLayout />
+  </WithOphTheme>
+);
+
 const routes: Array<RouteObject> = [
   {
     element: (
@@ -70,35 +79,54 @@ const routes: Array<RouteObject> = [
         element: <TranslatedRoute />,
         children: [
           {
-            element: (
-              <>
-                <Hairiotiedote />
-                <Outlet />
-              </>
-            ),
+            element: ophThemeLayout,
             children: [
-              { index: true, element: <Etusivu />, loader: resetHakuStateLoader },
+              {
+                index: true,
+                element: <OpintopolkuEtusivu />,
+                loader: resetHakuStateLoader,
+              },
+            ],
+          },
+        ],
+      },
+      // Konfon sivut ovat konfo-polun alla, esim. /konfo/fi/haku
+      {
+        path: 'konfo/:lng?',
+        element: <TranslatedRoute basePath={KONFO_BASE_PATH} />,
+        children: [
+          // Laskeutumissivut käyttävät etusivun ulkoasua, mutta ovat konfo-polun alla
+          {
+            element: ophThemeLayout,
+            children: [
+              {
+                index: true,
+                element: <KoulutukseenHakeutuminenPage />,
+                loader: resetHakuStateLoader,
+              },
+              {
+                path: 'kielitutkinnot',
+                element: <KielitutkinnotPage />,
+              },
+              {
+                path: 'tutkintojen-tunnustaminen',
+                element: <TutuLaskeutumissivu />,
+              },
+              {
+                path: 'tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
+                element: <TutuOpas />,
+              },
+            ],
+          },
+          {
+            element: <DefaultLayout contentMaxWidth={DEFAULT_PAGE_MAX_WIDTH} />,
+            children: [
               { path: 'sisaltohaku', element: <Sisaltohaku /> },
               { path: 'ohjaava-haku', element: <OhjaavaHakuPage /> },
               {
-                element: <OphThemeRoute />,
-                children: [
-                  {
-                    path: 'tutkintojen-tunnustaminen/tutkintojen-tunnustamisen-palveluopas',
-                    element: <TutuOpas />,
-                  },
-                ],
-              },
-              {
                 element: (
                   <>
-                    <div style={{ margin: 'auto', maxWidth: '1600px' }}>
-                      <ReactiveBorder>
-                        <HakuLabel />
-                        <Hakupalkki />
-                        <OhjaavaHakuLink />
-                      </ReactiveBorder>
-                    </div>
+                    <SubpageSearch />
                     <Outlet />
                   </>
                 ),
@@ -132,9 +160,12 @@ const routes: Array<RouteObject> = [
           },
         ],
       },
-      { path: '*', element: <NotFound /> },
+      {
+        element: <DefaultLayout hairiotiedoteVisible={false} />,
+        children: [{ path: '*', element: <NotFound /> }],
+      },
     ],
   },
 ];
 
-export const router = createBrowserRouter(routes, { basename: '/konfo' });
+export const router = createBrowserRouter(routes);

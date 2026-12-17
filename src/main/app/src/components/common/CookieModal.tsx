@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 
 import {
   Button,
@@ -69,6 +69,7 @@ const StyledAccordionSummary = styled(AccordionSummary)({
 
 export const CookieModal = () => {
   const { t } = useTranslation();
+  const headingId = useId();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { isCookieModalVisible, saveCookieConsent } = useCookieConsentState();
@@ -188,9 +189,10 @@ export const CookieModal = () => {
       id="oph-cookie-modal-backdrop"
       sx={{ overflowY: 'auto' }}
       open={!isLoading && isCookieModalVisible}>
-      <StyledModalContent>
+      {/* MUI:n Modal ei anna sisällölle dialogin roolia eikä nimeä */}
+      <StyledModalContent role="dialog" aria-modal="true" aria-labelledby={headingId}>
         <Container sx={{ marginTop: '20px', marginBottom: '20px' }}>
-          <Typography variant="h2" sx={{ marginTop: '0px' }}>
+          <Typography id={headingId} variant="h2" sx={{ marginTop: '0px' }}>
             {fields.heading}
           </Typography>
           <Typography

@@ -1,8 +1,6 @@
 import { Button, ButtonProps } from '@mui/material';
 import { castArray } from 'lodash-es';
-import { useTranslation } from 'react-i18next';
 
-import { AccessibleInvisibleText } from './accessibility/AccessibleInvisibleText';
 import { MaterialIcon } from './MaterialIcon';
 
 type ExternalButtonProps = Pick<
@@ -17,8 +15,7 @@ export const ExternalLinkButton = ({
   disabled,
   onClick,
 }: ExternalButtonProps) => {
-  const { t } = useTranslation();
-
+  // Ruudunlukijateksti "avautuu uuteen välilehteen" tulee SmartLinkiltä (Buttonin LinkComponent)
   return (
     <Button
       variant="contained"
@@ -29,7 +26,6 @@ export const ExternalLinkButton = ({
       sx={[...castArray(sx).filter(Boolean)]}
       {...(href ? { href, rel: 'noopener noreferrer', target: '_blank' } : {})}>
       {children}
-      <AccessibleInvisibleText text={` (${t('avautuu-uuteen-valilehteen')})`} />
     </Button>
   );
 };

@@ -1,3 +1,5 @@
+import { etusivuPath, getLanguageFromPathname } from '#/src/tools/paths';
+
 import './error.css';
 interface Translation {
   fi: string;
@@ -26,7 +28,7 @@ const buttonText: Translation = {
 export const GenericError = () => {
   const getLang = (): string => {
     const location = window.location;
-    const lang = location.pathname.match(/^\/(.*?)(\/|$)/)?.[1];
+    const lang = getLanguageFromPathname(location.pathname);
     if (['fi', 'sv', 'en'].includes(String(lang))) {
       return String(lang);
     }
@@ -35,7 +37,7 @@ export const GenericError = () => {
 
   const lang: string = getLang();
 
-  const toMain = () => (window.location.pathname = `/konfo/${lang}/`);
+  const toMain = () => (window.location.pathname = etusivuPath(lang));
 
   return (
     <div id="global-react-error-wrapper">

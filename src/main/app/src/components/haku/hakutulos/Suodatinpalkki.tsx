@@ -7,7 +7,7 @@ import { HAKU_RAJAIMET_ORDER } from './HAKU_RAJAIMET_ORDER';
 
 const StyledGrid = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.up('sm')]: {
-    minWidth: 300,
+    minWidth: 350,
   },
 }));
 

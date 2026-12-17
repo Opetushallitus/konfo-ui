@@ -74,10 +74,10 @@
       var documentUrl = document.URL;
       var matomoSiteUrl;
       
-      if (documentUrl.includes("/konfo/sv/")) {
-        document.documentElement.setAttribute('lang', 'sv');
-      } else if (documentUrl.includes("/konfo/en/")) {
-        document.documentElement.setAttribute('lang', 'en');
+      // Kieli polun juuressa (/sv) tai konfo-polun jälkeen (/konfo/sv/haku)
+      var pathLang = (window.location.pathname.match(/^(\/konfo)?\/(fi|sv|en)(\/|$)/) || [])[2];
+      if (pathLang === 'sv' || pathLang === 'en') {
+        document.documentElement.setAttribute('lang', pathLang);
       }
 
       if (siteDomain === "opintopolku.fi") {

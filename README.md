@@ -14,7 +14,6 @@ Asenna koneellesi esim NVM:ää käyttäen:
 - Node.js versio 16
 - NPM versio 8
 
-
 ## Ajaminen lokaalisti
 
 Frontend-sovellus löytyy hakemistosta `/src/main/app`. Kaikki tämän dokumentin komennot suoritetaan kyseisessä hakemistossa, ellei toisin mainita.
@@ -33,6 +32,18 @@ http://localhost:3005/konfo
 
 Ympäristömuuttuja OPINTOPOLKU_PROXY_URL määrittää mihin domainiin konfo-ui:sta lähtevät konfo-backend-kyselyt ohjataan lokaalisti ajettaessa. 
 Voit luoda itsellesi tiedoston `.env.development.local` ja asettaa muuttujan siellä. Tiedostoa muokkaamalla pystyy helposti käynnistämään lokaalin konfo-ui:n jotakin tiettyä ympäristöä tai lokaalia konfo-backendiä (http://localhost:3006) vasten. Katso mallia tiedostosta `.env.development`.
+
+## Reititys
+
+Konfo-ui on ALB:n (AWS Application Load Balancer) takana polussa `/konfo`, ja Konfon sivut ovat sen alla kieli ensimmäisenä polun osana, esim. `/konfo/fi/haku`.
+
+Opintopolun etusivu on kuitenkin kielipolun juuressa (`/`, `/fi`, `/sv`, `/en`). Koska ALB ohjaa konfo-ui:lle vain `/konfo`-polut, nginx lisää näiden polkujen eteen `/konfo` (esim. `/fi` → `/konfo/fi`) ennen pyynnön välittämistä. Selaimen osoite ei muutu.
+
+Frontendin reitityksessä on siksi kaksi juurta: kielipolku (`/fi`) näyttää etusivun ja `/konfo/fi/...` muut sivut. Kieli luetaan polusta kummassakin tapauksessa, ja sisäiset linkit muodostetaan samalla jaolla: etusivulle `/fi`, muille sivuille `/konfo/fi/...`.
+
+Ruotsin- ja englanninkielisillä domaineilla etusivu ohjataan uudelleen (redirect) Opintopolun `/sv`- tai `/en`-etusivulle.
+
+Lokaalisti Viten dev-palvelin toimii samalla tavalla, joten opintopolun etusivu aukeaa osoitteesta http://localhost:3005/fi.
 
 ## Koodin tyyli ja tarkistus (ESLint & Prettier)
 
@@ -88,7 +99,7 @@ Kun salaisuudet ovat paikallaan, luo tyypitykset npm-skriptillä:
 
     pnpm run contentful:typegen
 
-Contentfulin tyyppien yhteneväisyys testi ja master ympäristöissä tarkistetaan ajastetulla GitHub Actionilla kerran päivässä. Tarkistuksen voi käynnistää myös käsin GitHubin Actions sivulta.
+Contentfulin sisältötyyppien yhteneväisyyden master- ja testi-ympäristöjen välillä voi tarkistaa ajamalla sitä varten luodun [Github Actions -workflown](https://github.com/Opetushallitus/konfo-ui/actions/workflows/contentful-type-check.yml).
 
 Tarkan raportin löytää contentful-type-check actionin workflow runs historiasta.
 

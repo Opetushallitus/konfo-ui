@@ -1,4 +1,5 @@
-import { expect, Page, test } from '@playwright/test';
+import { Page } from '@playwright/test';
+import { test, expect } from './test-fixtures';
 
 import commonMocks from './mocks/common.mocks.json' with { type: 'json' };
 import { getFixtureData, setupCommonTest } from './test-tools';
@@ -67,7 +68,66 @@ test.describe('Tutkintojen tunnustamisen palveluopas', () => {
     ).toBeVisible();
     const opintopolkuLink = page.getByText('Siirry Opintopolku-palveluun');
     await opintopolkuLink.click();
-    await expect(page).toHaveURL(new RegExp('/konfo/fi'));
+    // https://opintopolku.fi/ on opintopolun etusivu
+    await expect(page).toHaveURL(/\/fi$/);
+  });
+
+  test('Should move focus to the heading of each new view', async ({ page }) => {
+    const startHeading = page.getByRole('heading', {
+      level: 1,
+      name: 'Tutkintojen tunnustamisen palveluopas',
+    });
+    // Sivun ensimmäisellä latauksella otsikkoa ei fokusoida
+    await expect(startHeading).not.toBeFocused();
+
+    await page.getByRole('button', { name: 'Aloita' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Mitä haluat tehdä Suomessa?' })
+    ).toBeFocused();
+    // Vastausryhmä on nimetty kysymyksellä
+    await expect(
+      page.getByRole('group', { name: 'Mitä haluat tehdä Suomessa? Valitse yksi' })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Haluan opiskella' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Mitä haluat opiskella?' })
+    ).toBeFocused();
+
+    await page.getByRole('button', { name: /Haluan suorittaa tutkinnon/ }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Hae opiskelupaikkaa/ })
+    ).toBeFocused();
+
+    await page.getByRole('button', { name: 'Aloita alusta' }).click();
+    await expect(startHeading).toBeFocused();
+  });
+
+  test('Breadcrumb drawer should be a named dialog with the full path as a list', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page
+      .getByRole('navigation', { name: 'Murupolku' })
+      .getByRole('button', { name: '...' })
+      .click();
+    const drawer = page.getByRole('dialog', { name: 'Murupolku' });
+    await expect(drawer.getByRole('listitem')).toHaveText([
+      'Etusivu',
+      'Tutkintojen tunnustaminen',
+      'Tutkintojen tunnustamisen palveluopas',
+    ]);
+    // Nimiä ei katkaista ellipsiksella
+    const lastItemText = drawer.locator('[aria-current="page"]');
+    expect(
+      await lastItemText.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)
+    ).toBe(true);
+    await expect(lastItemText).toHaveCSS('white-space', 'normal');
+
+    const closeButton = drawer.getByRole('button', { name: 'Sulje', exact: true });
+    await expect(closeButton).toBeVisible();
+    await closeButton.click();
+    await expect(closeButton).toBeHidden();
   });
 
   test('Should be able get back to start page with Aloita alusta button', async ({

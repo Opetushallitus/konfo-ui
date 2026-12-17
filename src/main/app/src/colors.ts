@@ -27,6 +27,7 @@ export const colors = {
   // grey400: '#CCCCCC', // TBA, Not used yet
   grey200: '#E6E6E6', // keyboard focus background
   grey50: '#F5F7F9', // Desktop background
+  backgroundGrey: '#FAFAFA',
   white: '#FFFFFF', // Content area bg, text on dark bg
 
   brightGreenBg: '#64bc46',

@@ -25,6 +25,7 @@ import { P, match } from 'ts-pattern';
 import { colors } from '#/src/colors';
 import { MaterialIcon } from '#/src/components/common/MaterialIcon';
 import { useConfig } from '#/src/config';
+import { focusRing } from '#/src/theme';
 import { localizeIfNimiObject, translateRajainItem } from '#/src/tools/localization';
 import { TODOType } from '#/src/types/common';
 import { RajainItem, isCheckboxRajainId } from '#/src/types/SuodatinTypes';
@@ -183,12 +184,15 @@ export const FilterCheckbox = ({
     .run();
 
   const labelId = `filter-list-label-${id}`;
+  const countId = `filter-list-count-${id}`;
 
   const { t } = useTranslation();
 
   const defaultTooltipText = useTooltipDefaultTranslation(id);
   const tooltipText = additionalInfo ?? defaultTooltipText;
 
+  // Rivi on itse checkbox (role="checkbox"). Sen sisällä ei saa olla muita interaktiivisia
+  // elementtejä, joten lisätietopainike ja alarajainten avauspainike ovat rivin vieressä.
   return (
     <ListItem key={id} disablePadding>
       <SuodatinListItemButton
@@ -197,17 +201,24 @@ export const FilterCheckbox = ({
         onClick={() => onChange(value)}
         disabled={disabled}
         role="checkbox"
-        aria-checked={checked}
+        aria-checked={isIndeterminate(value) ? 'mixed' : checked}
+        aria-labelledby={labelId}
+        aria-describedby={isCountVisible ? countId : undefined}
         tabIndex={0}
         sx={{
-          marginLeft: indented ? 2 : 0,
-          paddingLeft: '2px',
-          paddingRight: '2px',
+          // Lisäpadding antaa hover-/fokusreunukselle tilaa. Negatiivinen margin kumoaa sen,
+          // jotta sisältö pysyy linjassa muun rajainsisällön kanssa.
+          marginLeft: indented ? '10px' : '-6px', // sisennys 16px - 6px
+          marginRight: '-6px',
+          paddingLeft: '8px',
+          paddingRight: '8px',
           '&:focus-visible': {
             boxShadow: `0 0 0 2px ${colors.grey700}`,
           },
         }}>
-        <ListItemIcon>
+        {/* Pelkkä visuaalinen checkbox: inert, jotta se ei ole fokusoitava eikä näy
+            ruudunlukijalle sisäkkäisenä checkboxina. Klikkaus menee rivin painikkeelle. */}
+        <ListItemIcon inert aria-hidden="true">
           <KonfoCheckbox
             edge="start"
             checked={checked}
@@ -225,16 +236,21 @@ export const FilterCheckbox = ({
           slotProps={{ primary: { variant: 'body2' } }}
           primary={translateRajainItem(value, t)}
         />
-        {tooltipText && (
-          <Box paddingLeft={1}>
-            <LabelTooltip title={tooltipText} />
-          </Box>
-        )}
-        <Box paddingLeft={1}>{expandButton}</Box>
-        {isCountVisible && (
-          <Typography marginLeft={1} variant="body2">{`(${count})`}</Typography>
-        )}
       </SuodatinListItemButton>
+      {tooltipText && (
+        <Box paddingLeft={1}>
+          <LabelTooltip title={tooltipText} />
+        </Box>
+      )}
+      {expandButton && <Box paddingLeft={1}>{expandButton}</Box>}
+      {/* Määrä on rivin lopussa, jotta määrät ovat linjassa. Ruudunlukija lukee sen checkboxin
+          kuvauksena (aria-describedby). */}
+      {isCountVisible && (
+        <Typography
+          id={countId}
+          marginLeft={1}
+          variant="body2">{`(${count})`}</Typography>
+      )}
     </ListItem>
   );
 };
@@ -266,6 +282,11 @@ const FilterCheckboxGroup = ({
         expandButton={
           <IconButton
             size="small"
+            // Fokusrengas määritellään tässä eikä teemassa, koska rajaimia käytetään myös
+            // oph-design-systemin teemaa käyttävillä sivuilla, joissa sitä ei ole
+            sx={{
+              '&.Mui-focusVisible': { outline: 'none', boxShadow: focusRing.onLight },
+            }}
             aria-expanded={isOpen}
             aria-label={`${localizeIfNimiObject(value)} ${t('haku.nayta-lisarajaimet')}`}
             onClick={handleToggle}
@@ -373,11 +394,9 @@ export const Filter = ({
           />
         </SuodatinAccordionSummary>
       )}
-      <SuodatinAccordionDetails
-        id={contentId}
-        role="region"
-        aria-labelledby={headerId}
-        {...(summaryHidden && { style: { padding: 0 } })}>
+      {/* MUI:n Accordion antaa sisältöalueelle (region) id:n ja aria-labelledby:n otsikon
+          (AccordionSummary) id:stä ja aria-controls:sta */}
+      <SuodatinAccordionDetails {...(summaryHidden && { style: { padding: 0 } })}>
         <Grid container direction="column" wrap="nowrap">
           {additionalContent}
           {options && rajainItems.length > HIDE_NOT_EXPANDED_AMOUNT && (

@@ -12,6 +12,7 @@ import { useContentful } from '#/src/hooks/useContentful';
 import { QuestionPage } from './components/QuestionPage';
 import { StartPage } from './components/StartPage';
 import { TutuObject } from './types';
+import { useLanguageState } from '#/src/hooks';
 
 const parseOpasJson = (opasJson: unknown): Array<TutuObject> => {
   if (typeof opasJson === 'string') {
@@ -28,6 +29,13 @@ const parseOpasJson = (opasJson: unknown): Array<TutuObject> => {
 
 const TutuOpasContent = () => {
   const [isStartPage, setIsStartPage] = useState<boolean>(true);
+  // Aloitussivun otsikko fokusoidaan vain, kun sille palataan oppaasta (Aloita alusta), ei
+  // sivun ensimmäisellä latauksella, jolloin App hoitaa fokuksen.
+  const [hasNavigated, setHasNavigated] = useState<boolean>(false);
+  const changePage = (toStartPage: boolean) => {
+    setHasNavigated(true);
+    setIsStartPage(toStartPage);
+  };
   // Palveluoppaan JSON sisältää kaikkien kielten käännökset, joten se luetaan aina suomenkielisestä spacesta
   const { data, isLoading, isError } = useContentful({ language: 'fi' });
 
@@ -39,19 +47,16 @@ const TutuOpasContent = () => {
 
   switch (true) {
     case isStartPage:
-      return <StartPage setIsStartPage={setIsStartPage} />;
+      return <StartPage setIsStartPage={changePage} focusHeading={hasNavigated} />;
     case isError:
       return <ErrorMessage onRetry={() => window.location.reload()} />;
     case isLoading:
       return <LoadingCircle />;
     case !hasFrontPage:
-      return <ErrorMessage onRetry={() => setIsStartPage(true)} />;
+      return <ErrorMessage onRetry={() => changePage(true)} />;
     default:
       return (
-        <QuestionPage
-          setIsStartPage={setIsStartPage}
-          tutuConfigObjects={tutuConfigObjects}
-        />
+        <QuestionPage setIsStartPage={changePage} tutuConfigObjects={tutuConfigObjects} />
       );
   }
 };
@@ -59,11 +64,20 @@ const TutuOpasContent = () => {
 export const TutuOpas = () => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const [language] = useLanguageState();
 
   return (
     <Container maxWidth="md" sx={{ marginBottom: theme.spacing(8) }}>
       <Box marginBottom={theme.spacing(3)}>
-        <Murupolku path={[{ name: t('tutu.tutu-opas.tutu-opas'), link: '/' }]} />
+        <Murupolku
+          path={[
+            {
+              name: t('tutu-laskeutumissivu.otsikko'),
+              link: `/konfo/${language}/tutkintojen-tunnustaminen`,
+            },
+            { name: t('tutu.tutu-opas.tutu-opas') },
+          ]}
+        />
       </Box>
       <TutuOpasContent />
     </Container>

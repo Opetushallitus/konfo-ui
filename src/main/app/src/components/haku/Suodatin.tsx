@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 
 import { Typography, Box, Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
@@ -36,17 +36,23 @@ export const Suodatin = ({ id, children, header }: Props) => {
 
   const anchorRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
+  const headerId = useId();
+  const buttonId = useId();
 
   return (
     <StyledBox>
-      <Typography paddingLeft="8px" variant="h5">
+      {/* Rajaimen nimi on Valitse-painikkeen nimen osa eikä erillinen otsikko */}
+      <Typography id={headerId} component="div" paddingLeft="8px" variant="h5">
         {header}
       </Typography>
       <ExpandButton
+        id={buttonId}
         endIcon={<MaterialIcon icon={isOpen ? 'expand_less' : 'expand_more'} />}
         onClick={() => setIsOpen(true)}
         ref={anchorRef}
-        aria-label={t('haku.valitse')}
+        aria-labelledby={`${buttonId} ${headerId}`}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
         data-testid={`valitse_${id}`}>
         {t('haku.valitse')}
       </ExpandButton>
@@ -56,6 +62,7 @@ export const Suodatin = ({ id, children, header }: Props) => {
         marginTop={0}
         onClose={() => setIsOpen(false)}
         open={isOpen}
+        labelledBy={headerId}
       />
     </StyledBox>
   );

@@ -2,11 +2,18 @@ import { Box, List, ListItem } from '@mui/material';
 import { OphTypography } from '@opetushallitus/oph-design-system';
 import { useTranslation } from 'react-i18next';
 import { NavigationButton } from './NavigationButton';
+import { StepHeading } from './StepHeading';
 
 import { Dispatch } from 'react';
 import { useTheme } from '@mui/system';
 
-export const StartPage = ({ setIsStartPage }: { setIsStartPage: Dispatch<boolean> }) => {
+export const StartPage = ({
+  setIsStartPage,
+  focusHeading,
+}: {
+  setIsStartPage: Dispatch<boolean>;
+  focusHeading: boolean;
+}) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -14,11 +21,11 @@ export const StartPage = ({ setIsStartPage }: { setIsStartPage: Dispatch<boolean
 
   return (
     <>
-      <OphTypography
-        variant="h1"
+      <StepHeading
+        focusOnChange={focusHeading}
         sx={{ marginBottom: theme.spacing(3), alignSelf: 'center' }}>
         {t('tutu.tutu-opas.tutu-opas')}
-      </OphTypography>
+      </StepHeading>
       <OphTypography sx={{ marginBottom: theme.spacing(3) }}>
         {t('tutu.tutu-opas.start-page.intro')}
       </OphTypography>
