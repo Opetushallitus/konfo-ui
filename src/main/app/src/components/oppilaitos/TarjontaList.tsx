@@ -48,10 +48,19 @@ export const TarjontaList = ({ oid, isOppilaitosOsa }: Props) => {
   const rajainOrder = getOppilaitosTarjontaRajainOrder({ rajainValues, rajainOptions });
 
   const scrollTargetId = 'tarjonta-list';
+  const headingKey = isOppilaitosOsa
+    ? 'toimipiste.toimipisteessa-jarjestettavatkoulutukset'
+    : 'oppilaitos.oppilaitoksessa-jarjestettavat-koulutukset';
+  const noFilteredResultsKey = isOppilaitosOsa
+    ? 'toimipiste.ei-rajaimia-vastaavia-toteutuksia'
+    : 'oppilaitos.ei-rajaimia-vastaavia-toteutuksia';
+  const noResultsKey = isOppilaitosOsa
+    ? 'toimipiste.ei-toteutuksia'
+    : 'oppilaitos.ei-toteutuksia';
 
   return (
     <PageSection
-      heading={t('oppilaitos.oppilaitoksessa-jarjestettavat-koulutukset')}
+      heading={t(headingKey)}
       headingProps={{
         id: scrollTargetId,
       }}>
@@ -106,11 +115,7 @@ export const TarjontaList = ({ oid, isOppilaitosOsa }: Props) => {
           </Box>
         ) : (
           <Typography variant="body1" component="p">
-            {t(
-              someSelected
-                ? 'oppilaitos.ei-rajaimia-vastaavia-toteutuksia'
-                : 'oppilaitos.ei-toteutuksia'
-            )}
+            {t(someSelected ? noFilteredResultsKey : noResultsKey)}
           </Typography>
         )}
       </QueryResultWrapper>
