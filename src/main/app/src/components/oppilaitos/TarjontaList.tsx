@@ -54,6 +54,9 @@ export const TarjontaList = ({ oid, isOppilaitosOsa }: Props) => {
   const noFilteredResultsKey = isOppilaitosOsa
     ? 'toimipiste.ei-rajaimia-vastaavia-toteutuksia'
     : 'oppilaitos.ei-rajaimia-vastaavia-toteutuksia';
+  const noResultsKey = isOppilaitosOsa
+    ? 'toimipiste.ei-toteutuksia'
+    : 'oppilaitos.ei-toteutuksia';
 
   return (
     <PageSection
@@ -112,7 +115,7 @@ export const TarjontaList = ({ oid, isOppilaitosOsa }: Props) => {
           </Box>
         ) : (
           <Typography variant="body1" component="p">
-            {t(someSelected ? noFilteredResultsKey : 'oppilaitos.ei-toteutuksia')}
+            {t(someSelected ? noFilteredResultsKey : noResultsKey)}
           </Typography>
         )}
       </QueryResultWrapper>

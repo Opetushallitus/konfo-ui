@@ -451,6 +451,7 @@
   },
   "toimipiste": {
     "toimipisteessa-jarjestettavatkoulutukset": "Toimipisteessä järjestettävät koulutukset",
+    "ei-toteutuksia": "Toimipisteellä ei ole yhtään koulutusta.",
     "ei-rajaimia-vastaavia-toteutuksia": "Rajaimia vastaavia koulutuksia ei ole tarjolla tässä toimipisteessä."
   },
   "koulutus": {
